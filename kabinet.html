@@ -168,6 +168,41 @@ input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
 .rw .hh b{font-size:17.5px;flex:1;min-width:200px}
 .rw .hh .b{padding:8px 11px;font-size:14px}
 .rg{border-top:1px solid #eef2f7;padding-top:8px;margin-top:8px}
+.rs{background:#fff;border:1px solid var(--bd,#e3e8f0);border-radius:16px;margin-bottom:10px;overflow:hidden;transition:box-shadow .15s}
+.rs[open]{box-shadow:0 6px 22px rgba(20,40,90,.08)}
+.rs>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 16px}
+.rs>summary::-webkit-details-marker{display:none}
+.rs>summary .ar{width:26px;height:26px;border-radius:8px;background:#eef3ff;color:#2f4fd0;display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .15s;grid-row:span 2}
+.rs[open]>summary .ar{transform:rotate(90deg)}
+.rs .t1{font-weight:800;font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs .t2{grid-column:2;color:#5a6577;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs .cnt{grid-row:span 2;text-align:right;font-size:13px;color:#5a6577;white-space:nowrap}
+.rs .cnt b{display:block;font-size:20px;color:#1c2430;line-height:1.1}
+.rs .bd{padding:0 16px 14px;border-top:1px solid #eef2f7}
+.rs .tb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 0 4px}
+.rs .tb .b{padding:7px 11px;font-size:13.5px}
+.rs .tb label{display:flex;gap:6px;align-items:center;font-size:13.5px;color:#5a6577;margin-right:auto;cursor:pointer}
+.rt2{width:100%;border-collapse:collapse;font-size:14.5px}
+.rt2 th{text-align:left;font-size:12px;color:#7a8597;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:8px 6px;border-bottom:1px solid #e3e8f0}
+.rt2 td{padding:9px 6px;border-bottom:1px solid #f0f3f8}
+.rt2 tr.rr{cursor:pointer}
+.rt2 tr.rr:hover td{background:#f7f9fd}
+.rt2 tr.rr.op td{background:#f2f6ff}
+.rt2 td.sc b{display:inline-block;min-width:44px;text-align:center;border-radius:8px;padding:2px 6px;font-weight:800}
+.sc9 b{background:#e3f7ec;color:#11683d}.sc6 b{background:#fff4dd;color:#8a5a00}.sc0 b{background:#ffe9e9;color:#a12121}
+.rt2 td.bl{color:#a12121;font-weight:700}
+.rt2 tr.dt td{background:#f8faff;padding:12px 14px 14px}
+.dtm{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:#5a6577;margin-bottom:8px}
+.dta{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.dta li{background:#fff;border:1px solid #e6ebf3;border-radius:10px;padding:7px 10px;font-size:14px}
+.dta li small{display:block;color:#a12121;font-size:12.5px}
+.rfl{display:flex;align-items:center;gap:8px;background:#eef3ff;color:#2f4fd0;border-radius:12px;padding:9px 12px;font-weight:700;font-size:14.5px;margin-bottom:12px}
+.rfl button{margin-left:auto;border:0;background:#fff;border-radius:9px;padding:6px 10px;font-weight:700;color:#2f4fd0;cursor:pointer}
+.resB{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;border:1px solid #cfdcf7;background:#f3f7ff;color:#2f4fd0;border-radius:12px;padding:10px;font-weight:800;font-size:14.5px;cursor:pointer}
+.resB:hover{background:#e8f0ff}.resB .n{background:#2f6fed;color:#fff;border-radius:999px;padding:1px 8px;font-size:12.5px}
+.dsth{flex-basis:100%;font-size:12.5px;color:#7a8597;margin-top:2px}
+.rt2 td.sc b{white-space:nowrap}.rs .bd{overflow-x:auto}
+@media(max-width:560px){.rt2 .hm,.rt2 .hn{display:none}.rt2{font-size:13.5px}.rt2 td,.rt2 th{padding:8px 3px}.rt2 th{font-size:10.5px;letter-spacing:0}.rt2 td.sc b{min-width:0;padding:2px 5px}.rs>summary{padding:12px}.rs .bd{padding:0 8px 12px}.rt2 tr.dt td{padding:10px 8px}}
 .rg summary{cursor:pointer;font-weight:700;font-size:15px;padding:4px 0;display:flex;align-items:center;gap:8px;list-style:none}
 .rg summary::-webkit-details-marker{display:none}
 .rg summary:before{content:"▸";color:#8a94a6;width:12px}
@@ -713,7 +748,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       scAim: 'Наведите камеру на QR-код ученика', scAsk: 'попросите нажать число', scOk: 'принято', scWait: 'Проверяю код…', scRest: 'Восстановлено с прошлого раза: {n}. Не забудьте скачать.', scClearQ: 'Очистить таблицу? Сначала скачайте Excel, если ещё не скачали.', scCam: 'Нет доступа к камере. Разрешите камеру для этого сайта в настройках браузера.', scNoCam: 'Камера не найдена',
       scMailed: 'Отправлено на {m}', scSaveQ: 'В таблице есть результаты. Вы скачали Excel или отправили на почту?', scLeave: 'Закрыть сканер',
       e_qr: 'Это не QR-код работы', e_old: 'Код устарел — пусть ученик покажет QR ещё раз', e_foreign: 'Это работа по чужой ссылке', e_gone: 'Работа не найдена — пусть ученик отправит её ещё раз', e_sig: 'Код не подтверждён', e_num: 'Ученик нажал не то число — отсканируйте ещё раз', e_limit: 'На сегодня отправок на почту больше нет — скачайте Excel', e_nomail: 'Сначала привяжите почту',
-      e_mail: 'Проверьте адрес почты', e_wait: 'Новый код можно получить через минуту', e_quota: 'Сегодня письма закончились — используйте код восстановления или попробуйте завтра', e_send: 'Не удалось отправить письмо — попробуйте ещё раз', e_code: 'Неверный код', e_expired: 'Код устарел — запросите новый', e_tg: 'Telegram не подтвердил вход — попробуйте ещё раз', e_net: 'Нет связи с сервером — проверьте интернет', e_max: 'Слишком много ссылок — удалите ненужные', e_dest: 'Сначала в настройках подключите Google Таблицы, Telegram или задайте пароль для ящика', e_has: 'К аккаунту уже привязан другой Telegram',
+      e_mail: 'Проверьте адрес почты', e_wait: 'Новый код можно получить через минуту', e_quota: 'Сегодня письма закончились — используйте код восстановления или попробуйте завтра', e_send: 'Не удалось отправить письмо — попробуйте ещё раз', e_code: 'Неверный код', e_expired: 'Код устарел — запросите новый', e_tg: 'Telegram не подтвердил вход — попробуйте ещё раз', e_net: 'Нет связи с сервером — проверьте интернет', e_max: 'Слишком много ссылок — удалите ненужные', e_dest: 'Подключите Google Таблицы или Telegram в настройках', e_has: 'К аккаунту уже привязан другой Telegram',
       e_pw: 'Пароль должен быть не короче 8 символов', e_name: 'Напишите, как вас зовут', e_agree: 'Поставьте галочку согласия', e_taken: 'Эта почта уже зарегистрирована — войдите или восстановите пароль', e_bad: 'Неверная почта или пароль', e_badrc: 'Неверная почта или код восстановления', e_locked: 'Слишком много попыток. Попробуйте через {n} мин.', e_oldpw: 'Неверный текущий пароль',
       moved: 'Telegram привязан — ссылки из бота теперь здесь', welcome: 'Добро пожаловать!',
       delH: 'Удаление аккаунта', delS: 'Удалятся ваш аккаунт, все ссылки и настройки.', delB: '🗑 Удалить аккаунт', delQ2: 'Удалить аккаунт навсегда?', delP2: 'Будут удалены ваш аккаунт, все ссылки и настройки — на сайте и в боте. Ученики больше не смогут сдавать работы по вашим ссылкам. Вернуть нельзя.', delW: 'УДАЛИТЬ', delLbl: 'Для подтверждения напишите слово', delB2: 'Удалить навсегда', delDone: 'Аккаунт удалён',
@@ -743,7 +778,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       scAim: 'Камераны оқушының QR кодына бағыттаңыз', scAsk: 'мына санды басуын сұраңыз', scOk: 'қабылданды', scWait: 'Код тексерілуде…', scRest: 'Өткен жолдан қалпына келтірілді: {n}. Жүктеп алуды ұмытпаңыз.', scClearQ: 'Кестені тазалау керек пе? Әлі жүктемеген болсаңыз, алдымен Excel-ді жүктеп алыңыз.', scCam: 'Камераға рұқсат жоқ. Браузер баптауларында осы сайтқа камераны рұқсат етіңіз.', scNoCam: 'Камера табылмады',
       scMailed: '{m} поштасына жіберілді', scSaveQ: 'Кестеде нәтижелер бар. Excel-ді жүктеп алдыңыз ба немесе поштаға жібердіңіз бе?', scLeave: 'Сканерді жабу',
       e_qr: 'Бұл жұмыстың QR коды емес', e_old: 'Код ескірді — оқушы QR кодты қайта көрсетсін', e_foreign: 'Бұл басқа біреудің сілтемесі бойынша жұмыс', e_gone: 'Жұмыс табылмады — оқушы оны қайта жіберсін', e_sig: 'Код расталмады', e_num: 'Оқушы басқа санды басты — қайта сканерлеңіз', e_limit: 'Бүгін поштаға жіберу лимиті бітті — Excel-ді жүктеп алыңыз', e_nomail: 'Алдымен поштаны байланыстырыңыз',
-      e_mail: 'Пошта мекенжайын тексеріңіз', e_wait: 'Жаңа кодты бір минуттан кейін алуға болады', e_quota: 'Бүгінгі хаттар бітті — қалпына келтіру кодын пайдаланыңыз немесе ертең көріңіз', e_send: 'Хат жіберілмеді — қайталап көріңіз', e_code: 'Код қате', e_expired: 'Код ескірді — жаңасын сұраңыз', e_tg: 'Telegram кіруді растамады — қайталап көріңіз', e_net: 'Сервермен байланыс жоқ — интернетті тексеріңіз', e_max: 'Сілтеме тым көп — керексіздерін жойыңыз', e_dest: 'Алдымен баптауларда Google кестелерін, Telegram-ды қосыңыз немесе жәшікке құпиясөз орнатыңыз', e_has: 'Аккаунтқа басқа Telegram байланыстырылған',
+      e_mail: 'Пошта мекенжайын тексеріңіз', e_wait: 'Жаңа кодты бір минуттан кейін алуға болады', e_quota: 'Бүгінгі хаттар бітті — қалпына келтіру кодын пайдаланыңыз немесе ертең көріңіз', e_send: 'Хат жіберілмеді — қайталап көріңіз', e_code: 'Код қате', e_expired: 'Код ескірді — жаңасын сұраңыз', e_tg: 'Telegram кіруді растамады — қайталап көріңіз', e_net: 'Сервермен байланыс жоқ — интернетті тексеріңіз', e_max: 'Сілтеме тым көп — керексіздерін жойыңыз', e_dest: 'Баптауларда Google кестелерін немесе Telegram-ды қосыңыз', e_has: 'Аккаунтқа басқа Telegram байланыстырылған',
       e_pw: 'Құпиясөз кемінде 8 таңба болуы керек', e_name: 'Атыңызды жазыңыз', e_agree: 'Келісім белгісін қойыңыз', e_taken: 'Бұл пошта тіркелген — кіріңіз немесе құпиясөзді қалпына келтіріңіз', e_bad: 'Пошта немесе құпиясөз қате', e_badrc: 'Пошта немесе қалпына келтіру коды қате', e_locked: 'Әрекет тым көп. {n} минуттан кейін көріңіз.', e_oldpw: 'Қазіргі құпиясөз қате',
       moved: 'Telegram байланыстырылды — боттағы сілтемелер енді осында', welcome: 'Қош келдіңіз!',
       delH: 'Аккаунтты жою', delS: 'Аккаунтыңыз, барлық сілтемелер мен баптаулар жойылады.', delB: '🗑 Аккаунтты жою', delQ2: 'Аккаунтты біржола жою керек пе?', delP2: 'Аккаунтыңыз, барлық сілтемелер мен баптаулар жойылады — сайтта да, ботта да. Оқушылар сіздің сілтемелеріңіз арқылы жұмыс тапсыра алмайды. Қайтару мүмкін емес.', delW: 'ЖОЮ', delLbl: 'Растау үшін мына сөзді жазыңыз', delB2: 'Біржола жою', delDone: 'Аккаунт жойылды',
@@ -774,7 +809,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       scAim: 'Point the camera at the student’s QR code', scAsk: 'ask them to press', scOk: 'accepted', scWait: 'Checking the code…', scRest: 'Restored from last time: {n}. Remember to download.', scClearQ: 'Clear the table? Download the Excel file first if you have not yet.', scCam: 'No camera access. Allow the camera for this site in your browser settings.', scNoCam: 'No camera found',
       scMailed: 'Sent to {m}', scSaveQ: 'The table has results. Have you downloaded the Excel file or emailed it?', scLeave: 'Close scanner',
       e_qr: 'This is not an activity QR code', e_old: 'The code has expired — ask the student to show the QR again', e_foreign: 'This work belongs to someone else’s link', e_gone: 'Work not found — ask the student to submit it again', e_sig: 'Code not verified', e_num: 'The student pressed the wrong number — scan again', e_limit: 'No more emails today — download the Excel file', e_nomail: 'Link an email first',
-      e_mail: 'Check the email address', e_wait: 'You can get a new code in a minute', e_quota: 'No more emails today — use your recovery code or try tomorrow', e_send: 'Could not send the email — try again', e_code: 'Wrong code', e_expired: 'The code has expired — request a new one', e_tg: 'Telegram did not confirm the sign-in — try again', e_net: 'No connection to the server — check your internet', e_max: 'Too many links — delete the ones you do not need', e_dest: 'First connect Google Sheets or Telegram, or set a password for the inbox, in Settings', e_has: 'A different Telegram is already linked to this account',
+      e_mail: 'Check the email address', e_wait: 'You can get a new code in a minute', e_quota: 'No more emails today — use your recovery code or try tomorrow', e_send: 'Could not send the email — try again', e_code: 'Wrong code', e_expired: 'The code has expired — request a new one', e_tg: 'Telegram did not confirm the sign-in — try again', e_net: 'No connection to the server — check your internet', e_max: 'Too many links — delete the ones you do not need', e_dest: 'Connect Google Sheets or Telegram in Settings', e_has: 'A different Telegram is already linked to this account',
       e_pw: 'The password must be at least 8 characters', e_name: 'Enter your name', e_agree: 'Please tick the consent box', e_taken: 'This email is already registered — sign in or reset your password', e_bad: 'Wrong email or password', e_badrc: 'Wrong email or recovery code', e_locked: 'Too many attempts. Try again in {n} min.', e_oldpw: 'The current password is wrong',
       moved: 'Telegram linked — your bot links are now here', welcome: 'Welcome!',
       delH: 'Delete account', delS: 'Your account, all links and settings will be deleted.', delB: '🗑 Delete account', delQ2: 'Delete your account for good?', delP2: 'Your account, all links and settings will be deleted — on the site and in the bot. Students will no longer be able to submit work through your links. This cannot be undone.', delW: 'DELETE', delLbl: 'To confirm, type the word', delB2: 'Delete for good', delDone: 'Account deleted',
@@ -784,11 +819,11 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   for (var k in AUTH_RU) T.ru[k] = AUTH_RU[k];
   var T2 = {
     ru: { tRes: '📊 Результаты', sideL3: 'Результаты — в Telegram, на сайте, в Google Таблице или в сканере',
-      privL: 'Входя, вы соглашаетесь с <a href="terms.html">условиями использования</a> и <a href="privacy.html">политикой конфиденциальности</a>. Результаты учеников хранятся в зашифрованном ящике или в вашей собственной Google Таблице — прочитать их можете только вы.',
-      rcP: 'Если забудете пароль, этот код вернёт доступ к аккаунту и к результатам в ящике. Без пароля и этого кода результаты в ящике не прочитает никто — даже автор сайта. Сохраните код: скачайте, сфотографируйте или запишите. Показываем один раз.',
+      privL: 'Входя, вы соглашаетесь с <a href="terms.html">условиями использования</a> и <a href="privacy.html">политикой конфиденциальности</a>. Результаты учеников хранятся на сервере в зашифрованном виде, видны только в вашем кабинете и удаляются через год.',
+      rcP: 'Если забудете пароль, этот код вернёт доступ к аккаунту. Сохраните его: скачайте, сфотографируйте или запишите. Показываем один раз.',
       mcP: 'Запасной способ — если нет кода восстановления. Доступ вернётся, но результаты, полученные до сброса, откроются только старым кодом восстановления. Письмо может прийти через 1–2 минуты (проверьте «Спам»).',
-      e_dest: 'Сначала в настройках подключите Google Таблицы, Telegram или задайте пароль для ящика', dWhere: 'Куда:', dTg: '✈️ Telegram', dBox: '📥 Ящик', dNeedTg: 'Привяжите Telegram в настройках', dNeedBox: 'Задайте пароль в настройках — включится ящик', dOne: 'Нужно хотя бы одно место',
-      e_nopw: 'Для этой почты ещё нет пароля — получите код на почту и задайте пароль', e_other: 'Это работа по другой ссылке — откройте сканер той ссылки', e_both: 'У этого Telegram уже есть свой ящик и пароль — войдите через Telegram', e_box: 'Не удалось создать ящик — попробуйте ещё раз', e_auth: 'Вход устарел — войдите заново', e_kind: 'Сервер ещё не обновлён — попробуйте через минуту',
+      e_dest: 'Подключите Google Таблицы или Telegram в настройках', dWhere: 'Куда:', dTg: '✈️ Telegram', dBox: '📥 Ящик', dNeedTg: 'Привяжите Telegram в настройках', dNeedBox: 'Задайте пароль в настройках — включится ящик', dOne: 'Нужно хотя бы одно место',
+      e_nopw: 'Для этой почты ещё нет пароля — получите код на почту и задайте пароль', e_other: 'Это работа по другой ссылке — откройте сканер той ссылки', e_both: 'У этого Telegram уже есть свой пароль — войдите через Telegram', e_box: 'Не удалось сохранить — попробуйте ещё раз', e_auth: 'Вход устарел — войдите заново', e_kind: 'Сервер ещё не обновлён — попробуйте через минуту',
       gB: 'Войти через Google', gS: 'аккаунтом Google — без пароля', gH: 'Google Таблицы', gConnB: 'Подключить Google Таблицы', gOn: 'Подключено', gFolder: 'Открыть папку на Диске', gOffB: 'Отключить', gReB: 'Подключить снова',
       gSafe: '<b>Безопасно.</b> Physics Lab получает доступ только к своей папке «Результаты ФО» и таблицам в ней. Ваш Диск, почта, фото и документы ему недоступны — Google этого не разрешает. Отключить можно в любой момент.',
       gWhat: 'Результаты будут сразу записываться в Google Таблицу на вашем Диске: папка «Результаты ФО», один файл на работу, лист на каждую ссылку «дата · класс».',
@@ -796,20 +831,20 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       gBroken: 'Доступ к Google отключён. Результаты не потеряны — подключите снова, и они сами допишутся в таблицу.', gAgainH: 'Ещё один шаг', gAgainP: 'Google попросит подтвердить доступ ещё раз — так нужно, чтобы таблица заполнялась всегда, даже когда вы не на сайте.',
       dG: 'Google Таблица', dNeedG: 'Подключите Google Таблицы',
       e_gcode: 'Google не подтвердил вход — попробуйте ещё раз', e_gcfg: 'Вход через Google ещё не настроен', e_gmail: 'У этого Google-аккаунта нет подтверждённой почты', e_gscope: 'В окне Google поставьте галочку доступа к файлам Physics Lab и подключите снова', e_gused: 'Этот Google уже подключён к другому аккаунту Physics Lab — войдите через Google', e_gpopup: 'Браузер не открыл окно Google — разрешите всплывающие окна для этого сайта', e_boxq: 'Сегодня новых регистраций слишком много — попробуйте завтра', e_unlock: 'Неверный пароль', e_crypto: 'Этот браузер не поддерживает шифрование — обновите браузер',
-      pwBoxHint: 'Пароль включает 📥 ящик на сайте: копию результатов, которую можете прочитать только вы.', setPwH: 'Почта и пароль', setPwP: 'Пароль открывает ящик на сайте — зашифрованную копию результатов, которую можете прочитать только вы. Входить можно будет и по почте.',
+      pwBoxHint: 'Пароль нужен, чтобы входить по почте.', setPwH: 'Почта и пароль', setPwP: 'Задайте почту и пароль — тогда можно будет входить и по почте.',
       allQ: 'Включить ящик для всех ваших ссылок?', allP: 'Результаты по-прежнему будут приходить в Telegram, а копия — сохраняться в ящике.', allYes: 'Да, для всех', allNew: 'Только для новых',
-      unH: '🔒 Результаты заперты', unP: 'Введите пароль — результаты откроются только на этом устройстве.', unGo: 'Открыть',
+      unH: '🔒 Старые результаты', unP: 'Введите пароль один раз — старые результаты из ящика перенесутся в общий список.', unGo: 'Открыть',
       resEmpty: 'Результатов пока нет. Они появятся здесь, когда ученики сдадут работы по ссылкам с галочкой «📥 Ящик».', resNote: 'Результаты зашифрованы: прочитать их можете только вы. Хранятся не больше года.',
       resRefresh: '🔄 Обновить', resDelSel: '🗑 Удалить выбранные', resDelQ: 'Удалить выбранные результаты ({n})?', resDelP: 'Вернуть нельзя.', resDeleted: 'Удалено: {n}', selAll: 'все',
-      resLocked: '🔒 {n} результатов заперты старым ключом (после сброса пароля через письмо). Введите старый код восстановления:', resOpenOld: 'Открыть', resOld: 'Открыто: {n}',
-      delS: 'Удалятся ваш аккаунт, все ссылки, настройки и результаты в ящике.', delP2: 'Будут удалены ваш аккаунт, все ссылки, настройки и результаты в ящике — на сайте и в боте. Ученики больше не смогут сдавать работы по вашим ссылкам. Вернуть нельзя.',
+      resLocked: '🔒 {n} старых результатов из ящика заперты паролем. Введите пароль один раз — они перенесутся сюда.', resOpenOld: 'Открыть', resOld: 'Открыто: {n}',
+      delS: 'Удалятся ваш аккаунт, все ссылки, настройки и результаты.', delP2: 'Будут удалены ваш аккаунт, все ссылки, настройки и результаты — на сайте и в боте. Ученики больше не смогут сдавать работы по вашим ссылкам. Вернуть нельзя.',
       cDur: 'Длительность', cLeave: 'Уходы', cTry: 'Попытка', cDev: 'Устройство', cScan: 'Сканер', right: 'верно', loading: 'Загружаю…', opening: 'Открываю…', link: 'Ссылка' },
     kz: { tRes: '📊 Нәтижелер', sideL3: 'Нәтижелер — Telegram-да, сайтта, Google кестесінде немесе сканерде',
-      privL: 'Кіру арқылы сіз <a href="terms.html">пайдалану шарттарымен</a> және <a href="privacy.html">құпиялылық саясатымен</a> келісесіз. Оқушылардың нәтижелері шифрланған жәшікте немесе өзіңіздің Google кестеңізде сақталады — оларды тек сіз оқи аласыз.',
-      rcP: 'Құпиясөзді ұмытсаңыз, осы код аккаунтқа және жәшіктегі нәтижелерге қолжетімділікті қайтарады. Құпиясөз бен осы кодсыз жәшіктегі нәтижелерді ешкім оқи алмайды — сайт авторы да. Кодты сақтаңыз: жүктеп алыңыз, суретке түсіріңіз немесе жазып алыңыз. Бір рет қана көрсетіледі.',
+      privL: 'Кіру арқылы сіз <a href="terms.html">пайдалану шарттарымен</a> және <a href="privacy.html">құпиялылық саясатымен</a> келісесіз. Оқушылардың нәтижелері серверде шифрланған түрде сақталады, тек сіздің кабинетіңізде көрінеді және бір жылдан кейін жойылады.',
+      rcP: 'Құпиясөзді ұмытсаңыз, осы код аккаунтқа қайта кіруге көмектеседі. Оны сақтаңыз: жүктеп алыңыз, суретке түсіріңіз немесе жазып алыңыз. Бір рет қана көрсетіледі.',
       mcP: 'Қосалқы тәсіл — қалпына келтіру коды болмаса. Кіру қалпына келеді, бірақ бұған дейін келген нәтижелер тек ескі қалпына келтіру кодымен ашылады. Хат 1–2 минутта келуі мүмкін («Спам» қалтасын тексеріңіз).',
-      e_dest: 'Алдымен баптауларда Google кестелерін, Telegram-ды қосыңыз немесе жәшікке құпиясөз орнатыңыз', dWhere: 'Қайда:', dTg: '✈️ Telegram', dBox: '📥 Жәшік', dNeedTg: 'Баптауларда Telegram-ды байланыстырыңыз', dNeedBox: 'Баптауларда құпиясөз орнатыңыз — жәшік қосылады', dOne: 'Кемінде бір орын керек',
-      e_nopw: 'Бұл поштаға әлі құпиясөз жоқ — поштаға код алып, құпиясөз орнатыңыз', e_other: 'Бұл басқа сілтеме бойынша жұмыс — сол сілтеменің сканерін ашыңыз', e_both: 'Бұл Telegram-ның өз жәшігі мен құпиясөзі бар — Telegram арқылы кіріңіз', e_box: 'Жәшік жасалмады — қайталап көріңіз', e_auth: 'Кіру мерзімі өтті — қайта кіріңіз', e_kind: 'Сервер әлі жаңартылмаған — бір минуттан кейін көріңіз',
+      e_dest: 'Баптауларда Google кестелерін немесе Telegram-ды қосыңыз', dWhere: 'Қайда:', dTg: '✈️ Telegram', dBox: '📥 Жәшік', dNeedTg: 'Баптауларда Telegram-ды байланыстырыңыз', dNeedBox: 'Баптауларда құпиясөз орнатыңыз — жәшік қосылады', dOne: 'Кемінде бір орын керек',
+      e_nopw: 'Бұл поштаға әлі құпиясөз жоқ — поштаға код алып, құпиясөз орнатыңыз', e_other: 'Бұл басқа сілтеме бойынша жұмыс — сол сілтеменің сканерін ашыңыз', e_both: 'Бұл Telegram-ның өз құпиясөзі бар — Telegram арқылы кіріңіз', e_box: 'Сақталмады — қайталап көріңіз', e_auth: 'Кіру мерзімі өтті — қайта кіріңіз', e_kind: 'Сервер әлі жаңартылмаған — бір минуттан кейін көріңіз',
       gB: 'Google арқылы кіру', gS: 'Google аккаунтымен — құпиясөзсіз', gH: 'Google кестелері', gConnB: 'Google кестелерін қосу', gOn: 'Қосылған', gFolder: 'Дискідегі қалтаны ашу', gOffB: 'Өшіру', gReB: 'Қайта қосу',
       gSafe: '<b>Қауіпсіз.</b> Physics Lab тек өзінің «ФО нәтижелері» қалтасын және ондағы кестелерді көреді. Сіздің Дискіңіз, поштаңыз, фотолар мен құжаттарыңыз оған қолжетімсіз — Google мұны рұқсат етпейді. Кез келген уақытта өшіруге болады.',
       gWhat: 'Нәтижелер Дискіңіздегі Google кестесіне бірден жазылады: «ФО нәтижелері» қалтасы, әр жұмысқа бір файл, әр сілтемеге «күні · сынып» парағы.',
@@ -817,20 +852,20 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       gBroken: 'Google-ға кіру өшірілген. Нәтижелер жоғалған жоқ — қайта қоссаңыз, кестеге өздігінен жазылады.', gAgainH: 'Тағы бір қадам', gAgainP: 'Google рұқсатты тағы бір рет сұрайды — сайтта болмасаңыз да кесте толып тұруы үшін солай керек.',
       dG: 'Google кестесі', dNeedG: 'Google кестелерін қосыңыз',
       e_gcode: 'Google кіруді растамады — қайталап көріңіз', e_gcfg: 'Google арқылы кіру әлі бапталмаған', e_gmail: 'Бұл Google аккаунтында расталған пошта жоқ', e_gscope: 'Google терезесінде Physics Lab файлдарына рұқсат белгісін қойып, қайта қосыңыз', e_gused: 'Бұл Google басқа Physics Lab аккаунтына қосылған — Google арқылы кіріңіз', e_gpopup: 'Браузер Google терезесін ашпады — осы сайтқа қалқымалы терезелерге рұқсат беріңіз', e_boxq: 'Бүгін жаңа тіркелу тым көп — ертең көріңіз', e_unlock: 'Құпиясөз қате', e_crypto: 'Бұл браузер шифрлауды қолдамайды — браузерді жаңартыңыз',
-      pwBoxHint: 'Құпиясөз сайттағы 📥 жәшікті қосады: нәтижелердің көшірмесін тек сіз оқи аласыз.', setPwH: 'Пошта және құпиясөз', setPwP: 'Құпиясөз сайттағы жәшікті ашады — нәтижелердің шифрланған көшірмесі, оны тек сіз оқи аласыз. Поштамен де кіруге болады.',
+      pwBoxHint: 'Құпиясөз поштамен кіру үшін керек.', setPwH: 'Пошта және құпиясөз', setPwP: 'Пошта мен құпиясөзді орнатыңыз — сонда поштамен де кіруге болады.',
       allQ: 'Барлық сілтемелеріңіз үшін жәшікті қосу керек пе?', allP: 'Нәтижелер Telegram-ға келе береді, ал көшірмесі жәшікте сақталады.', allYes: 'Иә, барлығына', allNew: 'Тек жаңаларына',
-      unH: '🔒 Нәтижелер құлыптаулы', unP: 'Құпиясөзді енгізіңіз — нәтижелер тек осы құрылғыда ашылады.', unGo: 'Ашу',
+      unH: '🔒 Ескі нәтижелер', unP: 'Құпиясөзді бір рет енгізіңіз — жәшіктегі ескі нәтижелер жалпы тізімге көшеді.', unGo: 'Ашу',
       resEmpty: 'Әзірге нәтиже жоқ. Оқушылар «📥 Жәшік» белгісі бар сілтемелер бойынша жұмыс тапсырғанда, нәтижелер осында шығады.', resNote: 'Нәтижелер шифрланған: оларды тек сіз оқи аласыз. Бір жылдан артық сақталмайды.',
       resRefresh: '🔄 Жаңарту', resDelSel: '🗑 Таңдалғандарды жою', resDelQ: 'Таңдалған нәтижелерді ({n}) жою керек пе?', resDelP: 'Қайтару мүмкін емес.', resDeleted: 'Жойылды: {n}', selAll: 'барлығы',
-      resLocked: '🔒 {n} нәтиже ескі кілтпен құлыпталған (құпиясөз хат арқылы қалпына келтірілгеннен кейін). Ескі қалпына келтіру кодын енгізіңіз:', resOpenOld: 'Ашу', resOld: 'Ашылды: {n}',
-      delS: 'Аккаунтыңыз, барлық сілтемелер, баптаулар және жәшіктегі нәтижелер жойылады.', delP2: 'Аккаунтыңыз, барлық сілтемелер, баптаулар және жәшіктегі нәтижелер жойылады — сайтта да, ботта да. Оқушылар сіздің сілтемелеріңіз арқылы жұмыс тапсыра алмайды. Қайтару мүмкін емес.',
+      resLocked: '🔒 Жәшіктегі {n} ескі нәтиже құпиясөзбен құлыпталған. Құпиясөзді бір рет енгізіңіз — олар осында көшеді.', resOpenOld: 'Ашу', resOld: 'Ашылды: {n}',
+      delS: 'Аккаунтыңыз, барлық сілтемелер, баптаулар және нәтижелер жойылады.', delP2: 'Аккаунтыңыз, барлық сілтемелер, баптаулар және нәтижелер жойылады — сайтта да, ботта да. Оқушылар сіздің сілтемелеріңіз арқылы жұмыс тапсыра алмайды. Қайтару мүмкін емес.',
       cDur: 'Ұзақтығы', cLeave: 'Беттен шығу', cTry: 'Әрекет', cDev: 'Құрылғы', cScan: 'Сканер', right: 'дұрысы', loading: 'Жүктелуде…', opening: 'Ашылуда…', link: 'Сілтеме' },
     en: { tRes: '📊 Results', sideL3: 'Results in Telegram, on the site, in Google Sheets or in the scanner',
-      privL: 'By signing in you agree to the <a href="terms.html">Terms of Use</a> and the <a href="privacy.html">Privacy Policy</a>. Students’ results are kept in an encrypted inbox or in your own Google spreadsheet — only you can read them.',
-      rcP: 'If you forget your password, this code restores access to your account and to the results in your inbox. Without your password and this code nobody can read them — not even the site’s author. Save it: download it, take a photo or write it down. It is shown only once.',
+      privL: 'By signing in you agree to the <a href="terms.html">Terms of Use</a> and the <a href="privacy.html">Privacy Policy</a>. Students’ results are stored encrypted on the server, shown only in your account and deleted after a year.',
+      rcP: 'If you forget your password, this code gets you back into your account. Save it: download it, take a photo or write it down. It is shown only once.',
       mcP: 'A backup option if you have no recovery code. Access will be restored, but results received before the reset will open only with your old recovery code. The email may take 1–2 minutes (check Spam).',
-      e_dest: 'First connect Google Sheets or Telegram, or set a password for the inbox, in Settings', dWhere: 'Send to:', dTg: '✈️ Telegram', dBox: '📥 Inbox', dNeedTg: 'Link Telegram in Settings', dNeedBox: 'Set a password in Settings to turn on the inbox', dOne: 'At least one destination is needed',
-      e_nopw: 'This email has no password yet — get a code by email and set one', e_other: 'This work belongs to another link — open that link’s scanner', e_both: 'This Telegram already has its own inbox and password — sign in with Telegram', e_box: 'Could not create the inbox — try again', e_auth: 'Your sign-in has expired — please sign in again', e_kind: 'The server hasn’t been updated yet — try again in a minute',
+      e_dest: 'Connect Google Sheets or Telegram in Settings', dWhere: 'Send to:', dTg: '✈️ Telegram', dBox: '📥 Inbox', dNeedTg: 'Link Telegram in Settings', dNeedBox: 'Set a password in Settings to turn on the inbox', dOne: 'At least one destination is needed',
+      e_nopw: 'This email has no password yet — get a code by email and set one', e_other: 'This work belongs to another link — open that link’s scanner', e_both: 'This Telegram already has its own password — sign in with Telegram', e_box: 'Could not save — try again', e_auth: 'Your sign-in has expired — please sign in again', e_kind: 'The server hasn’t been updated yet — try again in a minute',
       gB: 'Sign in with Google', gS: 'with your Google account — no password', gH: 'Google Sheets', gConnB: 'Connect Google Sheets', gOn: 'Connected', gFolder: 'Open the folder in Drive', gOffB: 'Disconnect', gReB: 'Reconnect',
       gSafe: '<b>Safe.</b> Physics Lab can only access its own folder “Результаты ФО” and the spreadsheets in it. Your Drive, email, photos and documents stay out of reach — Google does not allow it. You can disconnect at any time.',
       gWhat: 'Results are written straight into a Google spreadsheet on your Drive: one folder, one file per activity, one sheet per link “date · class”.',
@@ -838,13 +873,13 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       gBroken: 'Google access was turned off. No results are lost — reconnect and they will be added to the spreadsheet automatically.', gAgainH: 'One more step', gAgainP: 'Google will ask you to confirm access once more — this keeps the spreadsheet filling even when you are not on the site.',
       dG: 'Google Sheet', dNeedG: 'Connect Google Sheets',
       e_gcode: 'Google did not confirm the sign-in — try again', e_gcfg: 'Google sign-in is not set up yet', e_gmail: 'This Google account has no verified email', e_gscope: 'In the Google window, tick access to Physics Lab files and connect again', e_gused: 'This Google account is already connected to another Physics Lab account — sign in with Google', e_gpopup: 'The browser did not open the Google window — allow pop-ups for this site', e_boxq: 'Too many sign-ups today — please try again tomorrow', e_unlock: 'Wrong password', e_crypto: 'This browser does not support encryption — please update it',
-      pwBoxHint: 'A password turns on the 📥 inbox on the site: a copy of the results that only you can read.', setPwH: 'Email and password', setPwP: 'The password opens your inbox on the site — an encrypted copy of the results that only you can read. You will also be able to sign in with your email.',
+      pwBoxHint: 'A password lets you sign in with your email.', setPwH: 'Email and password', setPwP: 'Set an email and password — then you can also sign in with your email.',
       allQ: 'Turn on the inbox for all your links?', allP: 'Results will still come to Telegram, and a copy will be kept in the inbox.', allYes: 'Yes, for all', allNew: 'Only for new links',
-      unH: '🔒 Results are locked', unP: 'Enter your password — the results will open only on this device.', unGo: 'Open',
+      unH: '🔒 Old results', unP: 'Enter your password once — old results from the inbox will move to the common list.', unGo: 'Open',
       resEmpty: 'No results yet. They will appear here when students submit work through links marked “📥 Inbox”.', resNote: 'Results are encrypted: only you can read them. They are kept for no longer than a year.',
       resRefresh: '🔄 Refresh', resDelSel: '🗑 Delete selected', resDelQ: 'Delete the selected results ({n})?', resDelP: 'This cannot be undone.', resDeleted: 'Deleted: {n}', selAll: 'all',
-      resLocked: '🔒 {n} results are locked with an old key (after a password reset by email). Enter your old recovery code:', resOpenOld: 'Open', resOld: 'Opened: {n}',
-      delS: 'Your account, all links, settings and the results in your inbox will be deleted.', delP2: 'Your account, all links, settings and the results in your inbox will be deleted — on the site and in the bot. Students will no longer be able to submit work through your links. This cannot be undone.',
+      resLocked: '🔒 {n} old results in the inbox are locked with your password. Enter it once and they will move here.', resOpenOld: 'Open', resOld: 'Opened: {n}',
+      delS: 'Your account, all links, settings and results will be deleted.', delP2: 'Your account, all links, settings and results will be deleted — on the site and in the bot. Students will no longer be able to submit work through your links. This cannot be undone.',
       cDur: 'Duration', cLeave: 'Left page', cTry: 'Attempt', cDev: 'Device', cScan: 'Scanner', right: 'correct', loading: 'Loading…', opening: 'Opening…', link: 'Link' }
   };
   ['ru', 'kz', 'en'].forEach(function (l) { for (var k in T2[l]) T[l][k] = T2[l][k]; });
@@ -860,6 +895,18 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       tgB: 'Sign in with Telegram', tgS: 'fastest if you already use @PhysicsLabot', tgLinkB: 'Link Telegram', opened: 'Open', closedS: 'Closed', menuOut: 'Sign out', toCab: 'Account' }
   };
   ['ru', 'kz', 'en'].forEach(function (l) { for (var k in T3[l]) T[l][k] = T3[l][k]; });
+  var T4 = {
+    ru: { resBtn: 'Результаты', resAll: 'Все результаты', resOnly: 'Только ссылка «{n}»', avg: 'средний', cFam: 'Фамилия', cNam: 'Имя', resSelAll: 'Выбрать все',
+      resEmpty: 'Пока никто не сдал. Результаты появятся здесь сразу после сдачи — по любой ссылке.', resNote: 'Нажмите на строку — откроется список. Нажмите на ученика — увидите его ответы. Результаты хранятся год.',
+      dWhere: 'Ещё присылать:', dHint: 'На сайте результаты сохраняются всегда.', resNone1: 'По этой ссылке пока никто не сдал.', resOf: 'из', tasks: 'Ответы по пунктам', when: 'Сдал' },
+    kz: { resBtn: 'Нәтижелер', resAll: 'Барлық нәтижелер', resOnly: 'Тек «{n}» сілтемесі', avg: 'орташа', cFam: 'Тегі', cNam: 'Аты', resSelAll: 'Барлығын таңдау',
+      resEmpty: 'Әзірге ешкім тапсырмады. Нәтижелер тапсырған бойда осында шығады — кез келген сілтеме бойынша.', resNote: 'Жолды басыңыз — тізім ашылады. Оқушыны басыңыз — жауаптарын көресіз. Нәтижелер бір жыл сақталады.',
+      dWhere: 'Қосымша жіберу:', dHint: 'Сайтта нәтижелер әрқашан сақталады.', resNone1: 'Бұл сілтеме бойынша әзірге ешкім тапсырмады.', resOf: '/', tasks: 'Тармақтар бойынша жауаптар', when: 'Тапсырды' },
+    en: { resBtn: 'Results', resAll: 'All results', resOnly: 'Only link “{n}”', avg: 'average', cFam: 'Surname', cNam: 'Name', resSelAll: 'Select all',
+      resEmpty: 'Nobody has submitted yet. Results appear here as soon as students submit — through any link.', resNote: 'Click a row to open the list. Click a student to see their answers. Results are kept for a year.',
+      dWhere: 'Also send to:', dHint: 'Results are always saved on the site.', resNone1: 'Nobody has submitted through this link yet.', resOf: 'of', tasks: 'Answers by item', when: 'Submitted' }
+  };
+  ['ru', 'kz', 'en'].forEach(function (l) { for (var k in T4[l]) T[l][k] = T4[l][k]; });
   var L = store('pl_lang'); if (!T[L]) L = /^(kk|kz)/i.test(navigator.language || '') ? 'kz' : /^ru/i.test(navigator.language || '') ? 'ru' : (navigator.language ? 'en' : 'ru');
   var t = T[L], sess = store('pl_sess'), ME = null;
   function tf(k, o) { var s = t[k] || ''; for (var x in o || {}) s = s.replace('{' + x + '}', o[x]); return s; }
@@ -920,8 +967,10 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       var s3 = document.createElement('script'); s3.src = 'https://accounts.google.com/gsi/client'; s3.async = true; s3.onload = function () { ok(); }; s3.onerror = function () { gisP = null; no(); }; document.head.appendChild(s3); });
     return gisP;
   }
-  if (!DEMO) call({ kind: 'pl_gcfg' }).then(function (r) { if (r && r.cid) { GCID = r.cid; $('#gBtn').classList.remove('hide'); gis().catch(function () {}); if (ME) drawCab(); } });
+  if (DEMO) { GCID = 'demo'; $('#gBtn').classList.remove('hide'); }
+  else call({ kind: 'pl_gcfg' }).then(function (r) { if (r && r.cid) { GCID = r.cid; $('#gBtn').classList.remove('hide'); gis().catch(function () {}); if (ME) drawCab(); } });
   function gCode(scope, cb) {
+    if (DEMO) { cb('demo'); return; }
     if (!GCID) { toast(t.e_gcfg); return; }
     function go() {
       google.accounts.oauth2.initCodeClient({ client_id: GCID, scope: scope, ux_mode: 'popup', select_account: scope.indexOf('drive') < 0,
@@ -1045,7 +1094,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     show('boot');
     call({ kind: 'pl_me' }).then(function (r) {
       if (!r.ok) { if (r.error === 'auth') { sess = null; store('pl_sess', null); } show('login'); if (r.error !== 'auth') toast(errText(r)); return; }
-      ME = r; if (r.lang && r.lang !== L && T[r.lang]) { L = r.lang; store('pl_lang', L); }
+      ME = r; window.__meT = Date.now(); if (r.lang && r.lang !== L && T[r.lang]) { L = r.lang; store('pl_lang', L); }
       show('cab'); $('#tabs button[data-p="links"]').click(); apply(); qlFromHash(); if (msg) toast(msg);
       var hw = location.hash.match(/new=([a-z0-9]+)/); if (hw && W.some(function (w) { return w[0] === hw[1]; })) { history.replaceState(null, '', location.pathname); newFor(hw[1]); }
     });
@@ -1060,8 +1109,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     $('#meAv').textContent = (nm.replace(/[^A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(function (x) { return x[0]; }).join('') || '•').toUpperCase();
     $('#meNm').textContent = nm;
     $('#noDest').classList.add('hide');
-    $('#tabRes').classList.toggle('hide', !ME.box);
-    if (!ME.box && $('#tabRes').classList.contains('on')) $('#tabs button[data-p="links"]').click();
+    $('#tabRes').classList.remove('hide');
     var al = allowed();
     store('pl_me', JSON.stringify({ n: nm, i: $('#meAv').textContent }));
     $('#mmN').textContent = nm; $('#mmM').textContent = ME.mail || (ME.tgu ? '@' + ME.tgu : '');
@@ -1072,8 +1120,9 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         '<div class="w"><span class="wi">' + w[1] + '</span><span>' + esc(wt(l.w)) + ' · ' + w[2] + t.kl + '</span></div>' +
         '<div class="urlRow"><span>' + esc(l.url.replace(/^https?:\/\//, '')) + '</span><button class="ib" data-a="copy" data-i="' + i + '" title="' + esc(stripE(t.copy)) + '">' + I('copy') + '</button><button class="ib" data-a="qr" data-i="' + i + '" title="QR">' + I('qr') + '</button></div>' +
         '<div class="stats"><div>' + esc(t.today) + '<b>' + l.today + '</b></div><div>' + esc(t.total) + '<b>' + l.total + '</b></div></div>' +
-        '<div class="dst"><span class="muted">' + esc(t.dWhere) + '</span>' + [1, 2].concat(GCID || (ME.g && ME.g.on) ? [4] : []).map(function (b) { var can = al & b, on = l.d & b;
-          return '<button data-a="dt" data-b="' + b + '" data-i="' + i + '" class="' + (on ? 'on' : '') + (can ? '' : ' off') + '" title="' + esc(can ? '' : b === 1 ? t.dNeedTg : b === 2 ? t.dNeedBox : t.dNeedG) + '">' + (b === 4 ? GG : I(b === 1 ? 'send' : 'inbox')) + esc(stripE(b === 1 ? t.dTg : b === 2 ? t.dBox : t.dG)) + '</button>'; }).join('') + '</div>' +
+        '<button class="resB" data-a="res" data-i="' + i + '">' + I('chart') + esc(t.resBtn) + (resN(l) ? '<span class="n">' + resN(l) + '</span>' : '') + '</button>' +
+        '<div class="dst" style="margin-top:10px"><span class="muted">' + esc(t.dWhere) + '</span>' + [1].concat(GCID || (ME.g && ME.g.on) || DEMO ? [4] : []).map(function (b) { var can = al & b, on = l.d & b;
+          return '<button data-a="dt" data-b="' + b + '" data-i="' + i + '" class="' + (on ? 'on' : '') + (can ? '' : ' off') + '" title="' + esc(can ? '' : b === 1 ? t.dNeedTg : b === 2 ? t.dNeedBox : t.dNeedG) + '">' + (b === 4 ? GG : I(b === 1 ? 'send' : 'inbox')) + esc(stripE(b === 1 ? t.dTg : b === 2 ? t.dBox : t.dG)) + '</button>'; }).join('') + '<span class="dsth">' + esc(t.dHint) + '</span></div>' +
         (l.m >= 2 ? '<button class="b green scanB" data-a="scan" data-i="' + i + '">' + I('scan') + esc(stripE(t.scanBtn)) + '</button>' : '') +
         '<div class="foot"><button class="sw' + (l.open ? ' on' : '') + '" data-a="tog" data-i="' + i + '"><span class="k"></span><span>' + esc(l.open ? t.opened : t.closedS) + '</span></button><span class="sp"></span><button class="ib red" data-a="del" data-i="' + i + '" title="' + esc(t.del) + '">' + I('trash') + '</button></div></div>';
     }).join('') : '<div class="card empty">' + esc(t.empty) + '</div>';
@@ -1085,11 +1134,12 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         if (a === 'qr') qrShow(l);
         if (a === 'scan') scanOpen(l);
         if (a === 'mode') modeShow(l.m);
+        if (a === 'res') resFor(l.c);
         if (a === 'tog') { b.disabled = true; call({ kind: 'pl_ltog', c: l.c }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l)] = r.link; drawCab(); toast(r.link.open ? t.isOpen : t.isClosed); } else { b.disabled = false; toast(errText(r)); } }); }
         if (a === 'dt') { var bt = +b.getAttribute('data-b');
           if (bt === 4 && !(allowed() & 4)) { gAsk(function () { var l2 = ME.links.filter(function (x) { return x.c === l.c; })[0]; if (l2) call({ kind: 'pl_dest', c: l2.c, d: l2.d | 4 }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l2)] = r.link; drawCab(); } }); }); return; }
           if (!(allowed() & bt)) { toast(bt === 1 ? t.dNeedTg : t.dNeedBox); return; }
-          var nd = (l.d ^ bt) & allowed(); if (!nd) { toast(t.dOne); return; }
+          var nd = (l.d ^ bt) & allowed();
           b.disabled = true; call({ kind: 'pl_dest', c: l.c, d: nd }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l)] = r.link; ME.dl = nd; drawCab(); toast(t.saved); } else { b.disabled = false; toast(errText(r)); } }); }
         if (a === 'del') ask(t.delQ + ' «' + l.name + '»?', t.delP, t.del, function () { call({ kind: 'pl_ldel', c: l.c }).then(function (r) { if (r.ok) { ME.links.splice(ME.links.indexOf(l), 1); drawCab(); toast(t.deleted); } else toast(errText(r)); }); });
       };
@@ -1146,7 +1196,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   }
   function modeShow(m) { var d = mode(m); $('#nTitle').textContent = d[1]; $('#nSteps').textContent = MD[L].how; $('#nBody').innerHTML = '<div class="mgrid one">' + modeCard(m, false) + '</div>'; $('#nBody details').open = true; $('#ovNew').classList.add('on'); }
   function newFor(w) { nw = { g: wk(w)[2], w: w }; $('#nTitle').textContent = stripE(t.newLink); step(2); $('#ovNew').classList.add('on'); }
-  function allowed() { return (ME && ME.tg ? 1 : 0) | (ME && ME.box ? 2 : 0) | (ME && ME.g && ME.g.on ? 4 : 0); }
+  function allowed() { return (ME && ME.tg ? 1 : 0) | (ME && ME.g && ME.g.on ? 4 : 0); }
   function nbits(d) { return (d & 1) + (d >> 1 & 1) + (d >> 2 & 1); }
   /* задать почту и пароль (учитель из Telegram или вошедший кодом) → ящик */
   function setOpen() {
@@ -1158,9 +1208,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         return call(Object.assign({ kind: 'pl_setpw', email: m }, nb.args)).then(function (r) {
           if (!r.ok) { er.textContent = errText(r); return; }
           keepK(K); ME = r; closeAll(); drawCab();
-          showRc(nb.rc, function () {
-            if (ME.tg && ME.links.length) askAll();
-          }); }); }); }); });
+          showRc(nb.rc, function () {}); }); }); }); });
     };
   }
   function askAll() {
@@ -1228,7 +1276,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   }
   function copy(u) { try { navigator.clipboard.writeText(u); } catch (e) {} toast(t.copied); }
   $('#nmSave').onclick = function () { var n = $('#nmIn').value.trim(); if (!n) return; call({ kind: 'pl_name', n: n }).then(function (r) { if (r.ok) { ME = r; drawCab(); toast(t.saved); } else toast(errText(r)); }); };
-  $$('#tabs button').forEach(function (b) { b.onclick = function () { $$('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.getAttribute('data-p')); }); if (b.getAttribute('data-p') === 'res') resOpen(); window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
+  $$('#tabs button').forEach(function (b) { b.onclick = function () { $$('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.getAttribute('data-p')); }); if (b.getAttribute('data-p') === 'res') resOpen(true); if (b.getAttribute('data-p') === 'links' && ME && Date.now() - (window.__meT || 0) > 4000) { drawCab(); meRefresh(); } window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
   /* ── QR ссылки ── */
   function qrShow(l) { $('#qrT').textContent = l.name + ' · ' + wt(l.w); $('#qrBig').src = qrImg(l.url, 600); $('#qrU').textContent = l.url.replace(/^https?:\/\//, ''); $('#qrFull').classList.add('on'); }
   $('#qrClose').onclick = function () { $('#qrFull').classList.remove('on'); };
@@ -1245,12 +1293,12 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       $$('#nBody [data-m]').forEach(function (x) { x.onclick = function () { nw.m = +x.getAttribute('data-m'); step(3); }; }); $('#nBack').onclick = function () { step(1); }; }
     if (k === 3) { var al = allowed(), d0 = (ME.dl & al) || al;
       b.innerHTML = '<label class="muted" style="font-size:14.5px">' + esc(t.nameQ) + '</label><input class="t" id="nName" maxlength="30" style="margin-top:6px">' +
-        (nbits(al) > 1 ? '<div class="muted" style="font-size:14px;margin-top:12px;font-weight:600">' + esc(t.dWhere) + '</div>' + [1, 2, 4].filter(function (x) { return al & x; }).map(function (x) { return '<label class="chk" style="margin-top:6px"><input type="checkbox" data-nd="' + x + '"' + (d0 & x ? ' checked' : '') + '><span>' + esc(x === 1 ? t.dTg : x === 2 ? t.dBox : '📊 ' + t.dG) + '</span></label>'; }).join('') : '') +
+        (al ? '<div class="muted" style="font-size:14px;margin-top:12px;font-weight:600">' + esc(t.dWhere) + '</div>' + [1, 4].filter(function (x) { return al & x; }).map(function (x) { return '<label class="chk" style="margin-top:6px"><input type="checkbox" data-nd="' + x + '"' + (d0 & x ? ' checked' : '') + '><span>' + esc(x === 1 ? t.dTg : x === 2 ? t.dBox : '📊 ' + t.dG) + '</span></label>'; }).join('') : '') +
         '<div class="err" id="nErr"></div><div class="row"><button class="b sec" id="nBack">' + t.back + '</button><button class="b" id="nGo">' + t.create + '</button></div>';
       $('#nName').focus(); $('#nBack').onclick = function () { step(2); }; $('#nName').onkeydown = function (e) { if (e.key === 'Enter') $('#nGo').click(); };
       $('#nGo').onclick = function () { var v = $('#nName').value.trim(); if (!v) { $('#nName').focus(); return; }
-        var dd = nbits(al) > 1 ? $$('#nBody [data-nd]').reduce(function (s2, x) { return s2 | (x.checked ? +x.getAttribute('data-nd') : 0); }, 0) : al;
-        if (!dd) { $('#nErr').textContent = t.dOne; return; } var g = this; g.disabled = true;
+        var dd = al ? $$('#nBody [data-nd]').reduce(function (s2, x) { return s2 | (x.checked ? +x.getAttribute('data-nd') : 0); }, 0) : al;
+        var g = this; g.disabled = true;
         call({ kind: 'pl_lnew', w: nw.w, m: nw.m, name: v, d: dd }).then(function (r) { g.disabled = false; if (!r.ok) { $('#nErr').textContent = errText(r); return; } ME.links.unshift(r.link); ME.dl = r.link.d; drawCab(); done(r.link); }); }; }
   }
   function done(l) {
@@ -1379,80 +1427,97 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   function mmss(ms) { if (ms == null) return ''; var s2 = Math.max(0, Math.round(ms / 1000)); return Math.floor(s2 / 60) + ':' + p2(s2 % 60); }
   function rq(q) { var kz = L === 'kz'; return { n: (kz && q[1]) || q[0], a: (kz && q[3]) || q[2], r: (kz && q[5]) || q[4], ok: !!q[6] }; }
   function resMsg(h) { $('#resBox').innerHTML = '<div class="card empty">' + h + '</div>'; }
-  function resOpen(force) {
-    if (!ME || !ME.box) return;
+  function resOpen(force) {                    /* результаты есть у всех: сервер хранит их сам, пароль не нужен */
+    if (!ME) return;
     if (RS && !force) { drawRes(); return; }
     resMsg('<div class="spin" style="margin:10px auto"></div>' + esc(t.loading));
-    unlockBox().then(function (bx) {
-      return call({ kind: 'pl_res' }).then(function (r) {
-        if (!r.ok) throw r;
-        resMsg('<div class="spin" style="margin:10px auto"></div>' + esc(t.opening));
-        var items = [], locked = [], list = r.items.slice(), i = 0;
-        function next() {
-          var part = list.slice(i, i + 25); i += 25;
-          if (!part.length) return Promise.resolve();
-          return Promise.all(part.map(function (it) {
-            var pk = bx.keys[it[2]]; if (!pk) { locked.push(it); return; }
-            return PLC.open(pk, it[3]).then(function (d) { d.id = it[0]; d.ts = d.ts || it[1]; items.push(d); }, function () { locked.push(it); });
-          })).then(next);
-        }
-        return next().then(function () { RS = { items: items, locked: locked, sel: {} }; drawRes(); });
-      });
+    call({ kind: 'pl_res2' }).then(function (r) {
+      if (!r.ok) throw r;
+      var f = RS && RS.f, op = RS ? RS.open : null;
+      RS = { items: r.items || [], sel: {}, open: op || {}, det: {}, f: f || '', locked: r.locked || 0 };
+      drawRes();
     }).catch(function (e) {
-      if (e && e.error === 'cancel') { resMsg('<button class="b" id="resUn">' + esc(t.unGo) + '</button><p class="muted small" style="margin:10px 0 0">' + esc(t.unP) + '</p>'); $('#resUn').onclick = function () { resOpen(true); }; return; }
       resMsg(esc(errText(e && e.error ? e : 'net')) + '<div class="row" style="justify-content:center"><button class="b sec" id="resRe" style="flex:0 0 auto">' + esc(t.resRefresh) + '</button></div>'); $('#resRe').onclick = function () { resOpen(true); };
     });
   }
-  function resGroups() {                       /* работа → «дата · подпись ссылки» → результаты */
-    var W2 = {};
-    RS.items.forEach(function (d) {
-      var w = W2[d.w] = W2[d.w] || { w: d.w, last: 0, g: {} };
-      var gk = dstr(d.ts) + ' · ' + (d.ln || '—'), g = w.g[gk] = w.g[gk] || { name: gk, last: 0, items: [] };
-      g.items.push(d); g.last = Math.max(g.last, d.ts); w.last = Math.max(w.last, d.ts);
-    });
-    return Object.keys(W2).map(function (k) { var w = W2[k];
-      w.gs = Object.keys(w.g).map(function (x) { w.g[x].items.sort(function (a, b) { return a.ts - b.ts; }); return w.g[x]; }).sort(function (a, b) { return b.last - a.last; });
-      return w; }).sort(function (a, b) { return b.last - a.last; });
+  function resMigrate(btn) {                   /* старые результаты из ящика: пароль → расшифровать здесь → сервер перекладывает в общий архив */
+    busy(btn, function () { return unlockBox().then(function (bx) { return call({ kind: 'pl_res' }).then(function (r) {
+      if (!r.ok) throw r;
+      var old = r.items.filter(function (it) { return /^v1:/.test(it[3]); }), out = [];
+      return Promise.all(old.map(function (it) { var pk = bx.keys[it[2]]; if (!pk) return; return PLC.open(pk, it[3]).then(function (d) { out.push([it[0], d]); }, function () {}); })).then(function () {
+        var parts = []; for (var i = 0; i < out.length; i += 100) parts.push(out.slice(i, i + 100));
+        return parts.reduce(function (pr, p) { return pr.then(function () { return call({ kind: 'pl_resmig', items: p }); }); }, Promise.resolve())
+          .then(function () { toast(tf('resOld', { n: out.length })); resOpen(true); });
+      }); }); }).catch(function (e) { if (!(e && e.error === 'cancel')) toast(errText(e && e.error ? e : 'net')); }); });
   }
+  function resN(l) { if (RS && RS.items) return RS.items.filter(function (d) { return d.c === l.c; }).length; return l.total || 0; }
+  function meRefresh() { window.__meT = Date.now(); call({ kind: 'pl_me' }).then(function (r) { if (r && r.ok && ME) { ME = r; drawCab(); } }); }
+  function resFor(c) {                          /* кнопка «📊 Результаты» на карточке ссылки */
+    window.__resF = c;
+    $('#tabs button[data-p="res"]').click();
+  }
+  function resGroups() {                       /* одна строка = ссылка + дата */
+    var G = {};
+    RS.items.forEach(function (d) {
+      var k = (d.c || d.ln || '—') + '|' + dstr(d.ts);
+      var g = G[k] = G[k] || { key: k, c: d.c, ln: d.ln || '—', w: d.w, day: dstr(d.ts), name: dstr(d.ts) + ' · ' + (d.ln || '—'), last: 0, items: [] };
+      g.items.push(d); g.last = Math.max(g.last, d.ts);
+    });
+    return Object.keys(G).map(function (k) { G[k].items.sort(function (a, b) { return a.ts - b.ts; }); return G[k]; }).sort(function (a, b) { return b.last - a.last; });
+  }
+  function scCls(sc) { return sc >= 8 ? 'sc9' : sc >= 5 ? 'sc6' : 'sc0'; }
   function drawRes() {
-    var nSel = Object.keys(RS.sel).length, ws = resGroups(), gi = 0;
+    if (window.__resF) { RS.f = window.__resF; window.__resF = ''; RS.open = {}; }
+    var nSel = Object.keys(RS.sel).length, all = resGroups(), gs = RS.f ? all.filter(function (g) { return g.c === RS.f; }) : all;
+    if (RS.f && gs.length) gs.forEach(function (g) { if (RS.open[g.key] === undefined) RS.open[g.key] = 1; });
+    else if (!RS.f && gs.length && !Object.keys(RS.open).length) RS.open[gs[0].key] = 1;
+    var lnk = RS.f ? (ME.links.filter(function (l) { return l.c === RS.f; })[0] || { name: (gs[0] || {}).ln || RS.f }) : null;
     var h = '<div class="resTop"><button class="b sec" id="resRe">' + I('refresh') + esc(stripE(t.resRefresh)) + '</button><button class="b red" id="resDel"' + (nSel ? '' : ' disabled') + '>' + I('trash') + esc(stripE(t.resDelSel)) + (nSel ? ' (' + nSel + ')' : '') + '</button></div>' +
-      '<p class="muted small" style="margin:0 0 12px">' + esc(t.resNote) + '</p>';
-    if (RS.locked.length) h += '<div class="note">' + esc(tf('resLocked', { n: RS.locked.length })) + '<div class="row"><input class="t" id="oldRc" placeholder="XXXX-XXXX-XXXX" style="text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace"><button class="b" id="oldGo" style="flex:0 0 auto">' + esc(t.resOpenOld) + '</button></div><div class="err" id="oldErr"></div></div>';
-    if (!RS.items.length) h += '<div class="card empty">' + esc(t.resEmpty) + '</div>';
-    ws.forEach(function (w, wi) {
-      var wd = wk(w.w);
-      h += '<div class="rw"><div class="hh"><b>' + wd[1] + ' ' + esc(wt(w.w)) + ' · ' + wd[2] + esc(t.kl) + '</b><button class="b sec" data-x="xl" data-w="' + wi + '">' + I('dl') + esc(stripE(t.xl)) + '</button>' + (ME.mail ? '<button class="b sec" data-x="ml" data-w="' + wi + '">' + I('mail') + esc(stripE(t.toMail)) + '</button>' : '') + '</div>';
-      w.gs.forEach(function (g) {
-        var all = g.items.every(function (d) { return RS.sel[d.id]; });
-        h += '<details class="rg"' + (gi++ < 3 ? ' open' : '') + '><summary><input type="checkbox" data-g="' + wi + '|' + esc(g.name) + '"' + (all ? ' checked' : '') + ' title="' + esc(t.selAll) + '"><span>' + esc(g.name) + '</span><span class="n">' + g.items.length + '</span></summary>' +
-          '<table class="rt"><thead><tr><th></th><th>№</th><th>' + esc(t.cFio) + '</th><th>' + esc(t.cCls) + '</th><th>' + esc(t.cScore) + '</th><th>' + esc(t.cTime) + '</th></tr></thead><tbody>' +
-          g.items.map(function (d, i) { return '<tr><td><input type="checkbox" data-s="' + esc(d.id) + '"' + (RS.sel[d.id] ? ' checked' : '') + '></td><td>' + (i + 1) + '</td><td><a data-d="' + esc(d.id) + '">' + esc((d.fam + ' ' + d.nam).trim() || '—') + '</a></td><td>' + esc(d.cls) + '</td><td class="s">' + d.sc + '/10</td><td>' + hm(d.ts) + (d.sn ? ' 🛡📷' : '') + '</td></tr>'; }).join('') +
-          '</tbody></table></details>';
-      });
-      h += '</div>';
+      (lnk ? '<div class="rfl">' + I('link') + '<span>' + esc(tf('resOnly', { n: lnk.name })) + '</span><button id="resAllB">' + esc(t.resAll) + '</button></div>' : '') +
+      '<p class="muted small" style="margin:0 0 12px">' + esc(t.resNote) + '</p>' +
+      (RS.locked && ME.box ? '<div class="note" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px">' + esc(tf('resLocked', { n: RS.locked })) + '</span><button class="b" id="migB" style="flex:0 0 auto">' + esc(t.resOpenOld) + '</button></div>' : '');
+    if (!gs.length) h += '<div class="card empty">' + esc(RS.f ? t.resNone1 : t.resEmpty) + '</div>';
+    gs.forEach(function (g, gi) {
+      var wd = wk(g.w), avg = g.items.reduce(function (s2, d) { return s2 + (+d.sc || 0); }, 0) / g.items.length;
+      var allSel = g.items.every(function (d) { return RS.sel[d.id]; });
+      h += '<details class="rs" data-k="' + esc(g.key) + '"' + (RS.open[g.key] ? ' open' : '') + '><summary><span class="ar">▶</span><span class="t1">' + esc(g.ln) + '</span>' +
+        '<span class="cnt"><b>' + g.items.length + '</b>' + esc(t.avg) + ' ' + String(Math.round(avg * 10) / 10).replace('.', ',') + '</span>' +
+        '<span class="t2">' + wd[1] + ' ' + esc(wt(g.w)) + ' · ' + esc(g.day) + '</span></summary>';
+      if (RS.open[g.key]) {
+        h += '<div class="bd"><div class="tb"><label><input type="checkbox" data-ga="' + gi + '"' + (allSel ? ' checked' : '') + '>' + esc(t.resSelAll) + '</label>' +
+          '<button class="b sec" data-x="xl" data-g="' + gi + '">' + I('dl') + esc(stripE(t.xl)) + '</button>' + (ME.mail ? '<button class="b sec" data-x="ml" data-g="' + gi + '">' + I('mail') + esc(stripE(t.toMail)) + '</button>' : '') + '</div>' +
+          '<table class="rt2"><thead><tr><th></th><th class="hn">№</th><th>' + esc(t.cFam) + '</th><th>' + esc(t.cNam) + '</th><th>' + esc(t.cCls) + '</th><th>' + esc(t.cScore) + '</th><th>' + esc(t.cLeave) + '</th><th class="hm">' + esc(t.cTime) + '</th></tr></thead><tbody>' +
+          g.items.map(function (d, i) {
+            var op = RS.det[d.id];
+            return '<tr class="rr' + (op ? ' op' : '') + '" data-d="' + esc(d.id) + '"><td><input type="checkbox" data-s="' + esc(d.id) + '"' + (RS.sel[d.id] ? ' checked' : '') + '></td><td class="hn">' + (i + 1) + '</td><td><b>' + esc(d.fam || '—') + '</b></td><td>' + esc(d.nam || '') + '</td><td>' + esc(d.cls || '') + '</td>' +
+              '<td class="sc ' + scCls(d.sc) + '"><b>' + d.sc + '/10</b></td><td class="' + (d.bl ? 'bl' : '') + '">' + (d.bl || '—') + '</td><td class="hm">' + hm(d.ts) + (d.sn ? ' 🛡📷' : '') + '</td></tr>' +
+              (op ? '<tr class="dt"><td colspan="8"><div class="dtm"><span>🕒 ' + esc(t.when) + ': ' + dstr(d.ts) + ' ' + hm(d.ts) + '</span>' + (d.du != null ? '<span>⏱ ' + mmss(d.du) + '</span>' : '') +
+                '<span>' + esc(t.cTry) + ': ' + (d.tr || 1) + '</span>' + (d.dv ? '<span>' + esc(d.dv) + '</span>' : '') + (d.sn ? '<span>🛡📷 ' + esc(t.cScan) + ' ✓</span>' : '') + '</div>' +
+                '<ul class="dta">' + (d.r || []).map(function (q) { var x = rq(q); return '<li>' + (x.ok ? '✅' : '❌') + ' <b>' + esc(x.n) + '</b> = ' + esc(x.a || '—') + (x.ok ? '' : '<small>' + esc(t.right) + ': ' + esc(x.r) + '</small>') + '</li>'; }).join('') + '</ul></td></tr>' : '');
+          }).join('') + '</tbody></table></div>';
+      }
+      h += '</details>';
     });
     $('#resBox').innerHTML = h;
     $('#resRe').onclick = function () { resOpen(true); };
+    if ($('#migB')) $('#migB').onclick = function () { resMigrate(this); };
+    if ($('#resAllB')) $('#resAllB').onclick = function () { RS.f = ''; RS.open = {}; drawRes(); };
     $('#resDel').onclick = function () {
       var ids = Object.keys(RS.sel); if (!ids.length) return;
       ask(tf('resDelQ', { n: ids.length }), t.resDelP, t.del, function () {
-        call({ kind: 'pl_resdel', ids: ids }).then(function (r) {
+        call({ kind: 'pl_resdel2', ids: ids }).then(function (r) {
           if (!r.ok) { toast(errText(r)); return; }
           RS.items = RS.items.filter(function (d) { return !RS.sel[d.id]; }); RS.sel = {}; drawRes(); toast(tf('resDeleted', { n: r.n })); }); });
     };
-    $$('#resBox [data-s]').forEach(function (c) { c.onchange = function () { var id = c.getAttribute('data-s'); if (c.checked) RS.sel[id] = 1; else delete RS.sel[id]; drawRes(); }; });
-    $$('#resBox [data-g]').forEach(function (c) {
-      c.onclick = function (e) { e.stopPropagation(); };
-      c.onchange = function () { var a = c.getAttribute('data-g').split('|'), w = ws[+a[0]], g = w.gs.filter(function (x) { return x.name === a.slice(1).join('|'); })[0];
-        g.items.forEach(function (d) { if (c.checked) RS.sel[d.id] = 1; else delete RS.sel[d.id]; }); drawRes(); };
-    });
-    $$('#resBox [data-d]').forEach(function (a) { a.onclick = function () { var id = a.getAttribute('data-d'); resShow(RS.items.filter(function (d) { return d.id === id; })[0]); }; });
-    $$('#resBox [data-x]').forEach(function (b) { b.onclick = function () { var w = ws[+b.getAttribute('data-w')], blob = xlsxBlob(resSheets(w)), name = resFile(w);
+    $$('#resBox details.rs').forEach(function (el) { el.querySelector('summary').onclick = function (e) { e.preventDefault(); var k = el.getAttribute('data-k'); if (RS.open[k]) delete RS.open[k]; else RS.open[k] = 1; drawRes(); }; });
+    $$('#resBox [data-s]').forEach(function (c) { c.onclick = function (e) { e.stopPropagation(); }; c.onchange = function () { var id = c.getAttribute('data-s'); if (c.checked) RS.sel[id] = 1; else delete RS.sel[id]; drawRes(); }; });
+    $$('#resBox [data-ga]').forEach(function (c) { c.onchange = function () { gs[+c.getAttribute('data-ga')].items.forEach(function (d) { if (c.checked) RS.sel[d.id] = 1; else delete RS.sel[d.id]; }); drawRes(); }; });
+    $$('#resBox tr.rr').forEach(function (tr) { tr.onclick = function () { var id = tr.getAttribute('data-d'); if (RS.det[id]) delete RS.det[id]; else RS.det[id] = 1; drawRes(); }; });
+    $$('#resBox [data-x]').forEach(function (b) { b.onclick = function () {
+      var g = gs[+b.getAttribute('data-g')], w = { w: g.w, gs: [g] }, blob = xlsxBlob(resSheets(w)), name = resFile(w).replace(/\.xlsx$/, ' ' + g.ln.replace(/[\\\/:*?"<>|]+/g, ' ') + '.xlsx');
       if (b.getAttribute('data-x') === 'xl') { save(blob, name); return; }
-      var tab = { w: wt(w.w), g: w.gs.map(function (g) { return { n: g.name, r: g.items.map(function (d) { return [d.fam, d.nam, d.cls, d.sc, d.bl || 0]; }) }; }) };
-      b.disabled = true; blobB64(blob).then(function (b64) { return call({ kind: 'pl_mailres', file: name, b64: b64, n: w.gs.length, l: L, tab: tab }); }).then(function (r) { b.disabled = false; toast(r.ok ? tf('scMailed', { m: r.mail || ME.mail }) : errText(r)); }); }; });
-    if ($('#oldGo')) $('#oldGo').onclick = function () { resOld(this); };
+      var tab = { w: wt(g.w), g: [{ n: g.name, r: g.items.map(function (d) { return [d.fam, d.nam, d.cls, d.sc, d.bl || 0]; }) }] };
+      b.disabled = true; blobB64(blob).then(function (b64) { return call({ kind: 'pl_mailres', file: name, b64: b64, n: 1, l: L, tab: tab }); }).then(function (r) { b.disabled = false; toast(r.ok ? tf('scMailed', { m: r.mail || ME.mail }) : errText(r)); }); }; });
   }
   function resShow(d) {
     if (!d) return;
