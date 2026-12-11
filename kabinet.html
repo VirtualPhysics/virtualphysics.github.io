@@ -228,6 +228,14 @@ i[data-ic]{display:inline-flex;align-items:center;justify-content:center;flex:no
 .lb .ic{width:40px;height:40px;border-radius:12px;background:#eef3ff;color:var(--bl)}
 .lb .ic .ico{width:21px;height:21px}
 .tgb .ic{background:#e7f6fe}
+.ggb .ic{background:#fff;border:1px solid var(--bd)}
+svg.gg{width:20px;height:20px;flex:none}
+.dst button svg.gg{width:14px;height:14px}
+.gsafe{display:flex;gap:10px;align-items:flex-start;background:#ecfbf3;border:1px solid #bfe9d2;color:#14532d;border-radius:12px;padding:11px 13px;font-size:14.5px;line-height:1.45;margin:8px 0 0}
+.gsafe b{color:#0f3d22}
+.note.red{background:#fff0f0;border-color:#f3c2c2;color:#7a1d1d;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.note.red .b{flex:0 0 auto}
+.acc .gok{color:#16794a;font-weight:700}
 .stud .ic{background:#fff;color:#1c7a43}
 #pwBox{animation:pop .2s ease}
 /* кабинет: каркас */
@@ -376,6 +384,7 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
   <div class="loginBox">
     <h1 data-i="loginH"></h1>
     <p class="muted" style="margin:0 0 6px" data-i="loginP"></p>
+    <button class="lb ggb hide" id="gBtn"><span class="ic"><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><span><span data-i="gB"></span><small data-i="gS"></small></span></button>
     <button class="lb tgb" id="tgBtn"><span class="ic"></span><span><span data-i="tgB"></span><small data-i="tgS"></small></span></button>
     <button class="lb" id="pwBtn"><span class="ic"><i data-ic="mail"></i></span><span><span data-i="pwB"></span><small data-i="pwS"></small></span></button>
     <div class="box hide" id="pwBox">
@@ -445,6 +454,7 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
       <div class="pane on" id="p-links">
         <div class="ph"><div><h1 data-i="hLinks"></h1><p class="muted" id="linksSub"></p></div><button class="b" id="newLink"><i data-ic="plus"></i><span data-i="newLinkS"></span></button></div>
         <div class="note hide" id="noDest"></div>
+        <div class="note red hide" id="gWarn"><span style="flex:1 1 260px" data-i="gBroken"></span><button class="b" id="gWarnB" data-i="gReB"></button></div>
         <div class="links" id="links"></div>
       </div>
       <div class="pane" id="p-res"><div class="ph"><div><h1 data-i="hRes"></h1></div></div><div id="resBox"></div></div>
@@ -456,6 +466,7 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
             <h2 data-i="accH"></h2>
             <div class="acc"><span class="ic"><i data-ic="user"></i></span><div><b data-i="nameL"></b><div class="row" style="margin-top:6px"><input class="t" id="nmIn" maxlength="40"><button class="b sec" id="nmSave" style="flex:0 0 auto" data-i="save"></button></div></div></div>
             <div class="acc"><span class="ic"><i data-ic="send"></i></span><div><b>Telegram</b><br><small class="muted" id="tgInfo"></small><div class="acts"><button class="b sec hide" id="tgLinkB"><span class="tgi"></span><span data-i="tgLinkB"></span></button></div></div></div>
+            <div class="acc hide" id="gAcc"><span class="ic"><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><div><b data-i="gH"></b><br><small class="muted" id="gInfo"></small><div id="gSafe2"></div><div class="acts" id="gActs"></div></div></div>
             <div class="acc"><span class="ic"><i data-ic="mail"></i></span><div><b data-i="mailPwL"></b><br><small class="muted" id="mlInfo"></small><div class="acts" id="mlActs"></div></div></div>
             <div class="acc"><span class="ic"><i data-ic="cam"></i></span><div><b data-i="pcL"></b><br><small class="muted" data-i="pcS"></small></div></div>
           </div>
@@ -702,7 +713,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       scAim: 'Наведите камеру на QR-код ученика', scAsk: 'попросите нажать число', scOk: 'принято', scWait: 'Проверяю код…', scRest: 'Восстановлено с прошлого раза: {n}. Не забудьте скачать.', scClearQ: 'Очистить таблицу? Сначала скачайте Excel, если ещё не скачали.', scCam: 'Нет доступа к камере. Разрешите камеру для этого сайта в настройках браузера.', scNoCam: 'Камера не найдена',
       scMailed: 'Отправлено на {m}', scSaveQ: 'В таблице есть результаты. Вы скачали Excel или отправили на почту?', scLeave: 'Закрыть сканер',
       e_qr: 'Это не QR-код работы', e_old: 'Код устарел — пусть ученик покажет QR ещё раз', e_foreign: 'Это работа по чужой ссылке', e_gone: 'Работа не найдена — пусть ученик отправит её ещё раз', e_sig: 'Код не подтверждён', e_num: 'Ученик нажал не то число — отсканируйте ещё раз', e_limit: 'На сегодня отправок на почту больше нет — скачайте Excel', e_nomail: 'Сначала привяжите почту',
-      e_mail: 'Проверьте адрес почты', e_wait: 'Новый код можно получить через минуту', e_quota: 'Сегодня письма закончились — используйте код восстановления или попробуйте завтра', e_send: 'Не удалось отправить письмо — попробуйте ещё раз', e_code: 'Неверный код', e_expired: 'Код устарел — запросите новый', e_tg: 'Telegram не подтвердил вход — попробуйте ещё раз', e_net: 'Нет связи с сервером — проверьте интернет', e_max: 'Слишком много ссылок — удалите ненужные', e_dest: 'Для обычных ссылок привяжите Telegram в настройках', e_has: 'К аккаунту уже привязан другой Telegram',
+      e_mail: 'Проверьте адрес почты', e_wait: 'Новый код можно получить через минуту', e_quota: 'Сегодня письма закончились — используйте код восстановления или попробуйте завтра', e_send: 'Не удалось отправить письмо — попробуйте ещё раз', e_code: 'Неверный код', e_expired: 'Код устарел — запросите новый', e_tg: 'Telegram не подтвердил вход — попробуйте ещё раз', e_net: 'Нет связи с сервером — проверьте интернет', e_max: 'Слишком много ссылок — удалите ненужные', e_dest: 'Сначала в настройках подключите Google Таблицы, Telegram или задайте пароль для ящика', e_has: 'К аккаунту уже привязан другой Telegram',
       e_pw: 'Пароль должен быть не короче 8 символов', e_name: 'Напишите, как вас зовут', e_agree: 'Поставьте галочку согласия', e_taken: 'Эта почта уже зарегистрирована — войдите или восстановите пароль', e_bad: 'Неверная почта или пароль', e_badrc: 'Неверная почта или код восстановления', e_locked: 'Слишком много попыток. Попробуйте через {n} мин.', e_oldpw: 'Неверный текущий пароль',
       moved: 'Telegram привязан — ссылки из бота теперь здесь', welcome: 'Добро пожаловать!',
       delH: 'Удаление аккаунта', delS: 'Удалятся ваш аккаунт, все ссылки и настройки.', delB: '🗑 Удалить аккаунт', delQ2: 'Удалить аккаунт навсегда?', delP2: 'Будут удалены ваш аккаунт, все ссылки и настройки — на сайте и в боте. Ученики больше не смогут сдавать работы по вашим ссылкам. Вернуть нельзя.', delW: 'УДАЛИТЬ', delLbl: 'Для подтверждения напишите слово', delB2: 'Удалить навсегда', delDone: 'Аккаунт удалён',
@@ -732,7 +743,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       scAim: 'Камераны оқушының QR кодына бағыттаңыз', scAsk: 'мына санды басуын сұраңыз', scOk: 'қабылданды', scWait: 'Код тексерілуде…', scRest: 'Өткен жолдан қалпына келтірілді: {n}. Жүктеп алуды ұмытпаңыз.', scClearQ: 'Кестені тазалау керек пе? Әлі жүктемеген болсаңыз, алдымен Excel-ді жүктеп алыңыз.', scCam: 'Камераға рұқсат жоқ. Браузер баптауларында осы сайтқа камераны рұқсат етіңіз.', scNoCam: 'Камера табылмады',
       scMailed: '{m} поштасына жіберілді', scSaveQ: 'Кестеде нәтижелер бар. Excel-ді жүктеп алдыңыз ба немесе поштаға жібердіңіз бе?', scLeave: 'Сканерді жабу',
       e_qr: 'Бұл жұмыстың QR коды емес', e_old: 'Код ескірді — оқушы QR кодты қайта көрсетсін', e_foreign: 'Бұл басқа біреудің сілтемесі бойынша жұмыс', e_gone: 'Жұмыс табылмады — оқушы оны қайта жіберсін', e_sig: 'Код расталмады', e_num: 'Оқушы басқа санды басты — қайта сканерлеңіз', e_limit: 'Бүгін поштаға жіберу лимиті бітті — Excel-ді жүктеп алыңыз', e_nomail: 'Алдымен поштаны байланыстырыңыз',
-      e_mail: 'Пошта мекенжайын тексеріңіз', e_wait: 'Жаңа кодты бір минуттан кейін алуға болады', e_quota: 'Бүгінгі хаттар бітті — қалпына келтіру кодын пайдаланыңыз немесе ертең көріңіз', e_send: 'Хат жіберілмеді — қайталап көріңіз', e_code: 'Код қате', e_expired: 'Код ескірді — жаңасын сұраңыз', e_tg: 'Telegram кіруді растамады — қайталап көріңіз', e_net: 'Сервермен байланыс жоқ — интернетті тексеріңіз', e_max: 'Сілтеме тым көп — керексіздерін жойыңыз', e_dest: 'Қарапайым сілтемелер үшін баптауларда Telegram-ды байланыстырыңыз', e_has: 'Аккаунтқа басқа Telegram байланыстырылған',
+      e_mail: 'Пошта мекенжайын тексеріңіз', e_wait: 'Жаңа кодты бір минуттан кейін алуға болады', e_quota: 'Бүгінгі хаттар бітті — қалпына келтіру кодын пайдаланыңыз немесе ертең көріңіз', e_send: 'Хат жіберілмеді — қайталап көріңіз', e_code: 'Код қате', e_expired: 'Код ескірді — жаңасын сұраңыз', e_tg: 'Telegram кіруді растамады — қайталап көріңіз', e_net: 'Сервермен байланыс жоқ — интернетті тексеріңіз', e_max: 'Сілтеме тым көп — керексіздерін жойыңыз', e_dest: 'Алдымен баптауларда Google кестелерін, Telegram-ды қосыңыз немесе жәшікке құпиясөз орнатыңыз', e_has: 'Аккаунтқа басқа Telegram байланыстырылған',
       e_pw: 'Құпиясөз кемінде 8 таңба болуы керек', e_name: 'Атыңызды жазыңыз', e_agree: 'Келісім белгісін қойыңыз', e_taken: 'Бұл пошта тіркелген — кіріңіз немесе құпиясөзді қалпына келтіріңіз', e_bad: 'Пошта немесе құпиясөз қате', e_badrc: 'Пошта немесе қалпына келтіру коды қате', e_locked: 'Әрекет тым көп. {n} минуттан кейін көріңіз.', e_oldpw: 'Қазіргі құпиясөз қате',
       moved: 'Telegram байланыстырылды — боттағы сілтемелер енді осында', welcome: 'Қош келдіңіз!',
       delH: 'Аккаунтты жою', delS: 'Аккаунтыңыз, барлық сілтемелер мен баптаулар жойылады.', delB: '🗑 Аккаунтты жою', delQ2: 'Аккаунтты біржола жою керек пе?', delP2: 'Аккаунтыңыз, барлық сілтемелер мен баптаулар жойылады — сайтта да, ботта да. Оқушылар сіздің сілтемелеріңіз арқылы жұмыс тапсыра алмайды. Қайтару мүмкін емес.', delW: 'ЖОЮ', delLbl: 'Растау үшін мына сөзді жазыңыз', delB2: 'Біржола жою', delDone: 'Аккаунт жойылды',
@@ -763,7 +774,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       scAim: 'Point the camera at the student’s QR code', scAsk: 'ask them to press', scOk: 'accepted', scWait: 'Checking the code…', scRest: 'Restored from last time: {n}. Remember to download.', scClearQ: 'Clear the table? Download the Excel file first if you have not yet.', scCam: 'No camera access. Allow the camera for this site in your browser settings.', scNoCam: 'No camera found',
       scMailed: 'Sent to {m}', scSaveQ: 'The table has results. Have you downloaded the Excel file or emailed it?', scLeave: 'Close scanner',
       e_qr: 'This is not an activity QR code', e_old: 'The code has expired — ask the student to show the QR again', e_foreign: 'This work belongs to someone else’s link', e_gone: 'Work not found — ask the student to submit it again', e_sig: 'Code not verified', e_num: 'The student pressed the wrong number — scan again', e_limit: 'No more emails today — download the Excel file', e_nomail: 'Link an email first',
-      e_mail: 'Check the email address', e_wait: 'You can get a new code in a minute', e_quota: 'No more emails today — use your recovery code or try tomorrow', e_send: 'Could not send the email — try again', e_code: 'Wrong code', e_expired: 'The code has expired — request a new one', e_tg: 'Telegram did not confirm the sign-in — try again', e_net: 'No connection to the server — check your internet', e_max: 'Too many links — delete the ones you do not need', e_dest: 'Link Telegram in Settings to create regular links', e_has: 'A different Telegram is already linked to this account',
+      e_mail: 'Check the email address', e_wait: 'You can get a new code in a minute', e_quota: 'No more emails today — use your recovery code or try tomorrow', e_send: 'Could not send the email — try again', e_code: 'Wrong code', e_expired: 'The code has expired — request a new one', e_tg: 'Telegram did not confirm the sign-in — try again', e_net: 'No connection to the server — check your internet', e_max: 'Too many links — delete the ones you do not need', e_dest: 'First connect Google Sheets or Telegram, or set a password for the inbox, in Settings', e_has: 'A different Telegram is already linked to this account',
       e_pw: 'The password must be at least 8 characters', e_name: 'Enter your name', e_agree: 'Please tick the consent box', e_taken: 'This email is already registered — sign in or reset your password', e_bad: 'Wrong email or password', e_badrc: 'Wrong email or recovery code', e_locked: 'Too many attempts. Try again in {n} min.', e_oldpw: 'The current password is wrong',
       moved: 'Telegram linked — your bot links are now here', welcome: 'Welcome!',
       delH: 'Delete account', delS: 'Your account, all links and settings will be deleted.', delB: '🗑 Delete account', delQ2: 'Delete your account for good?', delP2: 'Your account, all links and settings will be deleted — on the site and in the bot. Students will no longer be able to submit work through your links. This cannot be undone.', delW: 'DELETE', delLbl: 'To confirm, type the word', delB2: 'Delete for good', delDone: 'Account deleted',
@@ -772,12 +783,19 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   };
   for (var k in AUTH_RU) T.ru[k] = AUTH_RU[k];
   var T2 = {
-    ru: { tRes: '📊 Результаты', sideL3: 'Результаты — в Telegram, на сайте или в сканере',
-      privL: 'Входя, вы соглашаетесь с <a href="terms.html">условиями использования</a> и <a href="privacy.html">политикой конфиденциальности</a>. Результаты учеников хранятся только в зашифрованном виде — прочитать их можете только вы.',
+    ru: { tRes: '📊 Результаты', sideL3: 'Результаты — в Telegram, на сайте, в Google Таблице или в сканере',
+      privL: 'Входя, вы соглашаетесь с <a href="terms.html">условиями использования</a> и <a href="privacy.html">политикой конфиденциальности</a>. Результаты учеников хранятся в зашифрованном ящике или в вашей собственной Google Таблице — прочитать их можете только вы.',
       rcP: 'Если забудете пароль, этот код вернёт доступ к аккаунту и к результатам в ящике. Без пароля и этого кода результаты в ящике не прочитает никто — даже автор сайта. Сохраните код: скачайте, сфотографируйте или запишите. Показываем один раз.',
       mcP: 'Запасной способ — если нет кода восстановления. Доступ вернётся, но результаты, полученные до сброса, откроются только старым кодом восстановления. Письмо может прийти через 1–2 минуты (проверьте «Спам»).',
-      e_dest: 'Сначала задайте пароль или привяжите Telegram в настройках', dWhere: 'Куда:', dTg: '✈️ Telegram', dBox: '📥 Ящик', dNeedTg: 'Привяжите Telegram в настройках', dNeedBox: 'Задайте пароль в настройках — включится ящик', dOne: 'Нужно хотя бы одно место',
-      e_nopw: 'Для этой почты ещё нет пароля — получите код на почту и задайте пароль', e_other: 'Это работа по другой ссылке — откройте сканер той ссылки', e_both: 'У этого Telegram уже есть свой ящик и пароль — войдите через Telegram', e_box: 'Не удалось создать ящик — попробуйте ещё раз', e_auth: 'Вход устарел — войдите заново', e_kind: 'Сервер ещё не обновлён — попробуйте через минуту', e_boxq: 'Сегодня новых регистраций слишком много — попробуйте завтра', e_unlock: 'Неверный пароль', e_crypto: 'Этот браузер не поддерживает шифрование — обновите браузер',
+      e_dest: 'Сначала в настройках подключите Google Таблицы, Telegram или задайте пароль для ящика', dWhere: 'Куда:', dTg: '✈️ Telegram', dBox: '📥 Ящик', dNeedTg: 'Привяжите Telegram в настройках', dNeedBox: 'Задайте пароль в настройках — включится ящик', dOne: 'Нужно хотя бы одно место',
+      e_nopw: 'Для этой почты ещё нет пароля — получите код на почту и задайте пароль', e_other: 'Это работа по другой ссылке — откройте сканер той ссылки', e_both: 'У этого Telegram уже есть свой ящик и пароль — войдите через Telegram', e_box: 'Не удалось создать ящик — попробуйте ещё раз', e_auth: 'Вход устарел — войдите заново', e_kind: 'Сервер ещё не обновлён — попробуйте через минуту',
+      gB: 'Войти через Google', gS: 'аккаунтом Google — без пароля', gH: 'Google Таблицы', gConnB: 'Подключить Google Таблицы', gOn: 'Подключено', gFolder: 'Открыть папку на Диске', gOffB: 'Отключить', gReB: 'Подключить снова',
+      gSafe: '<b>Безопасно.</b> Physics Lab получает доступ только к своей папке «Результаты ФО» и таблицам в ней. Ваш Диск, почта, фото и документы ему недоступны — Google этого не разрешает. Отключить можно в любой момент.',
+      gWhat: 'Результаты будут сразу записываться в Google Таблицу на вашем Диске: папка «Результаты ФО», один файл на работу, лист на каждую ссылку «дата · класс».',
+      gConnH: 'Подключить Google Таблицы?', gConnGo: 'Подключить', gOk: 'Google Таблицы подключены', gOffQ: 'Отключить Google Таблицы?', gOffP: 'Новые результаты перестанут записываться в таблицы. Уже записанное останется на вашем Диске.',
+      gBroken: 'Доступ к Google отключён. Результаты не потеряны — подключите снова, и они сами допишутся в таблицу.', gAgainH: 'Ещё один шаг', gAgainP: 'Google попросит подтвердить доступ ещё раз — так нужно, чтобы таблица заполнялась всегда, даже когда вы не на сайте.',
+      dG: 'Google Таблица', dNeedG: 'Подключите Google Таблицы',
+      e_gcode: 'Google не подтвердил вход — попробуйте ещё раз', e_gcfg: 'Вход через Google ещё не настроен', e_gmail: 'У этого Google-аккаунта нет подтверждённой почты', e_gscope: 'В окне Google поставьте галочку доступа к файлам Physics Lab и подключите снова', e_gused: 'Этот Google уже подключён к другому аккаунту Physics Lab — войдите через Google', e_gpopup: 'Браузер не открыл окно Google — разрешите всплывающие окна для этого сайта', e_boxq: 'Сегодня новых регистраций слишком много — попробуйте завтра', e_unlock: 'Неверный пароль', e_crypto: 'Этот браузер не поддерживает шифрование — обновите браузер',
       pwBoxHint: 'Пароль включает 📥 ящик на сайте: копию результатов, которую можете прочитать только вы.', setPwH: 'Почта и пароль', setPwP: 'Пароль открывает ящик на сайте — зашифрованную копию результатов, которую можете прочитать только вы. Входить можно будет и по почте.',
       allQ: 'Включить ящик для всех ваших ссылок?', allP: 'Результаты по-прежнему будут приходить в Telegram, а копия — сохраняться в ящике.', allYes: 'Да, для всех', allNew: 'Только для новых',
       unH: '🔒 Результаты заперты', unP: 'Введите пароль — результаты откроются только на этом устройстве.', unGo: 'Открыть',
@@ -786,12 +804,19 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       resLocked: '🔒 {n} результатов заперты старым ключом (после сброса пароля через письмо). Введите старый код восстановления:', resOpenOld: 'Открыть', resOld: 'Открыто: {n}',
       delS: 'Удалятся ваш аккаунт, все ссылки, настройки и результаты в ящике.', delP2: 'Будут удалены ваш аккаунт, все ссылки, настройки и результаты в ящике — на сайте и в боте. Ученики больше не смогут сдавать работы по вашим ссылкам. Вернуть нельзя.',
       cDur: 'Длительность', cLeave: 'Уходы', cTry: 'Попытка', cDev: 'Устройство', cScan: 'Сканер', right: 'верно', loading: 'Загружаю…', opening: 'Открываю…', link: 'Ссылка' },
-    kz: { tRes: '📊 Нәтижелер', sideL3: 'Нәтижелер — Telegram-да, сайтта немесе сканерде',
-      privL: 'Кіру арқылы сіз <a href="terms.html">пайдалану шарттарымен</a> және <a href="privacy.html">құпиялылық саясатымен</a> келісесіз. Оқушылардың нәтижелері тек шифрланған түрде сақталады — оларды тек сіз оқи аласыз.',
+    kz: { tRes: '📊 Нәтижелер', sideL3: 'Нәтижелер — Telegram-да, сайтта, Google кестесінде немесе сканерде',
+      privL: 'Кіру арқылы сіз <a href="terms.html">пайдалану шарттарымен</a> және <a href="privacy.html">құпиялылық саясатымен</a> келісесіз. Оқушылардың нәтижелері шифрланған жәшікте немесе өзіңіздің Google кестеңізде сақталады — оларды тек сіз оқи аласыз.',
       rcP: 'Құпиясөзді ұмытсаңыз, осы код аккаунтқа және жәшіктегі нәтижелерге қолжетімділікті қайтарады. Құпиясөз бен осы кодсыз жәшіктегі нәтижелерді ешкім оқи алмайды — сайт авторы да. Кодты сақтаңыз: жүктеп алыңыз, суретке түсіріңіз немесе жазып алыңыз. Бір рет қана көрсетіледі.',
       mcP: 'Қосалқы тәсіл — қалпына келтіру коды болмаса. Кіру қалпына келеді, бірақ бұған дейін келген нәтижелер тек ескі қалпына келтіру кодымен ашылады. Хат 1–2 минутта келуі мүмкін («Спам» қалтасын тексеріңіз).',
-      e_dest: 'Алдымен баптауларда құпиясөз орнатыңыз немесе Telegram-ды байланыстырыңыз', dWhere: 'Қайда:', dTg: '✈️ Telegram', dBox: '📥 Жәшік', dNeedTg: 'Баптауларда Telegram-ды байланыстырыңыз', dNeedBox: 'Баптауларда құпиясөз орнатыңыз — жәшік қосылады', dOne: 'Кемінде бір орын керек',
-      e_nopw: 'Бұл поштаға әлі құпиясөз жоқ — поштаға код алып, құпиясөз орнатыңыз', e_other: 'Бұл басқа сілтеме бойынша жұмыс — сол сілтеменің сканерін ашыңыз', e_both: 'Бұл Telegram-ның өз жәшігі мен құпиясөзі бар — Telegram арқылы кіріңіз', e_box: 'Жәшік жасалмады — қайталап көріңіз', e_auth: 'Кіру мерзімі өтті — қайта кіріңіз', e_kind: 'Сервер әлі жаңартылмаған — бір минуттан кейін көріңіз', e_boxq: 'Бүгін жаңа тіркелу тым көп — ертең көріңіз', e_unlock: 'Құпиясөз қате', e_crypto: 'Бұл браузер шифрлауды қолдамайды — браузерді жаңартыңыз',
+      e_dest: 'Алдымен баптауларда Google кестелерін, Telegram-ды қосыңыз немесе жәшікке құпиясөз орнатыңыз', dWhere: 'Қайда:', dTg: '✈️ Telegram', dBox: '📥 Жәшік', dNeedTg: 'Баптауларда Telegram-ды байланыстырыңыз', dNeedBox: 'Баптауларда құпиясөз орнатыңыз — жәшік қосылады', dOne: 'Кемінде бір орын керек',
+      e_nopw: 'Бұл поштаға әлі құпиясөз жоқ — поштаға код алып, құпиясөз орнатыңыз', e_other: 'Бұл басқа сілтеме бойынша жұмыс — сол сілтеменің сканерін ашыңыз', e_both: 'Бұл Telegram-ның өз жәшігі мен құпиясөзі бар — Telegram арқылы кіріңіз', e_box: 'Жәшік жасалмады — қайталап көріңіз', e_auth: 'Кіру мерзімі өтті — қайта кіріңіз', e_kind: 'Сервер әлі жаңартылмаған — бір минуттан кейін көріңіз',
+      gB: 'Google арқылы кіру', gS: 'Google аккаунтымен — құпиясөзсіз', gH: 'Google кестелері', gConnB: 'Google кестелерін қосу', gOn: 'Қосылған', gFolder: 'Дискідегі қалтаны ашу', gOffB: 'Өшіру', gReB: 'Қайта қосу',
+      gSafe: '<b>Қауіпсіз.</b> Physics Lab тек өзінің «ФО нәтижелері» қалтасын және ондағы кестелерді көреді. Сіздің Дискіңіз, поштаңыз, фотолар мен құжаттарыңыз оған қолжетімсіз — Google мұны рұқсат етпейді. Кез келген уақытта өшіруге болады.',
+      gWhat: 'Нәтижелер Дискіңіздегі Google кестесіне бірден жазылады: «ФО нәтижелері» қалтасы, әр жұмысқа бір файл, әр сілтемеге «күні · сынып» парағы.',
+      gConnH: 'Google кестелерін қосасыз ба?', gConnGo: 'Қосу', gOk: 'Google кестелері қосылды', gOffQ: 'Google кестелерін өшіресіз бе?', gOffP: 'Жаңа нәтижелер кестеге жазылмайды. Жазылғаны Дискіңізде қалады.',
+      gBroken: 'Google-ға кіру өшірілген. Нәтижелер жоғалған жоқ — қайта қоссаңыз, кестеге өздігінен жазылады.', gAgainH: 'Тағы бір қадам', gAgainP: 'Google рұқсатты тағы бір рет сұрайды — сайтта болмасаңыз да кесте толып тұруы үшін солай керек.',
+      dG: 'Google кестесі', dNeedG: 'Google кестелерін қосыңыз',
+      e_gcode: 'Google кіруді растамады — қайталап көріңіз', e_gcfg: 'Google арқылы кіру әлі бапталмаған', e_gmail: 'Бұл Google аккаунтында расталған пошта жоқ', e_gscope: 'Google терезесінде Physics Lab файлдарына рұқсат белгісін қойып, қайта қосыңыз', e_gused: 'Бұл Google басқа Physics Lab аккаунтына қосылған — Google арқылы кіріңіз', e_gpopup: 'Браузер Google терезесін ашпады — осы сайтқа қалқымалы терезелерге рұқсат беріңіз', e_boxq: 'Бүгін жаңа тіркелу тым көп — ертең көріңіз', e_unlock: 'Құпиясөз қате', e_crypto: 'Бұл браузер шифрлауды қолдамайды — браузерді жаңартыңыз',
       pwBoxHint: 'Құпиясөз сайттағы 📥 жәшікті қосады: нәтижелердің көшірмесін тек сіз оқи аласыз.', setPwH: 'Пошта және құпиясөз', setPwP: 'Құпиясөз сайттағы жәшікті ашады — нәтижелердің шифрланған көшірмесі, оны тек сіз оқи аласыз. Поштамен де кіруге болады.',
       allQ: 'Барлық сілтемелеріңіз үшін жәшікті қосу керек пе?', allP: 'Нәтижелер Telegram-ға келе береді, ал көшірмесі жәшікте сақталады.', allYes: 'Иә, барлығына', allNew: 'Тек жаңаларына',
       unH: '🔒 Нәтижелер құлыптаулы', unP: 'Құпиясөзді енгізіңіз — нәтижелер тек осы құрылғыда ашылады.', unGo: 'Ашу',
@@ -800,12 +825,19 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       resLocked: '🔒 {n} нәтиже ескі кілтпен құлыпталған (құпиясөз хат арқылы қалпына келтірілгеннен кейін). Ескі қалпына келтіру кодын енгізіңіз:', resOpenOld: 'Ашу', resOld: 'Ашылды: {n}',
       delS: 'Аккаунтыңыз, барлық сілтемелер, баптаулар және жәшіктегі нәтижелер жойылады.', delP2: 'Аккаунтыңыз, барлық сілтемелер, баптаулар және жәшіктегі нәтижелер жойылады — сайтта да, ботта да. Оқушылар сіздің сілтемелеріңіз арқылы жұмыс тапсыра алмайды. Қайтару мүмкін емес.',
       cDur: 'Ұзақтығы', cLeave: 'Беттен шығу', cTry: 'Әрекет', cDev: 'Құрылғы', cScan: 'Сканер', right: 'дұрысы', loading: 'Жүктелуде…', opening: 'Ашылуда…', link: 'Сілтеме' },
-    en: { tRes: '📊 Results', sideL3: 'Results in Telegram, on the site or in the scanner',
-      privL: 'By signing in you agree to the <a href="terms.html">Terms of Use</a> and the <a href="privacy.html">Privacy Policy</a>. Students’ results are stored only in encrypted form — only you can read them.',
+    en: { tRes: '📊 Results', sideL3: 'Results in Telegram, on the site, in Google Sheets or in the scanner',
+      privL: 'By signing in you agree to the <a href="terms.html">Terms of Use</a> and the <a href="privacy.html">Privacy Policy</a>. Students’ results are kept in an encrypted inbox or in your own Google spreadsheet — only you can read them.',
       rcP: 'If you forget your password, this code restores access to your account and to the results in your inbox. Without your password and this code nobody can read them — not even the site’s author. Save it: download it, take a photo or write it down. It is shown only once.',
       mcP: 'A backup option if you have no recovery code. Access will be restored, but results received before the reset will open only with your old recovery code. The email may take 1–2 minutes (check Spam).',
-      e_dest: 'Set a password or link Telegram in Settings first', dWhere: 'Send to:', dTg: '✈️ Telegram', dBox: '📥 Inbox', dNeedTg: 'Link Telegram in Settings', dNeedBox: 'Set a password in Settings to turn on the inbox', dOne: 'At least one destination is needed',
-      e_nopw: 'This email has no password yet — get a code by email and set one', e_other: 'This work belongs to another link — open that link’s scanner', e_both: 'This Telegram already has its own inbox and password — sign in with Telegram', e_box: 'Could not create the inbox — try again', e_auth: 'Your sign-in has expired — please sign in again', e_kind: 'The server hasn’t been updated yet — try again in a minute', e_boxq: 'Too many sign-ups today — please try again tomorrow', e_unlock: 'Wrong password', e_crypto: 'This browser does not support encryption — please update it',
+      e_dest: 'First connect Google Sheets or Telegram, or set a password for the inbox, in Settings', dWhere: 'Send to:', dTg: '✈️ Telegram', dBox: '📥 Inbox', dNeedTg: 'Link Telegram in Settings', dNeedBox: 'Set a password in Settings to turn on the inbox', dOne: 'At least one destination is needed',
+      e_nopw: 'This email has no password yet — get a code by email and set one', e_other: 'This work belongs to another link — open that link’s scanner', e_both: 'This Telegram already has its own inbox and password — sign in with Telegram', e_box: 'Could not create the inbox — try again', e_auth: 'Your sign-in has expired — please sign in again', e_kind: 'The server hasn’t been updated yet — try again in a minute',
+      gB: 'Sign in with Google', gS: 'with your Google account — no password', gH: 'Google Sheets', gConnB: 'Connect Google Sheets', gOn: 'Connected', gFolder: 'Open the folder in Drive', gOffB: 'Disconnect', gReB: 'Reconnect',
+      gSafe: '<b>Safe.</b> Physics Lab can only access its own folder “Результаты ФО” and the spreadsheets in it. Your Drive, email, photos and documents stay out of reach — Google does not allow it. You can disconnect at any time.',
+      gWhat: 'Results are written straight into a Google spreadsheet on your Drive: one folder, one file per activity, one sheet per link “date · class”.',
+      gConnH: 'Connect Google Sheets?', gConnGo: 'Connect', gOk: 'Google Sheets connected', gOffQ: 'Disconnect Google Sheets?', gOffP: 'New results will no longer be written to the spreadsheets. What is already there stays on your Drive.',
+      gBroken: 'Google access was turned off. No results are lost — reconnect and they will be added to the spreadsheet automatically.', gAgainH: 'One more step', gAgainP: 'Google will ask you to confirm access once more — this keeps the spreadsheet filling even when you are not on the site.',
+      dG: 'Google Sheet', dNeedG: 'Connect Google Sheets',
+      e_gcode: 'Google did not confirm the sign-in — try again', e_gcfg: 'Google sign-in is not set up yet', e_gmail: 'This Google account has no verified email', e_gscope: 'In the Google window, tick access to Physics Lab files and connect again', e_gused: 'This Google account is already connected to another Physics Lab account — sign in with Google', e_gpopup: 'The browser did not open the Google window — allow pop-ups for this site', e_boxq: 'Too many sign-ups today — please try again tomorrow', e_unlock: 'Wrong password', e_crypto: 'This browser does not support encryption — please update it',
       pwBoxHint: 'A password turns on the 📥 inbox on the site: a copy of the results that only you can read.', setPwH: 'Email and password', setPwP: 'The password opens your inbox on the site — an encrypted copy of the results that only you can read. You will also be able to sign in with your email.',
       allQ: 'Turn on the inbox for all your links?', allP: 'Results will still come to Telegram, and a copy will be kept in the inbox.', allYes: 'Yes, for all', allNew: 'Only for new links',
       unH: '🔒 Results are locked', unP: 'Enter your password — the results will open only on this device.', unGo: 'Open',
@@ -880,6 +912,37 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   $('#tgLinkB').onclick = function () { tgAuth('plTgLink'); };
   window.plTg = function (u) { call({ kind: 'pl_tg', tg: u, l: L }).then(function (r) { if (r.ok) enter(r.sess); else toast(errText(r)); }); };
   window.plTgLink = function (u) { call({ kind: 'pl_tglink', tg: u }).then(function (r) { if (r.ok) { if (r.sess) { sess = r.sess; store('pl_sess', sess); } BX = null; RS = null; toast(t.moved); load(); } else toast(errText(r)); }); };
+  /* ── Google: вход и Таблицы (окно Google; сервер сам обменивает код на ключ) ── */
+  var GCID = '', GG = '<svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>', gisP = null;
+  function gis() {
+    if (gisP) return gisP;
+    gisP = new Promise(function (ok, no) { if (window.google && google.accounts && google.accounts.oauth2) { ok(); return; }
+      var s3 = document.createElement('script'); s3.src = 'https://accounts.google.com/gsi/client'; s3.async = true; s3.onload = function () { ok(); }; s3.onerror = function () { gisP = null; no(); }; document.head.appendChild(s3); });
+    return gisP;
+  }
+  if (!DEMO) call({ kind: 'pl_gcfg' }).then(function (r) { if (r && r.cid) { GCID = r.cid; $('#gBtn').classList.remove('hide'); gis().catch(function () {}); if (ME) drawCab(); } });
+  function gCode(scope, cb) {
+    if (!GCID) { toast(t.e_gcfg); return; }
+    function go() {
+      google.accounts.oauth2.initCodeClient({ client_id: GCID, scope: scope, ux_mode: 'popup', select_account: scope.indexOf('drive') < 0,
+        callback: function (r) { if (r && r.code) cb(r.code); else if (r && r.error !== 'access_denied') toast(t.e_gcode); },
+        error_callback: function (e) { if (e && e.type === 'popup_failed_to_open') toast(t.e_gpopup); } }).requestCode();
+    }
+    if (window.google && google.accounts && google.accounts.oauth2) go(); else gis().then(go, function () { toast(t.e_net); });
+  }
+  $('#gBtn').onclick = function () { gCode('openid email', function (c) { call({ kind: 'pl_glogin', code: c, l: L }).then(function (r) { if (r.ok) enter(r.sess); else toast(errText(r)); }); }); };
+  function gAsk(after) { ask(t.gConnH, '', t.gConnGo, function () { gConnect(after); });
+    $('#yP').innerHTML = esc(t.gWhat) + '<div class="gsafe"><span>🔒</span><span>' + t.gSafe + '</span></div>'; $('#yGo').classList.remove('red'); }
+  function gConnect(after) {
+    gCode('openid email https://www.googleapis.com/auth/drive.file', function (c) {
+      call({ kind: 'pl_gdrive', code: c }).then(function (r) {
+        if (r.ok) { ME = r; drawCab(); toast(t.gOk); if (after) after(); return; }
+        if (r.error === 'gagain') { ask(t.gAgainH, t.gAgainP, t.gConnGo, function () { gConnect(after); }); $('#yGo').classList.remove('red'); return; }
+        toast(errText(r));
+      });
+    });
+  }
+  $('#gWarnB').onclick = function () { gConnect(); };
   /* ── почта и пароль ── */
   var V = ['vIn', 'vReg', 'vForgot', 'vMail'];
   function view(v) { V.forEach(function (x) { $('#' + x).classList.toggle('hide', x !== v); }); $('#seg').classList.toggle('hide', v === 'vForgot' || v === 'vMail');
@@ -1009,8 +1072,8 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         '<div class="w"><span class="wi">' + w[1] + '</span><span>' + esc(wt(l.w)) + ' · ' + w[2] + t.kl + '</span></div>' +
         '<div class="urlRow"><span>' + esc(l.url.replace(/^https?:\/\//, '')) + '</span><button class="ib" data-a="copy" data-i="' + i + '" title="' + esc(stripE(t.copy)) + '">' + I('copy') + '</button><button class="ib" data-a="qr" data-i="' + i + '" title="QR">' + I('qr') + '</button></div>' +
         '<div class="stats"><div>' + esc(t.today) + '<b>' + l.today + '</b></div><div>' + esc(t.total) + '<b>' + l.total + '</b></div></div>' +
-        '<div class="dst"><span class="muted">' + esc(t.dWhere) + '</span>' + [1, 2].map(function (b) { var can = al & b, on = l.d & b;
-          return '<button data-a="dt" data-b="' + b + '" data-i="' + i + '" class="' + (on ? 'on' : '') + (can ? '' : ' off') + '" title="' + esc(can ? '' : b === 1 ? t.dNeedTg : t.dNeedBox) + '">' + I(b === 1 ? 'send' : 'inbox') + esc(stripE(b === 1 ? t.dTg : t.dBox)) + '</button>'; }).join('') + '</div>' +
+        '<div class="dst"><span class="muted">' + esc(t.dWhere) + '</span>' + [1, 2].concat(GCID || (ME.g && ME.g.on) ? [4] : []).map(function (b) { var can = al & b, on = l.d & b;
+          return '<button data-a="dt" data-b="' + b + '" data-i="' + i + '" class="' + (on ? 'on' : '') + (can ? '' : ' off') + '" title="' + esc(can ? '' : b === 1 ? t.dNeedTg : b === 2 ? t.dNeedBox : t.dNeedG) + '">' + (b === 4 ? GG : I(b === 1 ? 'send' : 'inbox')) + esc(stripE(b === 1 ? t.dTg : b === 2 ? t.dBox : t.dG)) + '</button>'; }).join('') + '</div>' +
         (l.m >= 2 ? '<button class="b green scanB" data-a="scan" data-i="' + i + '">' + I('scan') + esc(stripE(t.scanBtn)) + '</button>' : '') +
         '<div class="foot"><button class="sw' + (l.open ? ' on' : '') + '" data-a="tog" data-i="' + i + '"><span class="k"></span><span>' + esc(l.open ? t.opened : t.closedS) + '</span></button><span class="sp"></span><button class="ib red" data-a="del" data-i="' + i + '" title="' + esc(t.del) + '">' + I('trash') + '</button></div></div>';
     }).join('') : '<div class="card empty">' + esc(t.empty) + '</div>';
@@ -1024,6 +1087,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         if (a === 'mode') modeShow(l.m);
         if (a === 'tog') { b.disabled = true; call({ kind: 'pl_ltog', c: l.c }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l)] = r.link; drawCab(); toast(r.link.open ? t.isOpen : t.isClosed); } else { b.disabled = false; toast(errText(r)); } }); }
         if (a === 'dt') { var bt = +b.getAttribute('data-b');
+          if (bt === 4 && !(allowed() & 4)) { gAsk(function () { var l2 = ME.links.filter(function (x) { return x.c === l.c; })[0]; if (l2) call({ kind: 'pl_dest', c: l2.c, d: l2.d | 4 }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l2)] = r.link; drawCab(); } }); }); return; }
           if (!(allowed() & bt)) { toast(bt === 1 ? t.dNeedTg : t.dNeedBox); return; }
           var nd = (l.d ^ bt) & allowed(); if (!nd) { toast(t.dOne); return; }
           b.disabled = true; call({ kind: 'pl_dest', c: l.c, d: nd }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l)] = r.link; ME.dl = nd; drawCab(); toast(t.saved); } else { b.disabled = false; toast(errText(r)); } }); }
@@ -1033,6 +1097,16 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     $('#nmIn').value = ME.name || '';
     $('#tgInfo').innerHTML = ME.tg ? '<span class="ok">' + t.tgYes + '</span>' + (ME.tgu ? ' — @' + esc(ME.tgu) : '') : esc(t.tgNoL);
     $('#tgLinkB').classList.toggle('hide', !!ME.tg);
+    var g = ME.g || {}, gon = !!g.on;
+    $('#gAcc').classList.toggle('hide', !GCID && !gon);
+    $('#gWarn').classList.toggle('hide', !(gon && g.x));
+    $('#gInfo').innerHTML = gon ? (g.x ? '<span style="color:#b42318;font-weight:700">' + esc(t.gBroken) + '</span>' : '<span class="gok">✓ ' + esc(t.gOn) + '</span>' + (g.em ? ' — ' + esc(g.em) : '')) : esc(t.gWhat);
+    $('#gSafe2').innerHTML = '<div class="gsafe"><span>🔒</span><span>' + t.gSafe + '</span></div>';
+    $('#gActs').innerHTML = gon ? (g.x ? '<button class="b" id="gRe">' + esc(t.gReB) + '</button>' : (g.fd ? '<a class="b sec" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/' + encodeURIComponent(g.fd) + '">' + esc(t.gFolder) + '</a>' : '')) + '<button class="b sec" id="gOffB">' + esc(t.gOffB) + '</button>'
+      : '<button class="b" id="gOnB">' + GG + '<span>' + esc(t.gConnB) + '</span></button>';
+    if ($('#gOnB')) $('#gOnB').onclick = function () { gAsk(); };
+    if ($('#gRe')) $('#gRe').onclick = function () { gConnect(); };
+    if ($('#gOffB')) $('#gOffB').onclick = function () { ask(t.gOffQ, t.gOffP, t.gOffB, function () { call({ kind: 'pl_goff' }).then(function (r) { if (r.ok) { ME = r; drawCab(); toast(t.saved); } else toast(errText(r)); }); }); };
     $('#mlInfo').innerHTML = (ME.mail ? '<span class="ok">✓</span> ' + esc(ME.mail) + ' · ' + (ME.pw ? t.pwSet : t.pwNone) : esc(t.mlNo)) + (ME.pw ? '' : '<br>' + esc(t.pwBoxHint));
     $('#mlActs').innerHTML = '<button class="b sec" id="aPw">' + (ME.pw ? t.chPw : t.setPw) + '</button>' + (ME.pw ? '<button class="b sec" id="aRc">' + t.newRc + '</button>' : '');
     $('#aPw').onclick = ME.pw ? pwOpen : setOpen;
@@ -1072,7 +1146,8 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   }
   function modeShow(m) { var d = mode(m); $('#nTitle').textContent = d[1]; $('#nSteps').textContent = MD[L].how; $('#nBody').innerHTML = '<div class="mgrid one">' + modeCard(m, false) + '</div>'; $('#nBody details').open = true; $('#ovNew').classList.add('on'); }
   function newFor(w) { nw = { g: wk(w)[2], w: w }; $('#nTitle').textContent = stripE(t.newLink); step(2); $('#ovNew').classList.add('on'); }
-  function allowed() { return (ME && ME.tg ? 1 : 0) | (ME && ME.box ? 2 : 0); }
+  function allowed() { return (ME && ME.tg ? 1 : 0) | (ME && ME.box ? 2 : 0) | (ME && ME.g && ME.g.on ? 4 : 0); }
+  function nbits(d) { return (d & 1) + (d >> 1 & 1) + (d >> 2 & 1); }
   /* задать почту и пароль (учитель из Telegram или вошедший кодом) → ящик */
   function setOpen() {
     $('#spMail').value = ME.mail || ''; $('#spMail').readOnly = !!ME.mail; $('#spPw').value = ''; $('#spErr').textContent = ''; $('#ovSet').classList.add('on');
@@ -1170,11 +1245,11 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       $$('#nBody [data-m]').forEach(function (x) { x.onclick = function () { nw.m = +x.getAttribute('data-m'); step(3); }; }); $('#nBack').onclick = function () { step(1); }; }
     if (k === 3) { var al = allowed(), d0 = (ME.dl & al) || al;
       b.innerHTML = '<label class="muted" style="font-size:14.5px">' + esc(t.nameQ) + '</label><input class="t" id="nName" maxlength="30" style="margin-top:6px">' +
-        (al === 3 ? '<div class="muted" style="font-size:14px;margin-top:12px;font-weight:600">' + esc(t.dWhere) + '</div>' + [1, 2].map(function (x) { return '<label class="chk" style="margin-top:6px"><input type="checkbox" data-nd="' + x + '"' + (d0 & x ? ' checked' : '') + '><span>' + esc(x === 1 ? t.dTg : t.dBox) + '</span></label>'; }).join('') : '') +
+        (nbits(al) > 1 ? '<div class="muted" style="font-size:14px;margin-top:12px;font-weight:600">' + esc(t.dWhere) + '</div>' + [1, 2, 4].filter(function (x) { return al & x; }).map(function (x) { return '<label class="chk" style="margin-top:6px"><input type="checkbox" data-nd="' + x + '"' + (d0 & x ? ' checked' : '') + '><span>' + esc(x === 1 ? t.dTg : x === 2 ? t.dBox : '📊 ' + t.dG) + '</span></label>'; }).join('') : '') +
         '<div class="err" id="nErr"></div><div class="row"><button class="b sec" id="nBack">' + t.back + '</button><button class="b" id="nGo">' + t.create + '</button></div>';
       $('#nName').focus(); $('#nBack').onclick = function () { step(2); }; $('#nName').onkeydown = function (e) { if (e.key === 'Enter') $('#nGo').click(); };
       $('#nGo').onclick = function () { var v = $('#nName').value.trim(); if (!v) { $('#nName').focus(); return; }
-        var dd = al === 3 ? $$('#nBody [data-nd]').reduce(function (s2, x) { return s2 | (x.checked ? +x.getAttribute('data-nd') : 0); }, 0) : al;
+        var dd = nbits(al) > 1 ? $$('#nBody [data-nd]').reduce(function (s2, x) { return s2 | (x.checked ? +x.getAttribute('data-nd') : 0); }, 0) : al;
         if (!dd) { $('#nErr').textContent = t.dOne; return; } var g = this; g.disabled = true;
         call({ kind: 'pl_lnew', w: nw.w, m: nw.m, name: v, d: dd }).then(function (r) { g.disabled = false; if (!r.ok) { $('#nErr').textContent = errText(r); return; } ME.links.unshift(r.link); ME.dl = r.link.d; drawCab(); done(r.link); }); }; }
   }
@@ -1460,7 +1535,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   $$('[data-close]').forEach(function (b) { b.onclick = closeAll; });
   $$('.ov').forEach(function (o) { o.onclick = function (e) { if (e.target === o && o.id !== 'ovRc') closeAll(); }; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); $('#qrFull').classList.remove('on'); } });
-  function ask(tt, p, btn, fn) { $('#yT').textContent = tt; $('#yP').textContent = p; $('#yGo').textContent = btn || t.del; $('#yGo').onclick = function () { closeAll(); fn(); }; $('#ovYes').classList.add('on'); }
+  function ask(tt, p, btn, fn) { $('#yGo').className = 'b red solid'; $('#yT').textContent = tt; $('#yP').textContent = p; $('#yGo').textContent = btn || t.del; $('#yGo').onclick = function () { closeAll(); fn(); }; $('#ovYes').classList.add('on'); }
   $('#authorBtn').onclick = function () { $('#ovAu').classList.add('on'); };
   $('#delAcc').onclick = function () {
     $('#delLbl').innerHTML = esc(t.delLbl) + ' <b>' + t.delW + '</b>'; $('#delWord').value = ''; $('#delErr').textContent = ''; $('#delGo').disabled = true;
