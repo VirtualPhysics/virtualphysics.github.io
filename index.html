@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physics Lab — интерактивные работы по физике</title>
+<meta name="description" content="Интерактивные формативные работы по физике для 7–10 классов: модели, опыты, автоматическая проверка. Қазақша · Русский · English.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fed'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.5'%3E%3Cellipse cx='32' cy='32' rx='22' ry='9'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(-60 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f7fb;color:#1c2430;font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+/* шапка */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e1e7f0}
+.bar{display:flex;align-items:center;gap:10px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:20px;letter-spacing:-.2px;white-space:nowrap}
+.logo svg{width:34px;height:34px;flex:none}
+.sp{flex:1}
+.ghost{border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:#2f6fed;padding:8px 10px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.ghost:hover{background:#eaf1ff}
+.ghost .ai{display:none;font-size:20px}
+.b.login{background:#2f6fed;color:#fff;font-size:15px;padding:9px 16px;border-radius:11px;white-space:nowrap}
+.b.login:hover{background:#2459c9}
+.langs{display:flex;background:#eef2f7;border-radius:11px;padding:3px}
+.langs button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#5a6577;padding:6px 9px;border-radius:8px;cursor:pointer}
+.langs button.on{background:#fff;color:#1c2430;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+/* главный блок */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 80% 40%,#2a56c4 0%,rgba(42,86,196,0) 60%),linear-gradient(135deg,#0a1a44 0%,#12306f 55%,#173d93 100%);color:#fff}
+.hero .field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .kick{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#bcd4ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 11px;border-radius:999px;margin-bottom:16px}
+.hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:84px}
+.hero h1{font-size:clamp(30px,5.2vw,52px);line-height:1.12;margin:0 0 16px;max-width:720px;letter-spacing:-.5px}
+.hero p{font-size:clamp(17px,2.1vw,21px);max-width:620px;margin:0 0 28px;opacity:.93}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;font:inherit;font-size:17px;font-weight:700;padding:14px 22px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.b:hover{transform:translateY(-1px)}
+.b.w{background:#fff;color:#12306f;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.b.t{background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.55)}
+.b.t svg{width:20px;height:20px}
+/* секции */
+section{padding:48px 0 8px}
+h2{font-size:clamp(24px,3.4vw,32px);margin:0 0 20px;letter-spacing:-.3px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.step,.feat{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.step .n{width:40px;height:40px;border-radius:12px;background:#eaf1ff;color:#2f6fed;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.step p,.feat p{margin:0;color:#3a4556}
+.step b{color:#1c2430}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.feat .i{font-size:30px;line-height:1;margin-bottom:10px}
+.feat h3{font-size:18px;margin:0 0 6px}
+.feat p{font-size:15.5px}
+/* каталог */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:2px solid #d5deeb;background:#fff;font:inherit;font-size:15px;font-weight:700;color:#3a4556;padding:8px 15px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:#2f6fed;border-color:#2f6fed;color:#fff}
+.tabs button span{opacity:.6;font-weight:600;margin-left:4px}
+.note{font-size:14.5px;color:#5a6577;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.work{display:flex;flex-direction:column;background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06);transition:transform .15s,box-shadow .15s}
+.work:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(30,50,90,.12)}
+.work .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.work .ic{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.chip{font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px}
+.g7 .ic,.g7 .chip{background:#e3f6ea;color:#1c7a43}
+.g8 .ic,.g8 .chip{background:#fff1df;color:#b4610b}
+.g9 .ic,.g9 .chip{background:#f1e9ff;color:#6a3fc4}
+.g10 .ic,.g10 .chip{background:#e4efff;color:#2459c9}
+.work h3{font-size:17px;line-height:1.35;margin:0 0 14px;flex:1}
+.try{align-self:flex-start;font-size:15px;font-weight:700;color:#2f6fed;padding:8px 14px;border-radius:10px;background:#eaf1ff}
+.work:hover .try{background:#2f6fed;color:#fff}
+/* бот */
+.botbox{margin-top:48px;background:#fff;border-radius:20px;padding:26px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.botbox .tg{width:60px;height:60px;flex:none}
+.botbox div{flex:1;min-width:220px}
+.botbox h3{margin:0 0 4px;font-size:21px}
+.botbox p{margin:0;color:#3a4556}
+.b.blue{background:#2f6fed;color:#fff}
+/* подвал */
+footer{margin-top:48px;padding:26px 0 34px;color:#5a6577;font-size:14.5px;border-top:1px solid #dde4ee}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+footer a{color:#2f6fed;font-weight:600}
+/* окно «Об авторе» */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.mod{position:relative;background:#fff;border-radius:20px;max-width:560px;width:100%;max-height:calc(100vh - 32px);overflow:auto;padding:26px 24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.x{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:12px;background:#eef2f7;font-size:20px;cursor:pointer;color:#3a4556}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.av{width:64px;height:64px;border-radius:50%;flex:none;background:linear-gradient(135deg,#2f6fed,#6a4fd8);color:#fff;font-weight:800;font-size:24px;display:flex;align-items:center;justify-content:center}
+.who h3{margin:0;padding-right:34px;font-size:21px;line-height:1.25}
+.who p{margin:3px 0 0;color:#5a6577;font-size:15px}
+.ach{list-style:none;margin:0 0 18px;padding:0}
+.ach li{display:flex;gap:12px;padding:11px 0;border-top:1px solid #eef2f7;font-size:15.5px;color:#2a3444}
+.ach li span{font-size:22px;line-height:1.2;flex:none}
+@media (max-width:440px){.logo .lt{display:none}}
+@media (max-width:520px){
+  .bar{height:56px;gap:6px}.logo{font-size:18px}.logo svg{width:30px;height:30px}
+  .ghost{padding:6px 8px}.ghost .at{display:none}.ghost .ai{display:inline}.langs button{padding:5px 7px;font-size:12px}
+  .hero .wrap{padding-top:38px;padding-bottom:44px}
+  .b{width:100%}.b.login{width:auto;padding:7px 11px;font-size:14px}
+  section{padding-top:38px}
+  .grid{gap:10px}
+  .work{display:grid;grid-template-columns:50px 1fr;column-gap:12px;row-gap:6px;padding:14px;align-items:center}
+  .work .top{display:contents}
+  .work .ic{grid-row:1 / span 2}
+  .work .chip{grid-column:2;justify-self:start;font-size:12px;padding:2px 8px}
+  .work h3{grid-column:2;margin:0;font-size:16px}
+  .work .try{grid-column:2;padding:0;background:none!important;color:#2f6fed!important;font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Physics Lab">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6fed"/><g fill="none" stroke="#fff" stroke-width="3.5"><ellipse cx="32" cy="32" rx="22" ry="9"/><ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="4.5" fill="#fff"/></svg>
+      <span class="lt">Physics Lab</span>
+    </a>
+    <div class="sp"></div>
+    <button class="ghost" id="authorBtn"><span class="ai" aria-hidden="true">👤</span><span class="at" data-i="author"></span></button>
+    <a class="b login" href="kabinet.html" data-i="login" style="display:none"></a><!-- кнопка «Войти» включится на 2-м этапе, когда будет кабинет -->
+    <div class="langs" role="group" aria-label="Language">
+      <button data-l="kz">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <svg class="field" id="field" aria-hidden="true"></svg>
+  <div class="wrap">
+    <span class="kick">⚛ Physics Lab · 7–10</span>
+    <h1 data-i="h1"></h1>
+    <p data-i="sub"></p>
+    <div class="cta">
+      <a class="b w" href="#catalog" data-i="toCat"></a>
+      <a class="b t" href="https://t.me/PhysicsLabot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.6 13.2l-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/></svg>@PhysicsLabot</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 data-i="howT"></h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><p data-i="s1"></p></div>
+      <div class="step"><div class="n">2</div><p data-i="s2"></p></div>
+      <div class="step"><div class="n">3</div><p data-i="s3"></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 data-i="whyT"></h2>
+    <div class="feats">
+      <div class="feat"><div class="i">🌐</div><h3 data-i="f1t"></h3><p data-i="f1"></p></div>
+      <div class="feat"><div class="i">🎲</div><h3 data-i="f2t"></h3><p data-i="f2"></p></div>
+      <div class="feat"><div class="i">✅</div><h3 data-i="f3t"></h3><p data-i="f3"></p></div>
+      <div class="feat"><div class="i">🛡</div><h3 data-i="f4t"></h3><p data-i="f4"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap">
+    <h2 data-i="catT"></h2>
+    <div class="tabs" id="tabs"></div>
+    <p class="note" data-i="demoNote"></p>
+    <div class="grid" id="grid"></div>
+
+    <div class="botbox">
+      <svg class="tg" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="30" fill="#2aa3e0"/><path fill="#fff" d="M44.6 17.6 39.7 41c-.4 1.6-1.4 2-2.7 1.3l-7.4-5.5-3.6 3.4c-.4.4-.7.7-1.5.7l.5-7.6 13.8-12.5c.6-.5-.1-.8-.9-.3L20.9 31.3l-7.3-2.3c-1.6-.5-1.6-1.6.3-2.3l28.6-11c1.3-.5 2.5.3 2.1 1.9z"/></svg>
+      <div><h3 data-i="botT"></h3><p data-i="botP"></p></div>
+      <a class="b blue" href="https://t.me/PhysicsLabot" target="_blank" rel="noopener" data-i="botB"></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Physics Lab</span>
+    <span>physicslab.science</span>
+    <a href="https://t.me/PhysicsLabot" target="_blank" rel="noopener">@PhysicsLabot</a>
+    <a href="#" id="authorLink" data-i="author"></a>
+  </div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="aName">
+  <div class="mod">
+    <button class="x" id="x" aria-label="×">✕</button>
+    <div class="who">
+      <div class="av">АЗ</div>
+      <div><h3 id="aName" data-i="aName"></h3><p data-i="aRole"></p></div>
+    </div>
+    <ul class="ach">
+      <li><span>🏫</span><div data-i="aSchool"></div></li>
+      <li><span>🥇</span><div data-i="aImpact"></div></li>
+      <li><span>🏅</span><div data-i="aAwards"></div></li>
+      <li><span>🏆</span><div data-i="aStud"></div></li>
+    </ul>
+    <a class="b blue" style="width:100%" href="https://t.me/PhysicsLabot" target="_blank" rel="noopener" data-i="aWrite"></a>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* силовые линии электрического поля двух зарядов — рисуются по-настоящему, по закону Кулона */
+  function fieldArt(svg, W, H, ax, bx, cy, bare) {
+    var q = [[ax, cy, 1], [bx, cy, -1]], s = '', N = 22;
+    function E(x, y) { var ex = 0, ey = 0; q.forEach(function (c) { var dx = x - c[0], dy = y - c[1], r2 = dx * dx + dy * dy, r3 = Math.pow(r2, 1.5) || 1e-9; ex += c[2] * dx / r3; ey += c[2] * dy / r3; }); return [ex, ey]; }
+    for (var i = 0; i < N; i++) {
+      var a = 2 * Math.PI * (i + .5) / N, x = ax + 14 * Math.cos(a), y = cy + 14 * Math.sin(a), d = 'M' + x.toFixed(1) + ' ' + y.toFixed(1);
+      for (var k = 0; k < 900; k++) {
+        var e = E(x, y), m = Math.hypot(e[0], e[1]) || 1e-9; x += 4 * e[0] / m; y += 4 * e[1] / m;
+        if (k % 2 === 0) d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1);
+        if (Math.hypot(x - bx, y - cy) < 12 || x < -200 || x > W + 200 || y < -200 || y > H + 200) break;
+      }
+      s += '<path d="' + d + '"/>';
+    }
+    var rings = '';
+    [40, 80, 130, 190].forEach(function (r) { rings += '<circle cx="' + ax + '" cy="' + cy + '" r="' + r + '"/><circle cx="' + bx + '" cy="' + cy + '" r="' + r + '"/>'; });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = '<defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#9cc2ff" stop-opacity=".35"/><stop offset="1" stop-color="#9cc2ff" stop-opacity="0"/></radialGradient>' +
+      '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#fff" fill-opacity=".09"/></pattern></defs>' +
+      '<rect width="' + W + '" height="' + H + '" fill="url(#dots)"/>' +
+      '<g fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="1" stroke-dasharray="3 6">' + rings + '</g>' +
+      '<g fill="none" stroke="#bcd4ff" stroke-opacity=".28" stroke-width="1.3">' + s + '</g>' +
+      (bare ? [] : [[ax, '+'], [bx, '−']]).map(function (c) { return '<circle cx="' + c[0] + '" cy="' + cy + '" r="46" fill="url(#glow)"/><circle cx="' + c[0] + '" cy="' + cy + '" r="15" fill="#fff" fill-opacity=".95"/><text x="' + c[0] + '" y="' + (cy + 7) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#1d3f9e" font-family="system-ui,sans-serif">' + c[1] + '</text>'; }).join('');
+  }
+  var T = {
+    ru: {
+      title: 'Physics Lab — интерактивные работы по физике', author: 'Об авторе', login: 'Войти',
+      h1: 'Интерактивные работы по физике',
+      sub: 'Формативное оценивание с моделями, опытами и автоматической проверкой. 7–10 классы.',
+      toCat: 'Каталог работ',
+      howT: 'Как это работает',
+      s1: '<b>Учитель создаёт ссылку</b> в боте @PhysicsLabot: выбирает класс, работу и способ проверки.',
+      s2: '<b>Ученик выполняет работу</b> на телефоне или компьютере — без регистрации.',
+      s3: '<b>Результат с баллами</b> сразу приходит учителю в Telegram.',
+      whyT: 'Почему удобно',
+      f1t: 'Три языка', f1: 'Қазақша, русский и English — ученик выбирает сам.',
+      f2t: 'У каждого свои числа', f2: 'Списать ответ у соседа не получится.',
+      f3t: 'Автоматическая проверка', f3: 'Баллы считает сервер — учителю ничего проверять не нужно.',
+      f4t: 'Защита от списывания', f4: 'Несколько уровней проверки честного выполнения.',
+      catT: 'Каталог работ', all: 'Все', grade: ' класс',
+      demoNote: 'Кнопка «Попробовать» открывает работу в демо-режиме: пройти можно, результат никуда не отправляется. Для класса создайте ссылку в боте.',
+      tryB: 'Попробовать →',
+      botT: 'Telegram-бот для учителя', botP: 'Создавайте ссылки для классов и получайте результаты учеников. Бесплатно.', botB: 'Открыть @PhysicsLabot',
+      aName: 'Захаров Александр Николаевич', aRole: 'Учитель физики, педагог-мастер',
+      aSchool: 'Школа-лицей № 8 для одарённых детей, Павлодар',
+      aImpact: '<b>4 золота</b> Международного открытого творческого конкурса учителей и тренеров олимпийского резерва математики, физики и информатики <b>IMPACT Olympiad</b>',
+      aAwards: '«Отличник среднего образования Республики Казахстан», нагрудный знак «Ы. Алтынсарин»',
+      aStud: 'Ученики — победители и призёры республиканской олимпиады, International Zhautykov Olympiad и Президентской олимпиады',
+      aWrite: '✉️ Написать автору', ini: 'АЗ'
+    },
+    kz: {
+      title: 'Physics Lab — физика бойынша интерактивті жұмыстар', author: 'Автор туралы', login: 'Кіру',
+      h1: 'Физика бойынша интерактивті жұмыстар',
+      sub: 'Модельдер, тәжірибелер және автоматты тексеру арқылы қалыптастырушы бағалау. 7–10 сыныптар.',
+      toCat: 'Жұмыстар каталогы',
+      howT: 'Бұл қалай жұмыс істейді',
+      s1: '<b>Мұғалім сілтеме жасайды</b> — @PhysicsLabot ботында сыныпты, жұмысты және тексеру тәсілін таңдайды.',
+      s2: '<b>Оқушы жұмысты орындайды</b> — телефонда немесе компьютерде, тіркелусіз.',
+      s3: '<b>Ұпайы бар нәтиже</b> бірден мұғалімнің Telegram-ына келеді.',
+      whyT: 'Неліктен ыңғайлы',
+      f1t: 'Үш тіл', f1: 'Қазақша, орысша және ағылшынша — оқушы өзі таңдайды.',
+      f2t: 'Әркімде өз сандары', f2: 'Көршісінен жауапты көшіріп алу мүмкін емес.',
+      f3t: 'Автоматты тексеру', f3: 'Ұпайды сервер есептейді — мұғалімге тексерудің қажеті жоқ.',
+      f4t: 'Көшіруден қорғау', f4: 'Жұмыстың адал орындалуын тексерудің бірнеше деңгейі.',
+      catT: 'Жұмыстар каталогы', all: 'Барлығы', grade: ' сынып',
+      demoNote: '«Байқап көру» батырмасы жұмысты демо режимде ашады: орындауға болады, нәтиже ешқайда жіберілмейді. Сынып үшін ботта сілтеме жасаңыз.',
+      tryB: 'Байқап көру →',
+      botT: 'Мұғалімге арналған Telegram-бот', botP: 'Сыныптарға сілтеме жасап, оқушылардың нәтижелерін алыңыз. Тегін.', botB: '@PhysicsLabot ашу',
+      aName: 'Захаров Александр Николаевич', aRole: 'Физика пәнінің мұғалімі, педагог-шебер',
+      aSchool: 'Павлодар қаласындағы дарынды балаларға арналған № 8 лицей-мектебі',
+      aImpact: 'Математика, физика және информатика пәндері бойынша мұғалімдер мен олимпиадалық резерв жаттықтырушыларының <b>IMPACT Olympiad</b> халықаралық ашық шығармашылық байқауында <b>4 алтын</b>',
+      aAwards: '«Орта білім беру ісінің үздігі», «Ы. Алтынсарин» төсбелгісі',
+      aStud: 'Оқушылары — республикалық олимпиаданың, International Zhautykov Olympiad және Президенттік олимпиаданың жеңімпаздары мен жүлдегерлері',
+      aWrite: '✉️ Авторға жазу', ini: 'АЗ'
+    },
+    en: {
+      title: 'Physics Lab — interactive physics assignments', author: 'About the author', login: 'Sign in',
+      h1: 'Interactive physics assignments',
+      sub: 'Formative assessment with models, experiments and automatic marking. Grades 7–10.',
+      toCat: 'Browse assignments',
+      howT: 'How it works',
+      s1: '<b>The teacher creates a link</b> in the @PhysicsLabot bot, choosing the class, the assignment and the checking mode.',
+      s2: '<b>Students complete the assignment</b> on a phone or a computer — no sign-up needed.',
+      s3: '<b>The score</b> arrives in the teacher’s Telegram right away.',
+      whyT: 'Why teachers like it',
+      f1t: 'Three languages', f1: 'Kazakh, Russian and English — students choose.',
+      f2t: 'Unique numbers', f2: 'Every student gets their own values, so copying a neighbour’s answer won’t work.',
+      f3t: 'Automatic marking', f3: 'The server does the scoring — nothing for the teacher to check.',
+      f4t: 'Anti-cheating protection', f4: 'Several layers of checks for honest work.',
+      catT: 'Assignments', all: 'All', grade: '',
+      demoNote: '“Try it” opens an assignment in demo mode: you can complete it, but nothing is sent. To use it with a class, create a link in the bot.',
+      tryB: 'Try it →',
+      botT: 'Telegram bot for teachers', botP: 'Create links for your classes and receive students’ results. Free.', botB: 'Open @PhysicsLabot',
+      aName: 'Aleksandr Zakharov', aRole: 'Physics teacher, Teacher-Master category',
+      aSchool: 'School-Lyceum No. 8 for Gifted Children, Pavlodar',
+      aImpact: '<b>4 gold medals</b> at <b>IMPACT Olympiad</b>, the International Open Creative Competition for teachers and Olympiad-reserve coaches in mathematics, physics and computer science',
+      aAwards: '“Excellence in Secondary Education of the Republic of Kazakhstan”, “Y. Altynsarin” badge',
+      aStud: 'His students are winners and medalists of the national olympiad, the International Zhautykov Olympiad and the Presidential Olympiad',
+      aWrite: '✉️ Write to the author', ini: 'AZ'
+    }
+  };
+  var W = [
+    ['plotnost','⚖️',7,'Плотность вещества','Заттың тығыздығы','Density of matter'],
+    ['inertia','🚌',7,'Явление инерции','Инерция құбылысы','Inertia'],
+    ['sila7','➡️',7,'Сила','Күш','Force'],
+    ['tyazh','🍎',7,'Явление тяготения. Сила тяжести. Вес тела','Тартылыс құбылысы. Ауырлық күші. Дененің салмағы','Gravitation. Gravity force. Weight'],
+    ['guk','🌀',7,'Деформация. Сила упругости. Закон Гука','Деформация. Серпімділік күші. Гук заңы','Deformation. Elastic force. Hooke’s law'],
+    ['trenie','🧱',7,'Сила трения. Учёт трения в технике','Үйкеліс күші. Техникада үйкелісті ескеру','Friction. Friction in engineering'],
+    ['ravnod','⚖️',7,'Сложение сил, действующих вдоль одной прямой. Равнодействующая сила','Бір түзудің бойымен әрекет ететін күштерді қосу. Тең әсерлі күш','Adding forces along one line. Resultant force'],
+    ['teplo','🔥',8,'Тепловые двигатели. КПД','Жылу қозғалтқыштары. ПӘК','Heat engines. Efficiency'],
+    ['zaryad','⚡',8,'Электрический заряд. Электризация тел','Электр заряды. Денелердің электрленуі','Electric charge. Charging by friction'],
+    ['kulon','🧲',8,'Закон сохранения заряда. Закон Кулона','Зарядтың сақталу заңы. Кулон заңы','Conservation of charge. Coulomb’s law'],
+    ['pole','🔆',8,'Электрическое поле. Напряжённость','Электр өрісі. Кернеулік','Electric field. Field strength'],
+    ['potencial','🔋',8,'Потенциал и разность потенциалов электрического поля','Электр өрісінің потенциалы және потенциалдар айырымы','Electric potential and potential difference'],
+    ['emkost','🔋',8,'Электрическая ёмкость. Конденсаторы','Электр сыйымдылығы. Конденсаторлар','Capacitance. Capacitors'],
+    ['sily','💪',9,'Силы в механике. Измерение сил','Механикадағы күштер. Күштерді өлшеу','Forces in mechanics. Measuring forces'],
+    ['newton2','🛒',9,'Второй закон Ньютона','Ньютонның екінші заңы','Newton’s second law'],
+    ['newton3','🤝',9,'Третий закон Ньютона','Ньютонның үшінші заңы','Newton’s third law'],
+    ['tyagot','🪐',9,'Закон всемирного тяготения','Бүкіләлемдік тартылыс заңы','Law of universal gravitation'],
+    ['nevesom','🛸',9,'Вес тела, движущегося с ускорением. Невесомость','Үдеумен қозғалған дененің салмағы. Салмақсыздық','Weight of an accelerating body. Weightlessness'],
+    ['brosok','⚽',9,'Движение тела под действием силы тяжести','Ауырлық күшінің әсерінен дененің қозғалысы','Motion under gravity'],
+    ['idgaz','🎈',10,'Идеальный газ. Основное уравнение МКТ газов','Идеал газ. Газдар МКТ-сының негізгі теңдеуі','Ideal gas. Basic equation of kinetic theory'],
+    ['gazzakon','🧪',10,'Уравнение состояния идеального газа. Закон Дальтона','Идеал газ күйінің теңдеуі. Дальтон заңы','Ideal gas equation of state. Dalton’s law'],
+    ['izoproc','📈',10,'Изопроцессы. Графики изопроцессов','Изопроцестер. Изопроцестердің графиктері','Isoprocesses and their graphs'],
+    ['energia','♨️',10,'Внутренняя энергия. Работа. Количество теплоты','Ішкі энергия. Жұмыс. Жылу мөлшері','Internal energy. Work. Heat'],
+    ['pervzakon','🔥',10,'Первый закон термодинамики. Изопроцессы. Адиабатный процесс','Термодинамиканың бірінші заңы. Изопроцестер. Адиабаталық процесс','First law of thermodynamics. Adiabatic process'],
+    ['karno','⚙️',10,'Второй закон термодинамики. Цикл Карно','Термодинамиканың екінші заңы. Карно циклі','Second law of thermodynamics. Carnot cycle'],
+    ['vlazh','🌫',10,'Насыщенный и ненасыщенный пар. Влажность воздуха. Точка росы','Қаныққан және қанықпаған бу. Ауаның ылғалдылығы. Шық нүктесі','Saturated vapour. Humidity. Dew point'],
+    ['poverh','💧',10,'Поверхностное натяжение жидкости. Смачивание, капиллярные явления','Сұйықтың беттік керілуі. Жұғу, капиллярлық құбылыстар','Surface tension. Wetting and capillarity']
+  ];
+  var GR = [0, 7, 8, 9, 10], lang = 'ru', tab = 0;
+  try { var sv = localStorage.getItem('pl_lang'); if (T[sv]) lang = sv; else if (/^kk|^kz/i.test(navigator.language || '')) lang = 'kz'; } catch (e) {}
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function grid() {
+    var t = T[lang], li = lang === 'kz' ? 4 : lang === 'en' ? 5 : 3, h = '';
+    W.forEach(function (w) {
+      if (tab && w[2] !== tab) return;
+      var g = lang === 'en' ? 'Grade ' + w[2] : w[2] + t.grade;
+      h += '<a class="work g' + w[2] + '" href="fo-' + w[0] + '.html" target="_blank" rel="noopener">' +
+        '<div class="top"><div class="ic">' + w[1] + '</div><span class="chip">' + esc(g) + '</span></div>' +
+        '<h3>' + esc(w[li]) + '</h3><span class="try">' + esc(t.tryB) + '</span></a>';
+    });
+    document.getElementById('grid').innerHTML = h;
+  }
+  function tabs() {
+    var t = T[lang], h = '';
+    GR.forEach(function (g) {
+      var n = g ? W.filter(function (w) { return w[2] === g; }).length : W.length;
+      var name = g ? (lang === 'en' ? 'Grade ' + g : g + t.grade) : t.all;
+      h += '<button data-g="' + g + '" class="' + (g === tab ? 'on' : '') + '">' + esc(name) + '<span>' + n + '</span></button>';
+    });
+    var el = document.getElementById('tabs'); el.innerHTML = h;
+    el.querySelectorAll('button').forEach(function (b) { b.onclick = function () { tab = +b.getAttribute('data-g'); tabs(); grid(); }; });
+  }
+  function apply() {
+    var t = T[lang];
+    document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
+    document.title = t.title;
+    document.querySelectorAll('[data-i]').forEach(function (e) { var v = t[e.getAttribute('data-i')]; if (v !== undefined) e.innerHTML = v; });
+    document.querySelector('.av').textContent = t.ini;
+    document.querySelectorAll('.langs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === lang); });
+    tabs(); grid();
+  }
+  document.querySelectorAll('.langs button').forEach(function (b) {
+    b.onclick = function () { lang = b.getAttribute('data-l'); try { localStorage.setItem('pl_lang', lang); } catch (e) {} apply(); };
+  });
+  var ov = document.getElementById('ov');
+  function openA(e) { if (e) e.preventDefault(); ov.classList.add('on'); }
+  function closeA() { ov.classList.remove('on'); }
+  document.getElementById('authorBtn').onclick = openA;
+  document.getElementById('authorLink').onclick = openA;
+  document.getElementById('x').onclick = closeA;
+  ov.onclick = function (e) { if (e.target === ov) closeA(); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeA(); });
+  function art() { var h = document.querySelector('.hero'), W = h.clientWidth, H = h.clientHeight, m = W < 700;
+    fieldArt(document.getElementById('field'), W, H, m ? W * .25 : W * .64, m ? W * .85 : W * .9, m ? H * .55 : H * .5, m);
+    document.getElementById('field').style.opacity = m ? .6 : 1; }
+  art(); var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(art, 150); });
+  apply();
+})();
+</script>
+</body>
+</html>
