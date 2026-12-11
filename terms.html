@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Условия использования — Physics Lab</title>
+<meta name="description" content="Physics Lab: условия использования сайта physicslab.science и бота @PhysicsLabot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fed'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.5'%3E%3Cellipse cx='32' cy='32' rx='22' ry='9'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(-60 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f7fb;color:#1c2430;font-size:16.5px;line-height:1.6}
+a{color:#2f6fed;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e1e7f0}
+.bar{display:flex;align-items:center;gap:10px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:#1c2430;white-space:nowrap}
+.logo:hover{text-decoration:none}
+.logo svg{width:32px;height:32px}
+.sp{flex:1}
+.langs{display:flex;background:#eef2f7;border-radius:11px;padding:3px}
+.langs button{border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:#5a6577;padding:6px 9px;border-radius:8px;cursor:pointer}
+.langs button.on{background:#fff;color:#1c2430;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hero{background:linear-gradient(135deg,#0a1a44 0%,#12306f 55%,#173d93 100%);color:#fff;padding:34px 0 30px}
+.hero h1{margin:0 0 6px;font-size:30px;line-height:1.2;letter-spacing:-.3px}
+.hero p{margin:0;color:#cfe0ff}
+.key{margin:-18px auto 0;position:relative}
+.key div{background:#eaf1ff;border:1px solid #c9d8f5;border-radius:16px;padding:16px 18px;font-weight:600;color:#1e3a8a;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+main{padding:18px 0 50px}
+.sec{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-top:12px}
+.sec h2{font-size:19px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+.sec h2 span{font-size:22px}
+.sec p{margin:0 0 8px}.sec p:last-child{margin-bottom:0}
+.sec ul{margin:0;padding-left:20px}.sec li{margin:4px 0}
+.date{color:#5a6577;font-size:14.5px;margin-top:18px}
+footer{border-top:1px solid #dde4ee;padding:22px 0 30px;color:#5a6577;font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{font-weight:600}
+@media (max-width:560px){.logo .lt{display:none}.hero h1{font-size:24px}.sec{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6fed"/><g fill="none" stroke="#fff" stroke-width="3.5"><ellipse cx="32" cy="32" rx="22" ry="9"/><ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="4.5" fill="#fff"/></svg><span class="lt">Physics Lab</span></a>
+  <div class="sp"></div>
+  <div class="langs"><button data-l="kz">ҚАЗ</button><button data-l="ru">РУС</button><button data-l="en">ENG</button></div>
+</div></header>
+<section class="hero"><div class="wrap"><h1 id="h1"></h1><p id="sub"></p></div></section>
+<div class="wrap key"><div id="key"></div></div>
+<main class="wrap" id="body"></main>
+<footer><div class="wrap"><span>© 2026 Physics Lab</span><a href="./" id="home"></a><a href="kabinet.html" id="cab"></a><a href="privacy.html" id="oth"></a><a href="mailto:physicslab.science@gmail.com">physicslab.science@gmail.com</a></div></footer>
+<script>
+(function () {
+  var MAIL = '<a href="mailto:physicslab.science@gmail.com">physicslab.science@gmail.com</a>';
+  var GP = '<a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>';
+  var POL = '<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>';
+  var PR = function (t) { return '<a href="privacy.html">' + t + '</a>'; };
+  var T = {
+    ru: { title: 'Условия использования — Physics Lab', h1: 'Условия использования', sub: 'Коротко о правилах сервиса Physics Lab', home: 'Главная', cab: 'Кабинет учителя', oth: 'Политика конфиденциальности',
+      key: 'Используя сайт physicslab.science или бот @PhysicsLabot, вы соглашаетесь с этими условиями.',
+      date: 'Дата: 11 декабря 2026 г.',
+      s: [
+        ['🤝', 'Как есть', '<p>Physics Lab — бесплатный учебный сервис, он предоставляется «как есть». Автор старается, чтобы всё работало правильно, но не гарантирует отсутствие ошибок и перебоев.</p>'],
+        ['🔒', 'Данные', '<p>Сервис <b>не собирает и не хранит</b> персональные данные и результаты учеников: имя и баллы ученика передаются напрямую учителю. Для входа учителя хранится только необходимый минимум (Telegram, почта или аккаунт Google). Сервис не продаёт и не передаёт данные третьим лицам. Подробнее — в ' + PR('Политике конфиденциальности') + '.</p>'],
+        ['📝', 'Оценка — дело учителя', '<p>Автоматическая проверка — помощник учителя. Итоговую оценку ставит учитель, и ответственность за оценивание лежит на нём.</p>'],
+        ['🎓', 'Данные учеников', '<p>Учитель сам решает, какие данные просить у учеников (рекомендуем только имя и фамилию), и пользуется результатами по правилам своей школы.</p>'],
+        ['⚡', 'Сбои других сервисов', '<p>Автор не отвечает за потерю результатов из-за сбоев Telegram, Google или интернета, а также за сохранность таблиц на Google Диске учителя.</p>'],
+        ['⛔', 'Запрещено', '<ul><li>пытаться взломать сервис или обойти проверку;</li><li>отправлять массовые автоматические запросы;</li><li>использовать сервис для рекламы и спама.</li></ul>'],
+        ['©', 'Авторские права', '<p>Работы, модели и тексты принадлежат автору — Захарову Александру Николаевичу. Использовать их на уроках можно бесплатно. Копировать на другие сайты, выдавать за свои и продавать без разрешения автора нельзя.</p>'],
+        ['🔄', 'Изменения', '<p>Сервис и эти условия могут меняться. Актуальная версия всегда на этой странице. Вопросы: ' + MAIL + '.</p>']
+      ] },
+    kz: { title: 'Пайдалану шарттары — Physics Lab', h1: 'Пайдалану шарттары', sub: 'Physics Lab сервисінің ережелері қысқаша', home: 'Басты бет', cab: 'Мұғалім кабинеті', oth: 'Құпиялылық саясаты',
+      key: 'physicslab.science сайтын немесе @PhysicsLabot ботын пайдалану арқылы сіз осы шарттармен келісесіз.',
+      date: 'Күні: 2026 жылғы 11 желтоқсан',
+      s: [
+        ['🤝', '«Сол күйінде»', '<p>Physics Lab — тегін оқу сервисі, ол «сол күйінде» ұсынылады. Автор бәрі дұрыс жұмыс істеуі үшін тырысады, бірақ қателер мен үзілістер болмайтынына кепілдік бермейді.</p>'],
+        ['🔒', 'Деректер', '<p>Сервис оқушылардың жеке деректері мен нәтижелерін <b>жинамайды және сақтамайды</b>: оқушының аты мен ұпайы тікелей мұғалімге жіберіледі. Мұғалімнің кіруі үшін тек қажетті минимум сақталады (Telegram, пошта немесе Google аккаунты). Сервис деректерді сатпайды және үшінші тұлғаларға бермейді. Толығырақ — ' + PR('Құпиялылық саясатында') + '.</p>'],
+        ['📝', 'Бағалау — мұғалімнің ісі', '<p>Автоматты тексеру — мұғалімнің көмекшісі. Қорытынды бағаны мұғалім қояды және бағалау үшін жауапкершілік соған жүктеледі.</p>'],
+        ['🎓', 'Оқушылардың деректері', '<p>Мұғалім оқушылардан қандай деректер сұрайтынын өзі шешеді (тек аты мен тегін сұрауды ұсынамыз) және нәтижелерді өз мектебінің ережелері бойынша пайдаланады.</p>'],
+        ['⚡', 'Басқа сервистердегі ақаулар', '<p>Автор Telegram, Google немесе интернет ақауларынан нәтижелердің жоғалуына, сондай-ақ мұғалімнің Google Дискіндегі кестелердің сақталуына жауап бермейді.</p>'],
+        ['⛔', 'Тыйым салынады', '<ul><li>сервисті бұзуға немесе тексеруді айналып өтуге әрекет жасауға;</li><li>жаппай автоматты сұраулар жіберуге;</li><li>сервисті жарнама мен спам үшін пайдалануға.</li></ul>'],
+        ['©', 'Авторлық құқық', '<p>Жұмыстар, модельдер мен мәтіндер авторға — Захаров Александр Николаевичке тиесілі. Оларды сабақта тегін пайдалануға болады. Автордың рұқсатынсыз басқа сайттарға көшіруге, өзінікі етіп көрсетуге және сатуға болмайды.</p>'],
+        ['🔄', 'Өзгерістер', '<p>Сервис пен осы шарттар өзгеруі мүмкін. Өзекті нұсқасы әрқашан осы бетте. Сұрақтар: ' + MAIL + '.</p>']
+      ] },
+    en: { title: 'Terms of Use — Physics Lab', h1: 'Terms of Use', sub: 'The rules of the Physics Lab service in brief', home: 'Home', cab: 'Teacher account', oth: 'Privacy Policy',
+      key: 'By using the website physicslab.science or the bot @PhysicsLabot, you agree to these terms.',
+      date: 'Date: 11 December 2026',
+      s: [
+        ['🤝', 'As is', '<p>Physics Lab is a free educational service provided “as is”. The author does their best to keep everything working correctly but does not guarantee that the service will be free of errors or interruptions.</p>'],
+        ['🔒', 'Data', '<p>The service <b>does not collect or store</b> students’ personal data or results: a student’s name and score are sent directly to the teacher. Only the minimum needed for a teacher to sign in is stored (Telegram, email or Google account). The service does not sell or share data with third parties. See the ' + PR('Privacy Policy') + ' for details.</p>'],
+        ['📝', 'Grading is the teacher’s job', '<p>Automatic checking is an aid for the teacher. The final grade is given by the teacher, who is responsible for the assessment.</p>'],
+        ['🎓', 'Students’ data', '<p>The teacher decides what information to ask students for (we recommend only first and last name) and uses the results according to their school’s rules.</p>'],
+        ['⚡', 'Outages of other services', '<p>The author is not responsible for results lost because of Telegram, Google or internet outages, or for the safekeeping of sheets in the teacher’s Google Drive.</p>'],
+        ['⛔', 'Not allowed', '<ul><li>attempting to hack the service or bypass the checking;</li><li>sending mass automated requests;</li><li>using the service for advertising or spam.</li></ul>'],
+        ['©', 'Copyright', '<p>The activities, models and texts belong to the author, Alexandr Zakharov. They may be used in lessons free of charge. Copying them to other websites, passing them off as your own or selling them without the author’s permission is not allowed.</p>'],
+        ['🔄', 'Changes', '<p>The service and these terms may change. The current version is always on this page. Questions: ' + MAIL + '.</p>']
+      ] }
+  };
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  var q = (location.search.match(/[?&]lang=(ru|kz|en)/) || [])[1];
+  var L = q || get('pl_lang') || (/^(kk|kz)/i.test(navigator.language || '') ? 'kz' : /^ru/i.test(navigator.language || '') ? 'ru' : (navigator.language ? 'en' : 'ru'));
+  if (!T[L]) L = 'ru';
+  function draw() {
+    var t = T[L];
+    document.documentElement.lang = L === 'kz' ? 'kk' : L; document.title = t.title;
+    document.getElementById('h1').textContent = t.h1; document.getElementById('sub').textContent = t.sub;
+    document.getElementById('key').textContent = t.key; document.getElementById('home').textContent = t.home; document.getElementById('cab').textContent = t.cab; document.getElementById('oth').textContent = t.oth;
+    document.getElementById('body').innerHTML = t.s.map(function (x) { return '<section class="sec"><h2><span>' + x[0] + '</span>' + x[1] + '</h2>' + x[2] + '</section>'; }).join('') + '<p class="date">' + t.date + '</p>';
+    [].forEach.call(document.querySelectorAll('.langs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-l') === L); });
+  }
+  [].forEach.call(document.querySelectorAll('.langs button'), function (b) { b.onclick = function () { L = b.getAttribute('data-l'); put('pl_lang', L); draw(); }; });
+  draw();
+})();
+</script>
+<noscript><p style="max-width:860px;margin:20px auto;padding:0 16px">Physics Lab — бесплатный учебный сервис «как есть». Связь: physicslab.science@gmail.com</p></noscript>
+</body>
+</html>

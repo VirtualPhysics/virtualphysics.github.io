@@ -151,6 +151,7 @@ input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
     <button class="lb" id="qrLogin"><span class="ic">📷</span><span><span data-i="qrB"></span><small data-i="qrS"></small></span></button>
     <div class="or" data-i="or"></div>
     <a class="lb stud" href="./#catalog"><span class="ic">🎓</span><span><span data-i="studB"></span><small data-i="studS"></small></span></a>
+    <p class="muted" style="font-size:13.5px;margin:18px 0 0" data-i="privL"></p>
   </div>
  </div>
 </div>
@@ -178,6 +179,8 @@ input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
           <div class="acc"><span class="ic">📷</span><div><b data-i="pcL"></b><br><small class="muted" data-i="pcS"></small></div></div>
         </div>
         <div class="card"><button class="b red" id="logout" data-i="logout"></button></div>
+        <div class="card"><h2 style="font-size:18px" data-i="delH"></h2><p class="muted" style="margin:0 0 10px;font-size:14.5px" data-i="delS"></p><button class="b red" id="delAcc" data-i="delB"></button></div>
+        <p class="muted" style="font-size:14px;margin:0;display:flex;gap:16px;flex-wrap:wrap"><a href="privacy.html" data-i="priv"></a><a href="terms.html" data-i="terms"></a></p>
       </div>
     </div>
   </div>
@@ -188,6 +191,9 @@ input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
 <div class="ov" id="ovYes"><div class="mod" style="max-width:420px"><h3 id="yT"></h3><p class="muted" id="yP"></p><div class="row"><button class="b sec" data-close data-i="cancel"></button><button class="b red solid" id="yGo" data-i="del"></button></div></div></div>
 <div class="ov" id="ovQ"><div class="mod" style="text-align:center"><button class="cl" data-close>✕</button><h3 style="margin-right:0" data-i="qrH"></h3><img class="qrimg" id="qlImg" alt="QR"><ol style="text-align:left;margin:4px 0 10px;padding-left:22px;font-size:15px"><li data-i="qr1"></li><li data-i="qr2"></li><li data-i="qr3"></li></ol><p class="muted" style="font-size:13.5px;margin:0" id="qlSt"></p></div></div>
 <div class="ov" id="ovA"><div class="mod" style="text-align:center"><h3 style="margin-right:0" data-i="qaH"></h3><p class="muted" data-i="qaP"></p><div class="row"><button class="b sec" data-close data-i="cancel"></button><button class="b" id="qaGo" data-i="qaGo"></button></div></div></div>
+<div class="ov" id="ovDel"><div class="mod" style="max-width:440px"><button class="cl" data-close>✕</button><h3 data-i="delQ2"></h3><p class="muted" style="font-size:15px" data-i="delP2"></p>
+  <label class="muted" style="font-size:14.5px" id="delLbl"></label><input class="t" id="delWord" autocomplete="off" style="margin-top:6px"><div class="err" id="delErr"></div>
+  <div class="row"><button class="b sec" data-close data-i="cancel"></button><button class="b red solid" id="delGo" data-i="delB2" disabled></button></div></div></div>
 <div class="ov" id="ovAu"><div class="mod"><button class="cl" data-close>✕</button>
   <div class="who" style="margin-bottom:12px"><div class="av2">АЗ</div><div><b style="font-size:20px" data-i="aName"></b><small data-i="aRole"></small></div></div>
   <ul class="ach"><li><span>🏫</span><div data-i="aSchool"></div></li><li><span>🥇</span><div data-i="aImpact"></div></li><li><span>🏅</span><div data-i="aAwards"></div></li><li><span>🏆</span><div data-i="aStud"></div></li></ul>
@@ -270,7 +276,8 @@ input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
       qrH: 'Вход по QR-коду', qr1: 'Откройте камеру на телефоне, где вы уже вошли на physicslab.science', qr2: 'Наведите её на этот код и откройте ссылку', qr3: 'Подтвердите вход — компьютер войдёт сам', qrWait: 'Код действует 3 минуты', qrOld: 'Код устарел — откройте окно ещё раз',
       qaH: 'Войти на компьютере?', qaP: 'Компьютер, на экране которого был этот QR-код, войдёт в ваш кабинет. Подтверждайте, только если это ваш компьютер.', qaGo: 'Да, войти', qaDone: 'Готово — компьютер вошёл', qaNeed: 'Сначала войдите на этом телефоне, потом снова наведите камеру на код',
       e_mail: 'Проверьте адрес почты', e_wait: 'Новый код можно получить через минуту', e_quota: 'Сегодня отправлено слишком много писем — войдите через Telegram или попробуйте завтра', e_send: 'Не удалось отправить письмо — попробуйте ещё раз', e_code: 'Неверный код', e_expired: 'Код устарел — запросите новый', e_tg: 'Telegram не подтвердил вход — попробуйте ещё раз', e_net: 'Нет связи с сервером — проверьте интернет', e_max: 'Слишком много ссылок — удалите ненужные', e_dest: 'Сначала привяжите Telegram в настройках', e_has: 'К аккаунту уже привязан другой Telegram', moved: 'Telegram привязан — ссылки из бота теперь здесь',
-      aName: 'Захаров Александр Николаевич', aRole: 'Учитель физики, педагог-мастер', aSchool: 'Школа-лицей № 8 для одарённых детей, Павлодар', aImpact: '<b>4 золота</b> Международного открытого творческого конкурса учителей и тренеров олимпийского резерва математики, физики и информатики <b>IMPACT Olympiad</b>', aAwards: '«Отличник среднего образования Республики Казахстан», нагрудный знак «Ы. Алтынсарин»', aStud: 'Ученики — победители и призёры республиканской олимпиады, International Zhautykov Olympiad и Президентской олимпиады', aWrite: '✉️ Написать автору' },
+      aName: 'Захаров Александр Николаевич', aRole: 'Учитель физики, педагог-мастер', aSchool: 'Школа-лицей № 8 для одарённых детей, Павлодар', aImpact: '<b>4 золота</b> Международного открытого творческого конкурса учителей и тренеров олимпийского резерва математики, физики и информатики <b>IMPACT Olympiad</b>', aAwards: '«Отличник среднего образования Республики Казахстан», нагрудный знак «Ы. Алтынсарин»', aStud: 'Ученики — победители и призёры республиканской олимпиады, International Zhautykov Olympiad и Президентской олимпиады', aWrite: '✉️ Написать автору',
+      priv: '🔒 Политика конфиденциальности', terms: '📄 Условия использования', privL: 'Входя, вы соглашаетесь с <a href="terms.html">условиями использования</a> и <a href="privacy.html">политикой конфиденциальности</a>. Результаты учеников сайт не хранит — они уходят только учителю.', delH: 'Удаление аккаунта', delS: 'Удалятся ваш аккаунт, все ссылки и настройки. Таблица с результатами на вашем Google Диске останется у вас.', delB: '🗑 Удалить аккаунт', delQ2: 'Удалить аккаунт навсегда?', delP2: 'Будут удалены ваш аккаунт, все ссылки и настройки — на сайте и в боте. Ученики больше не смогут сдавать работы по вашим ссылкам. Вернуть нельзя.', delW: 'УДАЛИТЬ', delLbl: 'Для подтверждения напишите слово', delB2: 'Удалить навсегда', delDone: 'Аккаунт удалён' },
     kz: { author: ' Автор туралы', sideH: 'Физика бойынша интерактивті жұмыстар', sideP: '7–10 сыныптар · Қазақша · Русский · English', sideL1: 'Сыныпқа сілтеме — бір минутта', sideL2: 'Тексеру мен ұпай — автоматты түрде', sideL3: 'Нәтижелер — бірден Telegram-ға',
       loginH: 'Кіру', loginP: 'Мұғалімдерге — сілтеме жасау және нәтиже алу үшін.', mailB: 'Поштаға код', mailS: 'кез келген пошта жарайды', mailPh: 'Сіздің поштаңыз', getCode: 'Код алу', codeSent: 'Поштаға код жібердік. Хат 1–2 минутта келуі мүмкін («Спам» қалтасын тексеріңіз).', codePh: 'Хаттағы код', enter: 'Кіру',
       qrB: 'Телефоннан QR арқылы кіру', qrS: 'мектеп компьютерінде ыңғайлы — құпиясөзсіз', or: 'немесе', studB: 'Мен оқушымын — кірусіз жаттығу', studS: 'жұмысты таңда, соңында ұпайыңды көресің',
@@ -286,7 +293,8 @@ input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
       qrH: 'QR код арқылы кіру', qr1: 'physicslab.science сайтына кірген телефоныңыздың камерасын ашыңыз', qr2: 'Осы кодқа бағыттап, сілтемені ашыңыз', qr3: 'Кіруді растаңыз — компьютер өзі кіреді', qrWait: 'Код 3 минут жарамды', qrOld: 'Код ескірді — терезені қайта ашыңыз',
       qaH: 'Компьютерде кіру керек пе?', qaP: 'Экранында осы QR код болған компьютер сіздің кабинетіңізге кіреді. Бұл сіздің компьютеріңіз болса ғана растаңыз.', qaGo: 'Иә, кіру', qaDone: 'Дайын — компьютер кірді', qaNeed: 'Алдымен осы телефонда кіріңіз, содан кейін камераны кодқа қайта бағыттаңыз',
       e_mail: 'Пошта мекенжайын тексеріңіз', e_wait: 'Жаңа кодты бір минуттан кейін алуға болады', e_quota: 'Бүгін тым көп хат жіберілді — Telegram арқылы кіріңіз немесе ертең көріңіз', e_send: 'Хат жіберілмеді — қайталап көріңіз', e_code: 'Код қате', e_expired: 'Код ескірді — жаңасын сұраңыз', e_tg: 'Telegram кіруді растамады — қайталап көріңіз', e_net: 'Сервермен байланыс жоқ — интернетті тексеріңіз', e_max: 'Сілтеме тым көп — керексіздерін жойыңыз', e_dest: 'Алдымен баптауларда Telegram-ды байланыстырыңыз', e_has: 'Аккаунтқа басқа Telegram байланыстырылған', moved: 'Telegram байланыстырылды — боттағы сілтемелер енді осында',
-      aName: 'Захаров Александр Николаевич', aRole: 'Физика пәнінің мұғалімі, педагог-шебер', aSchool: 'Павлодар қаласындағы дарынды балаларға арналған № 8 лицей-мектебі', aImpact: 'Математика, физика және информатика пәндері бойынша мұғалімдер мен олимпиадалық резерв жаттықтырушыларының <b>IMPACT Olympiad</b> халықаралық ашық шығармашылық байқауында <b>4 алтын</b>', aAwards: '«Орта білім беру ісінің үздігі», «Ы. Алтынсарин» төсбелгісі', aStud: 'Оқушылары — республикалық олимпиаданың, International Zhautykov Olympiad және Президенттік олимпиаданың жеңімпаздары мен жүлдегерлері', aWrite: '✉️ Авторға жазу' }
+      aName: 'Захаров Александр Николаевич', aRole: 'Физика пәнінің мұғалімі, педагог-шебер', aSchool: 'Павлодар қаласындағы дарынды балаларға арналған № 8 лицей-мектебі', aImpact: 'Математика, физика және информатика пәндері бойынша мұғалімдер мен олимпиадалық резерв жаттықтырушыларының <b>IMPACT Olympiad</b> халықаралық ашық шығармашылық байқауында <b>4 алтын</b>', aAwards: '«Орта білім беру ісінің үздігі», «Ы. Алтынсарин» төсбелгісі', aStud: 'Оқушылары — республикалық олимпиаданың, International Zhautykov Olympiad және Президенттік олимпиаданың жеңімпаздары мен жүлдегерлері', aWrite: '✉️ Авторға жазу',
+      priv: '🔒 Құпиялылық саясаты', terms: '📄 Пайдалану шарттары', privL: 'Кіру арқылы сіз <a href="terms.html">пайдалану шарттарымен</a> және <a href="privacy.html">құпиялылық саясатымен</a> келісесіз. Сайт оқушылардың нәтижелерін сақтамайды — олар тек мұғалімге жіберіледі.', delH: 'Аккаунтты жою', delS: 'Аккаунтыңыз, барлық сілтемелер мен баптаулар жойылады. Google Дискіңіздегі нәтижелер кестесі өзіңізде қалады.', delB: '🗑 Аккаунтты жою', delQ2: 'Аккаунтты біржола жою керек пе?', delP2: 'Аккаунтыңыз, барлық сілтемелер мен баптаулар жойылады — сайтта да, ботта да. Оқушылар сіздің сілтемелеріңіз арқылы жұмыс тапсыра алмайды. Қайтару мүмкін емес.', delW: 'ЖОЮ', delLbl: 'Растау үшін мына сөзді жазыңыз', delB2: 'Біржола жою', delDone: 'Аккаунт жойылды' }
   };
   var L = store('pl_lang') === 'kz' ? 'kz' : 'ru', t = T[L], sess = store('pl_sess'), ME = null;
   if (!sess && store('pl_lang') == null && /^kk|^kz/i.test(navigator.language || '')) { L = 'kz'; t = T.kz; }
@@ -445,6 +453,18 @@ input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); $('#qrFull').classList.remove('on'); } });
   function ask(tt, p, fn) { $('#yT').textContent = tt; $('#yP').textContent = p; $('#yGo').onclick = function () { closeAll(); fn(); }; $('#ovYes').classList.add('on'); }
   $('#authorBtn').onclick = function () { $('#ovAu').classList.add('on'); };
+  $('#delAcc').onclick = function () {
+    $('#delLbl').innerHTML = esc(t.delLbl) + ' <b>' + t.delW + '</b>'; $('#delWord').value = ''; $('#delErr').textContent = ''; $('#delGo').disabled = true;
+    $('#ovDel').classList.add('on'); $('#delWord').focus();
+  };
+  $('#delWord').oninput = function () { $('#delGo').disabled = this.value.trim().toUpperCase() !== t.delW; };
+  $('#delGo').onclick = function () {
+    var b = this; b.disabled = true;
+    call({ kind: 'pl_delacc', yes: 'DEL' }).then(function (r) {
+      if (!r.ok) { b.disabled = false; $('#delErr').textContent = errText(r.error); return; }
+      closeAll(); sess = null; ME = null; store('pl_sess', null); show('login'); apply(); toast(t.delDone);
+    });
+  };
   /* ── старт ── */
   apply();
   if (sess) load(); else { show('login'); if (/ql=/.test(location.hash)) toast(t.qaNeed); }
