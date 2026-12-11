@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кабинет учителя — Physics Lab</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fed'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3.5'%3E%3Cellipse cx='32' cy='32' rx='22' ry='9'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='32' rx='22' ry='9' transform='rotate(-60 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f5f7fb;color:#1c2430;font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+a{color:#2f6fed;text-decoration:none}
+button{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #e1e7f0}
+.bar{display:flex;align-items:center;gap:10px;height:60px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;color:#1c2430;white-space:nowrap}
+.logo svg{width:32px;height:32px}
+.sp{flex:1}
+.lnk{border:0;background:none;color:#2f6fed;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:9px}
+.lnk:hover{background:#eaf1ff}
+.langs{display:flex;background:#eef2f7;border-radius:11px;padding:3px}
+.langs button{border:0;background:none;font-size:13px;font-weight:700;color:#5a6577;padding:6px 9px;border-radius:8px;cursor:pointer}
+.langs button.on{background:#fff;color:#1c2430;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.me{display:none;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
+.me .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#2f6fed,#6a4fd8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;font-weight:700;padding:11px 16px;cursor:pointer;background:#2f6fed;color:#fff;font-size:15.5px}
+.b.sec{background:#eaf1ff;color:#2f4fd0}
+.b.red{background:#fde8e8;color:#c0392b}.b.red.solid{background:#d93b30;color:#fff}
+.b:disabled{opacity:.5;cursor:default}
+.b.big{font-size:17px;padding:14px 20px;width:100%}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h1{font-size:26px;margin:0 0 6px;letter-spacing:-.3px}
+h2{font-size:21px;margin:0 0 12px}
+.muted{color:#5a6577}
+.hide{display:none!important}
+/* вход */
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:calc(100vh - 61px)}
+.side{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 420px at 70% 45%,#2a56c4 0%,rgba(42,86,196,0) 60%),linear-gradient(135deg,#0a1a44 0%,#12306f 55%,#173d93 100%);display:flex;align-items:flex-end}
+.side .field{position:absolute;inset:0;width:100%;height:100%}
+.sideIn{position:relative;z-index:1;padding:40px 44px 46px;max-width:520px}
+.sideIn h2{font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-.4px}
+.sideIn p{margin:0 0 16px;color:#cfe0ff}
+.sideIn ul{list-style:none;margin:0;padding:0}
+.sideIn li{padding:6px 0 6px 28px;position:relative;color:#e8f0ff}
+.sideIn li:before{content:"✓";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.14);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.kick{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#bcd4ff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+.loginBox{width:100%;max-width:520px;padding:48px 16px 60px;align-self:center;justify-self:center}
+.lb{display:flex;align-items:center;gap:12px;width:100%;border:2px solid #dfe6f0;background:#fff;border-radius:14px;padding:14px 16px;font-size:17px;font-weight:700;cursor:pointer;margin-top:10px;text-align:left}
+.lb:hover{border-color:#2f6fed}
+.lb .ic{width:28px;height:28px;flex:none;display:flex;align-items:center;justify-content:center;font-size:22px}
+.lb small{display:block;font-weight:500;color:#5a6577;font-size:13.5px}
+.tgw{margin-top:10px;min-height:44px;display:flex;align-items:center}
+.or{display:flex;align-items:center;gap:10px;color:#8a94a6;font-size:14px;margin:22px 0 4px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#dbe2ec}
+.stud{background:linear-gradient(135deg,#e3f6ea,#eaf1ff);border-color:#bfe3cc}
+input.t,select.t{width:100%;font:inherit;font-size:17px;padding:12px 13px;border:2px solid #cfd8e5;border-radius:12px;background:#fff}
+input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+.box{margin-top:10px;padding:14px;border:2px solid #dfe6f0;border-radius:14px;background:#fff}
+.err{color:#c0392b;font-weight:600;font-size:14.5px;margin-top:8px}
+/* кабинет */
+#cab .wrap{padding-top:20px;padding-bottom:70px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 18px;scrollbar-width:none;border-bottom:2px solid #dde4ee}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:none;font-weight:700;color:#5a6577;padding:10px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;font-size:15.5px}
+.tabs button.on{color:#2f6fed;border-bottom-color:#2f6fed}
+.pane{display:none}.pane.on{display:block}
+.note{background:#fff7e6;border:1px solid #f5d9a6;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;margin-top:14px}
+.lk{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:8px}
+.lk .h{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.lk .nm{font-weight:800;font-size:18px;flex:1;word-break:break-word}
+.lk .md{font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:#eef2f7;color:#3a4556;white-space:nowrap}
+.lk .w{color:#3a4556;font-size:14.5px}
+.lk .cnt{font-size:14px;color:#5a6577}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;background:#f4f7fb;border-radius:8px;padding:6px 8px;word-break:break-all;color:#2a3444}
+.lk .acts{display:flex;flex-wrap:wrap;gap:6px}
+.lk .acts .b{padding:8px 11px;font-size:14px}
+.empty{padding:28px;text-align:center;color:#5a6577}
+.set{display:grid;gap:12px;max-width:720px}
+.acc{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #eef2f7}
+.acc:first-of-type{border-top:0}
+.acc .ic{font-size:20px;width:28px;text-align:center}
+.acc div{flex:1;min-width:0;word-break:break-word}
+.ok{color:#1c7a43;font-weight:700}
+/* окна */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(16,24,40,.55);display:none;align-items:center;justify-content:center;padding:14px}
+.ov.on{display:flex}
+.mod{position:relative;background:#fff;border-radius:20px;max-width:520px;width:100%;max-height:calc(100vh - 28px);overflow:auto;padding:22px 20px 20px}
+.mod .cl{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:11px;background:#eef2f7;cursor:pointer;font-size:18px}
+.mod h3{margin:0 40px 4px 0;font-size:20px}
+.steps{font-size:13.5px;color:#5a6577;margin-bottom:14px}
+.ch{display:grid;gap:8px}
+.ch button{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #dfe6f0;background:#fff;border-radius:13px;padding:12px 14px;font-weight:700;cursor:pointer;font-size:15.5px}
+.ch button:hover{border-color:#2f6fed}
+.ch button small{display:block;font-weight:500;color:#5a6577;font-size:13.5px}
+.g4{grid-template-columns:repeat(4,1fr)}.g4 button{justify-content:center;font-size:18px}
+.qrimg{display:block;margin:12px auto;width:240px;height:240px;image-rendering:pixelated;background:#f4f7fb;border-radius:8px}
+.qrfull{position:fixed;inset:0;z-index:60;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+.qrfull.on{display:flex}
+.qrfull img{width:min(80vw,70vh);height:min(80vw,70vh);image-rendering:pixelated}
+.qrfull .t{font-size:clamp(20px,4vw,34px);font-weight:800}
+.who{display:flex;gap:12px;align-items:center}
+.av2{width:54px;height:54px;border-radius:50%;flex:none;background:linear-gradient(135deg,#2f6fed,#6a4fd8);color:#fff;font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center}
+.who small{display:block;color:#5a6577;font-size:14px;line-height:1.35}
+.ach{list-style:none;margin:0 0 16px;padding:0}
+.ach li{display:flex;gap:12px;padding:10px 0;border-top:1px solid #eef2f7;font-size:15px;color:#2a3444}
+.ach li span{font-size:21px;line-height:1.2;flex:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#1c2430;color:#fff;padding:11px 18px;border-radius:12px;font-weight:600;font-size:15px;z-index:70;transition:transform .25s;max-width:92vw;text-align:center;opacity:0;pointer-events:none}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+.spin{width:34px;height:34px;border:4px solid #d9dee7;border-top-color:#2f6fed;border-radius:50%;margin:60px auto;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+@media (max-width:860px){.split{grid-template-columns:1fr;min-height:0}.side{min-height:170px}.sideIn{padding:24px 20px}.sideIn h2{font-size:24px}.sideIn ul{display:none}.loginBox{padding-top:22px}}
+@media (max-width:560px){.me .nm{display:none}.logo .lt{display:none}h1{font-size:22px}.links{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}.tabs button{padding:9px 9px;font-size:14.5px}#authorBtn .at{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="./"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f6fed"/><g fill="none" stroke="#fff" stroke-width="3.5"><ellipse cx="32" cy="32" rx="22" ry="9"/><ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(-60 32 32)"/></g><circle cx="32" cy="32" r="4.5" fill="#fff"/></svg><span class="lt">Physics Lab</span></a>
+    <div class="sp"></div>
+    <button class="lnk" id="authorBtn">👤<span class="at" data-i="author"></span></button>
+    <div class="me" id="meBox"><div class="av" id="meAv"></div><span class="nm" id="meNm"></span></div>
+    <div class="langs"><button data-l="kz">ҚАЗ</button><button data-l="ru">РУС</button></div>
+  </div>
+</header>
+
+<div id="boot"><div class="spin"></div></div>
+
+<!-- ВХОД -->
+<div id="login" class="hide">
+ <div class="split">
+  <aside class="side"><svg class="field" id="field" aria-hidden="true"></svg>
+   <div class="sideIn"><span class="kick">⚛ Physics Lab</span><h2 data-i="sideH"></h2><p data-i="sideP"></p>
+    <ul><li data-i="sideL1"></li><li data-i="sideL2"></li><li data-i="sideL3"></li></ul></div>
+  </aside>
+  <div class="loginBox">
+    <h1 data-i="loginH"></h1>
+    <p class="muted" style="margin:0 0 6px" data-i="loginP"></p>
+    <div class="tgw" id="tgLogin"></div>
+    <button class="lb" id="mailBtn"><span class="ic">✉️</span><span><span data-i="mailB"></span><small data-i="mailS"></small></span></button>
+    <div class="box hide" id="mailBox">
+      <input class="t" type="email" id="mail" autocomplete="email" data-ph="mailPh">
+      <div class="row"><button class="b" id="sendCode" data-i="getCode"></button></div>
+      <div id="codeRow" class="hide"><p class="muted" style="margin:10px 0 6px;font-size:14.5px" data-i="codeSent"></p>
+        <div class="row"><input class="t" id="code6" inputmode="numeric" maxlength="6" autocomplete="one-time-code" data-ph="codePh"><button class="b" id="codeGo" data-i="enter"></button></div></div>
+      <div class="err" id="mailErr"></div>
+    </div>
+    <button class="lb" id="qrLogin"><span class="ic">📷</span><span><span data-i="qrB"></span><small data-i="qrS"></small></span></button>
+    <div class="or" data-i="or"></div>
+    <a class="lb stud" href="./#catalog"><span class="ic">🎓</span><span><span data-i="studB"></span><small data-i="studS"></small></span></a>
+  </div>
+ </div>
+</div>
+
+<!-- КАБИНЕТ -->
+<div id="cab" class="hide">
+  <div class="wrap">
+    <h1 data-i="cabH"></h1>
+    <div class="tabs" id="tabs">
+      <button data-p="links" class="on" data-i="tLinks"></button>
+      <button data-p="set" data-i="tSet"></button>
+    </div>
+    <div class="pane on" id="p-links">
+      <div class="note hide" id="noDest"></div>
+      <button class="b" id="newLink" data-i="newLink"></button>
+      <div class="links" id="links"></div>
+    </div>
+    <div class="pane" id="p-set">
+      <div class="set">
+        <div class="card">
+          <h2 data-i="accH"></h2>
+          <div class="acc"><span class="ic">🙂</span><div><b data-i="nameL"></b><div class="row" style="margin-top:6px"><input class="t" id="nmIn" maxlength="40"><button class="b sec" id="nmSave" style="flex:0 0 auto" data-i="save"></button></div></div></div>
+          <div class="acc"><span class="ic">✈️</span><div><b>Telegram</b><br><small class="muted" id="tgInfo"></small><div id="tgLinkW" class="tgw hide"></div></div></div>
+          <div class="acc"><span class="ic">✉️</span><div><b data-i="mailL"></b><br><small class="muted" id="mlInfo"></small></div></div>
+          <div class="acc"><span class="ic">📷</span><div><b data-i="pcL"></b><br><small class="muted" data-i="pcS"></small></div></div>
+        </div>
+        <div class="card"><button class="b red" id="logout" data-i="logout"></button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- окна -->
+<div class="ov" id="ovNew"><div class="mod"><button class="cl" data-close>✕</button><h3 id="nTitle"></h3><div class="steps" id="nSteps"></div><div id="nBody"></div></div></div>
+<div class="ov" id="ovYes"><div class="mod" style="max-width:420px"><h3 id="yT"></h3><p class="muted" id="yP"></p><div class="row"><button class="b sec" data-close data-i="cancel"></button><button class="b red solid" id="yGo" data-i="del"></button></div></div></div>
+<div class="ov" id="ovQ"><div class="mod" style="text-align:center"><button class="cl" data-close>✕</button><h3 style="margin-right:0" data-i="qrH"></h3><img class="qrimg" id="qlImg" alt="QR"><ol style="text-align:left;margin:4px 0 10px;padding-left:22px;font-size:15px"><li data-i="qr1"></li><li data-i="qr2"></li><li data-i="qr3"></li></ol><p class="muted" style="font-size:13.5px;margin:0" id="qlSt"></p></div></div>
+<div class="ov" id="ovA"><div class="mod" style="text-align:center"><h3 style="margin-right:0" data-i="qaH"></h3><p class="muted" data-i="qaP"></p><div class="row"><button class="b sec" data-close data-i="cancel"></button><button class="b" id="qaGo" data-i="qaGo"></button></div></div></div>
+<div class="ov" id="ovAu"><div class="mod"><button class="cl" data-close>✕</button>
+  <div class="who" style="margin-bottom:12px"><div class="av2">АЗ</div><div><b style="font-size:20px" data-i="aName"></b><small data-i="aRole"></small></div></div>
+  <ul class="ach"><li><span>🏫</span><div data-i="aSchool"></div></li><li><span>🥇</span><div data-i="aImpact"></div></li><li><span>🏅</span><div data-i="aAwards"></div></li><li><span>🏆</span><div data-i="aStud"></div></li></ul>
+  <a class="b big" href="https://t.me/PhysicsLabot" target="_blank" rel="noopener" data-i="aWrite"></a>
+</div></div>
+<div class="qrfull" id="qrFull"><div class="t" id="qrT"></div><img id="qrBig" alt="QR"><div class="muted" id="qrU"></div><button class="b sec" id="qrClose" data-i="close"></button></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbzpTSmLRFt8IK3sQQAmtU7iN67nnNjm3cMwyFgIhHMWTq1YGAfVvLJEtmpdpLOQp0Bs/exec', BOT = 'PhysicsLabot';
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+  function toast(t) { var e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(function () { e.classList.remove('on'); }, 2600); }
+  function fieldArt(svg, W, H, ax, bx, cy, bare) {
+    var q = [[ax, cy, 1], [bx, cy, -1]], s = '', N = 22;
+    function E(x, y) { var ex = 0, ey = 0; q.forEach(function (c) { var dx = x - c[0], dy = y - c[1], r2 = dx * dx + dy * dy, r3 = Math.pow(r2, 1.5) || 1e-9; ex += c[2] * dx / r3; ey += c[2] * dy / r3; }); return [ex, ey]; }
+    for (var i = 0; i < N; i++) {
+      var a = 2 * Math.PI * (i + .5) / N, x = ax + 14 * Math.cos(a), y = cy + 14 * Math.sin(a), d = 'M' + x.toFixed(1) + ' ' + y.toFixed(1);
+      for (var k = 0; k < 900; k++) {
+        var e = E(x, y), m = Math.hypot(e[0], e[1]) || 1e-9; x += 4 * e[0] / m; y += 4 * e[1] / m;
+        if (k % 2 === 0) d += 'L' + x.toFixed(1) + ' ' + y.toFixed(1);
+        if (Math.hypot(x - bx, y - cy) < 12 || x < -200 || x > W + 200 || y < -200 || y > H + 200) break;
+      }
+      s += '<path d="' + d + '"/>';
+    }
+    var rings = '';
+    [40, 80, 130, 190].forEach(function (r) { rings += '<circle cx="' + ax + '" cy="' + cy + '" r="' + r + '"/><circle cx="' + bx + '" cy="' + cy + '" r="' + r + '"/>'; });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.innerHTML = '<defs><radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#9cc2ff" stop-opacity=".35"/><stop offset="1" stop-color="#9cc2ff" stop-opacity="0"/></radialGradient>' +
+      '<pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#fff" fill-opacity=".09"/></pattern></defs>' +
+      '<rect width="' + W + '" height="' + H + '" fill="url(#dots)"/>' +
+      '<g fill="none" stroke="#fff" stroke-opacity=".05" stroke-width="1" stroke-dasharray="3 6">' + rings + '</g>' +
+      '<g fill="none" stroke="#bcd4ff" stroke-opacity=".28" stroke-width="1.3">' + s + '</g>' +
+      (bare ? [] : [[ax, '+'], [bx, '−']]).map(function (c) { return '<circle cx="' + c[0] + '" cy="' + cy + '" r="46" fill="url(#glow)"/><circle cx="' + c[0] + '" cy="' + cy + '" r="15" fill="#fff" fill-opacity=".95"/><text x="' + c[0] + '" y="' + (cy + 7) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#1d3f9e" font-family="system-ui,sans-serif">' + c[1] + '</text>'; }).join('');
+  }
+  var W = [
+    ['plotnost','⚖️',7,'Плотность вещества','Заттың тығыздығы','Density of matter'],
+    ['inertia','🚌',7,'Явление инерции','Инерция құбылысы','Inertia'],
+    ['sila7','➡️',7,'Сила','Күш','Force'],
+    ['tyazh','🍎',7,'Явление тяготения. Сила тяжести. Вес тела','Тартылыс құбылысы. Ауырлық күші. Дененің салмағы','Gravitation. Gravity force. Weight'],
+    ['guk','🌀',7,'Деформация. Сила упругости. Закон Гука','Деформация. Серпімділік күші. Гук заңы','Deformation. Elastic force. Hooke’s law'],
+    ['trenie','🧱',7,'Сила трения. Учёт трения в технике','Үйкеліс күші. Техникада үйкелісті ескеру','Friction. Friction in engineering'],
+    ['ravnod','⚖️',7,'Сложение сил, действующих вдоль одной прямой. Равнодействующая сила','Бір түзудің бойымен әрекет ететін күштерді қосу. Тең әсерлі күш','Adding forces along one line. Resultant force'],
+    ['teplo','🔥',8,'Тепловые двигатели. КПД','Жылу қозғалтқыштары. ПӘК','Heat engines. Efficiency'],
+    ['zaryad','⚡',8,'Электрический заряд. Электризация тел','Электр заряды. Денелердің электрленуі','Electric charge. Charging by friction'],
+    ['kulon','🧲',8,'Закон сохранения заряда. Закон Кулона','Зарядтың сақталу заңы. Кулон заңы','Conservation of charge. Coulomb’s law'],
+    ['pole','🔆',8,'Электрическое поле. Напряжённость','Электр өрісі. Кернеулік','Electric field. Field strength'],
+    ['potencial','🔋',8,'Потенциал и разность потенциалов электрического поля','Электр өрісінің потенциалы және потенциалдар айырымы','Electric potential and potential difference'],
+    ['emkost','🔋',8,'Электрическая ёмкость. Конденсаторы','Электр сыйымдылығы. Конденсаторлар','Capacitance. Capacitors'],
+    ['sily','💪',9,'Силы в механике. Измерение сил','Механикадағы күштер. Күштерді өлшеу','Forces in mechanics. Measuring forces'],
+    ['newton2','🛒',9,'Второй закон Ньютона','Ньютонның екінші заңы','Newton’s second law'],
+    ['newton3','🤝',9,'Третий закон Ньютона','Ньютонның үшінші заңы','Newton’s third law'],
+    ['tyagot','🪐',9,'Закон всемирного тяготения','Бүкіләлемдік тартылыс заңы','Law of universal gravitation'],
+    ['nevesom','🛸',9,'Вес тела, движущегося с ускорением. Невесомость','Үдеумен қозғалған дененің салмағы. Салмақсыздық','Weight of an accelerating body. Weightlessness'],
+    ['brosok','⚽',9,'Движение тела под действием силы тяжести','Ауырлық күшінің әсерінен дененің қозғалысы','Motion under gravity'],
+    ['idgaz','🎈',10,'Идеальный газ. Основное уравнение МКТ газов','Идеал газ. Газдар МКТ-сының негізгі теңдеуі','Ideal gas. Basic equation of kinetic theory'],
+    ['gazzakon','🧪',10,'Уравнение состояния идеального газа. Закон Дальтона','Идеал газ күйінің теңдеуі. Дальтон заңы','Ideal gas equation of state. Dalton’s law'],
+    ['izoproc','📈',10,'Изопроцессы. Графики изопроцессов','Изопроцестер. Изопроцестердің графиктері','Isoprocesses and their graphs'],
+    ['energia','♨️',10,'Внутренняя энергия. Работа. Количество теплоты','Ішкі энергия. Жұмыс. Жылу мөлшері','Internal energy. Work. Heat'],
+    ['pervzakon','🔥',10,'Первый закон термодинамики. Изопроцессы. Адиабатный процесс','Термодинамиканың бірінші заңы. Изопроцестер. Адиабаталық процесс','First law of thermodynamics. Adiabatic process'],
+    ['karno','⚙️',10,'Второй закон термодинамики. Цикл Карно','Термодинамиканың екінші заңы. Карно циклі','Second law of thermodynamics. Carnot cycle'],
+    ['vlazh','🌫',10,'Насыщенный и ненасыщенный пар. Влажность воздуха. Точка росы','Қаныққан және қанықпаған бу. Ауаның ылғалдылығы. Шық нүктесі','Saturated vapour. Humidity. Dew point'],
+    ['poverh','💧',10,'Поверхностное натяжение жидкости. Смачивание, капиллярные явления','Сұйықтың беттік керілуі. Жұғу, капиллярлық құбылыстар','Surface tension. Wetting and capillarity']
+  ];
+  var T = {
+    ru: { author: ' Об авторе', sideH: 'Интерактивные работы по физике', sideP: '7–10 классы · Қазақша · Русский · English', sideL1: 'Ссылка для класса — за минуту', sideL2: 'Проверка и баллы — автоматически', sideL3: 'Результаты — сразу в Telegram',
+      loginH: 'Вход', loginP: 'Для учителей — создавать ссылки и получать результаты.', mailB: 'Код на почту', mailS: 'подойдёт любая почта', mailPh: 'Ваша почта', getCode: 'Получить код', codeSent: 'Мы отправили код на почту. Письмо может прийти через 1–2 минуты (проверьте «Спам»).', codePh: 'Код из письма', enter: 'Войти',
+      qrB: 'Войти по QR с телефона', qrS: 'удобно на школьном компьютере — без паролей', or: 'или', studB: 'Я ученик — тренироваться без входа', studS: 'выбери работу, в конце увидишь свои баллы',
+      tgNo: 'Вход через Telegram работает только на сайте physicslab.science', cabH: 'Кабинет учителя', tLinks: '🔗 Мои ссылки', tSet: '⚙️ Настройки', newLink: '➕ Новая ссылка',
+      noDest: '<b>Чтобы создавать ссылки, привяжите Telegram</b> (⚙️ Настройки) — туда будут приходить результаты. Подключение своей Google Таблицы появится в ближайшем обновлении.',
+      empty: 'Ссылок пока нет. Нажмите «➕ Новая ссылка».', open: '🟢 открыта', closed: '🔴 закрыта', today: 'сегодня', total: 'всего', copy: '📋 Скопировать', qr: '📷 QR', close_: '🔒 Закрыть', open_: '🔓 Открыть', copied: 'Ссылка скопирована',
+      m0: ['📤', 'Обычная', 'можно с любого устройства'], m1: ['📱', 'Только с телефона', 'с компьютера выполнить нельзя'], m3: ['📱🛡📷', 'С телефона + сканер', 'в конце вы сканируете QR ученика в боте'],
+      sClass: 'Класс', sWork: 'Работа', sMode: 'Способ', sName: 'Название', grade: ' класс', back: '← Назад', create: 'Создать', nameQ: 'Как назвать ссылку (класс)? Например: 8Б или 8Б, 3 урок', ready: '✅ Ссылка готова', full: '⛶ QR на весь экран',
+      scanNote: '🛡📷 В конце работы откройте @PhysicsLabot → «📚 Мои ссылки» → «📷 Сканер» и отсканируйте QR каждого ученика.',
+      delQ: 'Удалить ссылку', delP: 'Ученики больше не смогут по ней отправить работу. Вернуть нельзя.', deleted: 'Ссылка удалена', isOpen: 'Ссылка открыта', isClosed: 'Ссылка закрыта — ученики не смогут отправить',
+      accH: 'Аккаунт', nameL: 'Как вас зовут', save: 'Сохранить', saved: 'Сохранено', mailL: 'Почта', pcL: 'Войти на компьютере', pcS: 'На компьютере нажмите «Войти по QR» и наведите на код обычную камеру этого телефона.',
+      tgYes: '✓ привязан', tgNoL: 'не привязан — нажмите кнопку, чтобы получать результаты в Telegram:', mlNo: 'не привязана', logout: 'Выйти', cancel: 'Отмена', del: 'Удалить', close: 'Закрыть',
+      qrH: 'Вход по QR-коду', qr1: 'Откройте камеру на телефоне, где вы уже вошли на physicslab.science', qr2: 'Наведите её на этот код и откройте ссылку', qr3: 'Подтвердите вход — компьютер войдёт сам', qrWait: 'Код действует 3 минуты', qrOld: 'Код устарел — откройте окно ещё раз',
+      qaH: 'Войти на компьютере?', qaP: 'Компьютер, на экране которого был этот QR-код, войдёт в ваш кабинет. Подтверждайте, только если это ваш компьютер.', qaGo: 'Да, войти', qaDone: 'Готово — компьютер вошёл', qaNeed: 'Сначала войдите на этом телефоне, потом снова наведите камеру на код',
+      e_mail: 'Проверьте адрес почты', e_wait: 'Новый код можно получить через минуту', e_quota: 'Сегодня отправлено слишком много писем — войдите через Telegram или попробуйте завтра', e_send: 'Не удалось отправить письмо — попробуйте ещё раз', e_code: 'Неверный код', e_expired: 'Код устарел — запросите новый', e_tg: 'Telegram не подтвердил вход — попробуйте ещё раз', e_net: 'Нет связи с сервером — проверьте интернет', e_max: 'Слишком много ссылок — удалите ненужные', e_dest: 'Сначала привяжите Telegram в настройках', e_has: 'К аккаунту уже привязан другой Telegram', moved: 'Telegram привязан — ссылки из бота теперь здесь',
+      aName: 'Захаров Александр Николаевич', aRole: 'Учитель физики, педагог-мастер', aSchool: 'Школа-лицей № 8 для одарённых детей, Павлодар', aImpact: '<b>4 золота</b> Международного открытого творческого конкурса учителей и тренеров олимпийского резерва математики, физики и информатики <b>IMPACT Olympiad</b>', aAwards: '«Отличник среднего образования Республики Казахстан», нагрудный знак «Ы. Алтынсарин»', aStud: 'Ученики — победители и призёры республиканской олимпиады, International Zhautykov Olympiad и Президентской олимпиады', aWrite: '✉️ Написать автору' },
+    kz: { author: ' Автор туралы', sideH: 'Физика бойынша интерактивті жұмыстар', sideP: '7–10 сыныптар · Қазақша · Русский · English', sideL1: 'Сыныпқа сілтеме — бір минутта', sideL2: 'Тексеру мен ұпай — автоматты түрде', sideL3: 'Нәтижелер — бірден Telegram-ға',
+      loginH: 'Кіру', loginP: 'Мұғалімдерге — сілтеме жасау және нәтиже алу үшін.', mailB: 'Поштаға код', mailS: 'кез келген пошта жарайды', mailPh: 'Сіздің поштаңыз', getCode: 'Код алу', codeSent: 'Поштаға код жібердік. Хат 1–2 минутта келуі мүмкін («Спам» қалтасын тексеріңіз).', codePh: 'Хаттағы код', enter: 'Кіру',
+      qrB: 'Телефоннан QR арқылы кіру', qrS: 'мектеп компьютерінде ыңғайлы — құпиясөзсіз', or: 'немесе', studB: 'Мен оқушымын — кірусіз жаттығу', studS: 'жұмысты таңда, соңында ұпайыңды көресің',
+      tgNo: 'Telegram арқылы кіру тек physicslab.science сайтында жұмыс істейді', cabH: 'Мұғалім кабинеті', tLinks: '🔗 Менің сілтемелерім', tSet: '⚙️ Баптаулар', newLink: '➕ Жаңа сілтеме',
+      noDest: '<b>Сілтеме жасау үшін Telegram-ды байланыстырыңыз</b> (⚙️ Баптаулар) — нәтижелер сонда келеді. Өз Google кестеңізді қосу келесі жаңартуда пайда болады.',
+      empty: 'Әзірге сілтеме жоқ. «➕ Жаңа сілтеме» батырмасын басыңыз.', open: '🟢 ашық', closed: '🔴 жабық', today: 'бүгін', total: 'барлығы', copy: '📋 Көшіру', qr: '📷 QR', close_: '🔒 Жабу', open_: '🔓 Ашу', copied: 'Сілтеме көшірілді',
+      m0: ['📤', 'Қарапайым', 'кез келген құрылғыдан'], m1: ['📱', 'Тек телефоннан', 'компьютерден орындау мүмкін емес'], m3: ['📱🛡📷', 'Телефоннан + сканер', 'соңында ботта оқушының QR кодын сканерлейсіз'],
+      sClass: 'Сынып', sWork: 'Жұмыс', sMode: 'Тәсіл', sName: 'Атауы', grade: ' сынып', back: '← Артқа', create: 'Жасау', nameQ: 'Сілтемені қалай атаймыз (сынып)? Мысалы: 8Б немесе 8Б, 3 сабақ', ready: '✅ Сілтеме дайын', full: '⛶ QR толық экранға',
+      scanNote: '🛡📷 Жұмыс соңында @PhysicsLabot → «📚 Менің сілтемелерім» → «📷 Сканер» ашып, әр оқушының QR кодын сканерлеңіз.',
+      delQ: 'Сілтемені жою', delP: 'Оқушылар бұл сілтеме арқылы жұмыс жібере алмайды. Қайтару мүмкін емес.', deleted: 'Сілтеме жойылды', isOpen: 'Сілтеме ашылды', isClosed: 'Сілтеме жабылды — оқушылар жібере алмайды',
+      accH: 'Аккаунт', nameL: 'Атыңыз', save: 'Сақтау', saved: 'Сақталды', mailL: 'Пошта', pcL: 'Компьютерде кіру', pcS: 'Компьютерде «QR арқылы кіру» батырмасын басып, кодқа осы телефонның қарапайым камерасын бағыттаңыз.',
+      tgYes: '✓ байланыстырылған', tgNoL: 'байланыстырылмаған — нәтижелерді Telegram-да алу үшін батырманы басыңыз:', mlNo: 'байланыстырылмаған', logout: 'Шығу', cancel: 'Бас тарту', del: 'Жою', close: 'Жабу',
+      qrH: 'QR код арқылы кіру', qr1: 'physicslab.science сайтына кірген телефоныңыздың камерасын ашыңыз', qr2: 'Осы кодқа бағыттап, сілтемені ашыңыз', qr3: 'Кіруді растаңыз — компьютер өзі кіреді', qrWait: 'Код 3 минут жарамды', qrOld: 'Код ескірді — терезені қайта ашыңыз',
+      qaH: 'Компьютерде кіру керек пе?', qaP: 'Экранында осы QR код болған компьютер сіздің кабинетіңізге кіреді. Бұл сіздің компьютеріңіз болса ғана растаңыз.', qaGo: 'Иә, кіру', qaDone: 'Дайын — компьютер кірді', qaNeed: 'Алдымен осы телефонда кіріңіз, содан кейін камераны кодқа қайта бағыттаңыз',
+      e_mail: 'Пошта мекенжайын тексеріңіз', e_wait: 'Жаңа кодты бір минуттан кейін алуға болады', e_quota: 'Бүгін тым көп хат жіберілді — Telegram арқылы кіріңіз немесе ертең көріңіз', e_send: 'Хат жіберілмеді — қайталап көріңіз', e_code: 'Код қате', e_expired: 'Код ескірді — жаңасын сұраңыз', e_tg: 'Telegram кіруді растамады — қайталап көріңіз', e_net: 'Сервермен байланыс жоқ — интернетті тексеріңіз', e_max: 'Сілтеме тым көп — керексіздерін жойыңыз', e_dest: 'Алдымен баптауларда Telegram-ды байланыстырыңыз', e_has: 'Аккаунтқа басқа Telegram байланыстырылған', moved: 'Telegram байланыстырылды — боттағы сілтемелер енді осында',
+      aName: 'Захаров Александр Николаевич', aRole: 'Физика пәнінің мұғалімі, педагог-шебер', aSchool: 'Павлодар қаласындағы дарынды балаларға арналған № 8 лицей-мектебі', aImpact: 'Математика, физика және информатика пәндері бойынша мұғалімдер мен олимпиадалық резерв жаттықтырушыларының <b>IMPACT Olympiad</b> халықаралық ашық шығармашылық байқауында <b>4 алтын</b>', aAwards: '«Орта білім беру ісінің үздігі», «Ы. Алтынсарин» төсбелгісі', aStud: 'Оқушылары — республикалық олимпиаданың, International Zhautykov Olympiad және Президенттік олимпиаданың жеңімпаздары мен жүлдегерлері', aWrite: '✉️ Авторға жазу' }
+  };
+  var L = store('pl_lang') === 'kz' ? 'kz' : 'ru', t = T[L], sess = store('pl_sess'), ME = null;
+  if (!sess && store('pl_lang') == null && /^kk|^kz/i.test(navigator.language || '')) { L = 'kz'; t = T.kz; }
+  function apply() {
+    t = T[L]; document.documentElement.lang = L === 'kz' ? 'kk' : 'ru';
+    document.title = (L === 'kz' ? 'Мұғалім кабинеті' : 'Кабинет учителя') + ' — Physics Lab';
+    $$('[data-i]').forEach(function (e) { var v = t[e.getAttribute('data-i')]; if (v !== undefined) e.innerHTML = v; });
+    $$('[data-ph]').forEach(function (e) { e.placeholder = t[e.getAttribute('data-ph')]; });
+    $$('.langs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === L); });
+    if (ME) drawCab();
+  }
+  $$('.langs button').forEach(function (b) { b.onclick = function () { L = b.getAttribute('data-l'); store('pl_lang', L); apply(); if (ME) call({ kind: 'pl_lang', l: L }); }; });
+  function call(o) {
+    if (sess && !o.sess) o.sess = sess;
+    return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, error: 'net' }; });
+  }
+  function errText(e) { return t['e_' + e] || t.e_net; }
+  /* ── экраны ── */
+  function show(v) {
+    ['boot', 'login', 'cab'].forEach(function (k) { $('#' + k).classList.toggle('hide', k !== v); });
+    $('#meBox').style.display = v === 'cab' ? 'flex' : 'none';
+    if (v === 'login') { setTimeout(art, 0); tgWidget('tgLogin', 'plTg'); }
+  }
+  function art() { var sd = $('.side'); if (!sd || !sd.offsetWidth) return; var W2 = sd.clientWidth, H = sd.clientHeight, m = W2 < 600;
+    fieldArt($('#field'), W2, H, m ? W2 * .25 : W2 * .3, m ? W2 * .85 : W2 * .75, m ? H * .5 : H * .32, m); $('#field').style.opacity = m ? .6 : 1; }
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(art, 150); });
+  /* ── Telegram ── */
+  function tgWidget(box, fn) {
+    var b = $('#' + box); if (!b || b.getAttribute('data-done')) return;
+    if (!/physicslab\.science$/.test(location.hostname)) { b.innerHTML = '<small class="muted">' + esc(t.tgNo) + '</small>'; return; }
+    var s = document.createElement('script'); s.async = true; s.src = 'https://telegram.org/js/telegram-widget.js?22';
+    s.setAttribute('data-telegram-login', BOT); s.setAttribute('data-size', 'large'); s.setAttribute('data-radius', '12');
+    s.setAttribute('data-request-access', 'write'); s.setAttribute('data-userpic', 'false'); s.setAttribute('data-lang', L === 'kz' ? 'ru' : 'ru'); s.setAttribute('data-onauth', fn + '(user)');
+    b.appendChild(s); b.setAttribute('data-done', '1');
+  }
+  window.plTg = function (u) { call({ kind: 'pl_tg', tg: u, l: L }).then(function (r) { if (r.ok) enter(r.sess); else toast(errText(r.error)); }); };
+  window.plTgLink = function (u) { call({ kind: 'pl_tglink', tg: u }).then(function (r) { if (r.ok) { if (r.sess) { sess = r.sess; store('pl_sess', sess); } toast(t.moved); load(); } else toast(errText(r.error)); }); };
+  /* ── почта ── */
+  var mailAddr = '';
+  $('#mailBtn').onclick = function () { $('#mailBox').classList.toggle('hide'); $('#mail').focus(); };
+  $('#sendCode').onclick = function () {
+    var m = $('#mail').value.trim(); $('#mailErr').textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m)) { $('#mailErr').textContent = t.e_mail; return; }
+    var b = this; b.disabled = true;
+    call({ kind: 'pl_mail', email: m, l: L }).then(function (r) { b.disabled = false;
+      if (r.ok) { mailAddr = m; $('#codeRow').classList.remove('hide'); $('#code6').focus(); } else $('#mailErr').textContent = errText(r.error); });
+  };
+  $('#codeGo').onclick = function () {
+    var c = $('#code6').value.replace(/\D/g, ''); $('#mailErr').textContent = ''; if (c.length !== 6) { $('#mailErr').textContent = t.e_code; return; }
+    var b = this; b.disabled = true;
+    call({ kind: 'pl_code', email: mailAddr, code: c, l: L }).then(function (r) { b.disabled = false; if (r.ok) enter(r.sess); else $('#mailErr').textContent = errText(r.error); });
+  };
+  $('#code6').onkeydown = function (e) { if (e.key === 'Enter') $('#codeGo').click(); };
+  $('#mail').onkeydown = function (e) { if (e.key === 'Enter') $('#sendCode').click(); };
+  /* ── вход по QR (компьютер) ── */
+  var qlT = null;
+  function qrImg(text, px) { return 'https://api.qrserver.com/v1/create-qr-code/?size=' + (px || 480) + 'x' + (px || 480) + '&margin=8&data=' + encodeURIComponent(text); }
+  $('#qrLogin').onclick = function () {
+    $('#ovQ').classList.add('on'); $('#qlImg').removeAttribute('src'); $('#qlSt').textContent = '…';
+    call({ kind: 'pl_qnew' }).then(function (q) {
+      if (!q.ok) { $('#qlSt').textContent = errText(q.error); return; }
+      $('#qlImg').src = qrImg(location.origin + location.pathname + '#ql=' + q.qid); $('#qlSt').textContent = t.qrWait;
+      var until = Date.now() + (q.ttl || 180) * 1000; clearInterval(qlT);
+      qlT = setInterval(function () {
+        if (!$('#ovQ').classList.contains('on')) { clearInterval(qlT); return; }
+        if (Date.now() > until) { clearInterval(qlT); $('#qlSt').textContent = t.qrOld; return; }
+        call({ kind: 'pl_qpoll', qid: q.qid, qs: q.qs }).then(function (r) { if (r.st === 'ok' && r.sess) { clearInterval(qlT); closeAll(); enter(r.sess); } if (r.st === 'gone') { clearInterval(qlT); $('#qlSt').textContent = t.qrOld; } });
+      }, 2000);
+    });
+  };
+  /* ── вход по QR (телефон открыл ссылку из кода) ── */
+  function qlFromHash() {
+    var m = location.hash.match(/ql=([0-9a-f]{12})/); if (!m) return;
+    history.replaceState(null, '', location.pathname);
+    if (!sess) { toast(t.qaNeed); return; }
+    $('#ovA').classList.add('on');
+    $('#qaGo').onclick = function () { call({ kind: 'pl_qok', qid: m[1] }).then(function (r) { closeAll(); toast(r.ok ? t.qaDone : t.qrOld); }); };
+  }
+  window.addEventListener('hashchange', function () { if (/ql=/.test(location.hash)) { if (ME) qlFromHash(); else if (!sess) { history.replaceState(null, '', location.pathname); toast(t.qaNeed); } } });
+  /* ── сессия ── */
+  function enter(s) { sess = s; store('pl_sess', s); load(); }
+  function load() {
+    show('boot');
+    call({ kind: 'pl_me' }).then(function (r) {
+      if (!r.ok) { if (r.error === 'auth') { sess = null; store('pl_sess', null); } show('login'); if (r.error !== 'auth') toast(errText(r.error)); return; }
+      ME = r; if (r.lang && r.lang !== L) { L = r.lang; store('pl_lang', L); }
+      show('cab'); apply(); qlFromHash();
+    });
+  }
+  $('#logout').onclick = function () { call({ kind: 'pl_out' }); sess = null; ME = null; store('pl_sess', null); show('login'); apply(); };
+  /* ── кабинет ── */
+  function wk(k) { for (var i = 0; i < W.length; i++) if (W[i][0] === k) return W[i]; return [k, '📄', 0, k, k, k]; }
+  function wt(k) { var w = wk(k); return L === 'kz' ? w[4] : w[3]; }
+  function mode(m) { return m === 3 ? t.m3 : m === 1 ? t.m1 : t.m0; }
+  function drawCab() {
+    var nm = ME.name || ME.mail || 'Telegram';
+    $('#meAv').textContent = (nm.replace(/[^A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІі ]/g, '').split(' ').filter(Boolean).slice(0, 2).map(function (x) { return x[0]; }).join('') || '•').toUpperCase();
+    $('#meNm').textContent = nm;
+    $('#noDest').classList.toggle('hide', ME.tg); $('#noDest').innerHTML = t.noDest;
+    $('#newLink').disabled = !ME.tg;
+    $('#links').innerHTML = ME.links.length ? ME.links.map(function (l, i) {
+      var w = wk(l.w), md = mode(l.m);
+      return '<div class="lk"><div class="h"><span class="dot" style="background:' + (l.open ? '#22a35a' : '#d93b30') + '"></span><span class="nm">' + esc(l.name) + '</span><span class="md">' + md[0] + ' ' + md[1] + '</span></div>' +
+        '<div class="w">' + w[1] + ' ' + esc(wt(l.w)) + ' · ' + w[2] + (L === 'kz' ? ' сын.' : ' кл.') + '</div>' +
+        '<div class="cnt">' + (l.open ? t.open : t.closed) + ' · ' + t.today + ' <b>' + l.today + '</b> · ' + t.total + ' <b>' + l.total + '</b></div>' +
+        '<div class="code">' + esc(l.url) + '</div>' +
+        '<div class="acts"><button class="b sec" data-a="copy" data-i="' + i + '">' + t.copy + '</button><button class="b sec" data-a="qr" data-i="' + i + '">' + t.qr + '</button><button class="b sec" data-a="tog" data-i="' + i + '">' + (l.open ? t.close_ : t.open_) + '</button><button class="b red" data-a="del" data-i="' + i + '">🗑</button></div></div>';
+    }).join('') : '<div class="card empty">' + esc(t.empty) + '</div>';
+    $$('#links [data-a]').forEach(function (b) {
+      var l = ME.links[+b.getAttribute('data-i')], a = b.getAttribute('data-a');
+      b.onclick = function () {
+        if (a === 'copy') copy(l.url);
+        if (a === 'qr') qrShow(l);
+        if (a === 'tog') { b.disabled = true; call({ kind: 'pl_ltog', c: l.c }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l)] = r.link; drawCab(); toast(r.link.open ? t.isOpen : t.isClosed); } else { b.disabled = false; toast(errText(r.error)); } }); }
+        if (a === 'del') ask(t.delQ + ' «' + l.name + '»?', t.delP, function () { call({ kind: 'pl_ldel', c: l.c }).then(function (r) { if (r.ok) { ME.links.splice(ME.links.indexOf(l), 1); drawCab(); toast(t.deleted); } else toast(errText(r.error)); }); });
+      };
+    });
+    $('#nmIn').value = ME.name || '';
+    $('#tgInfo').innerHTML = ME.tg ? '<span class="ok">' + t.tgYes + '</span>' + (ME.tgu ? ' — @' + esc(ME.tgu) : '') : esc(t.tgNoL);
+    $('#tgLinkW').classList.toggle('hide', ME.tg); if (!ME.tg) tgWidget('tgLinkW', 'plTgLink');
+    $('#mlInfo').innerHTML = ME.mail ? '<span class="ok">✓</span> ' + esc(ME.mail) : esc(t.mlNo);
+  }
+  function copy(u) { try { navigator.clipboard.writeText(u); } catch (e) {} toast(t.copied); }
+  $('#nmSave').onclick = function () { var n = $('#nmIn').value.trim(); if (!n) return; call({ kind: 'pl_name', n: n }).then(function (r) { if (r.ok) { ME = r; drawCab(); toast(t.saved); } else toast(errText(r.error)); }); };
+  $$('#tabs button').forEach(function (b) { b.onclick = function () { $$('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.getAttribute('data-p')); }); }; });
+  /* ── QR ссылки ── */
+  function qrShow(l) { $('#qrT').textContent = l.name + ' · ' + wt(l.w); $('#qrBig').src = qrImg(l.url, 600); $('#qrU').textContent = l.url.replace(/^https?:\/\//, ''); $('#qrFull').classList.add('on'); }
+  $('#qrClose').onclick = function () { $('#qrFull').classList.remove('on'); };
+  /* ── новая ссылка ── */
+  var nw = {};
+  function step(k) {
+    var b = $('#nBody'), names = [t.sClass, t.sWork, t.sMode, t.sName];
+    $('#nSteps').innerHTML = names.map(function (x, i) { return (i === k ? '<b style="color:#2f6fed">' : '') + (i + 1) + '. ' + esc(x) + (i === k ? '</b>' : ''); }).join(' → ');
+    if (k === 0) { b.innerHTML = '<div class="ch g4">' + [7, 8, 9, 10].map(function (g) { return '<button data-g="' + g + '">' + g + esc(t.grade) + '</button>'; }).join('') + '</div>';
+      $$('#nBody [data-g]').forEach(function (x) { x.onclick = function () { nw.g = +x.getAttribute('data-g'); step(1); }; }); }
+    if (k === 1) { b.innerHTML = '<div class="ch">' + W.filter(function (w) { return w[2] === nw.g; }).map(function (w) { return '<button data-w="' + w[0] + '">' + w[1] + ' ' + esc(L === 'kz' ? w[4] : w[3]) + '</button>'; }).join('') + '</div><div class="row"><button class="b sec" id="nBack">' + t.back + '</button></div>';
+      $$('#nBody [data-w]').forEach(function (x) { x.onclick = function () { nw.w = x.getAttribute('data-w'); step(2); }; }); $('#nBack').onclick = function () { step(0); }; }
+    if (k === 2) { b.innerHTML = '<div class="ch">' + [0, 1, 3].map(function (m) { var d = mode(m); return '<button data-m="' + m + '"><span style="font-size:20px">' + d[0] + '</span><span>' + esc(d[1]) + '<small>' + esc(d[2]) + '</small></span></button>'; }).join('') + '</div><div class="row"><button class="b sec" id="nBack">' + t.back + '</button></div>';
+      $$('#nBody [data-m]').forEach(function (x) { x.onclick = function () { nw.m = +x.getAttribute('data-m'); step(3); }; }); $('#nBack').onclick = function () { step(1); }; }
+    if (k === 3) { b.innerHTML = '<label class="muted" style="font-size:14.5px">' + esc(t.nameQ) + '</label><input class="t" id="nName" maxlength="30" style="margin-top:6px"><div class="err" id="nErr"></div><div class="row"><button class="b sec" id="nBack">' + t.back + '</button><button class="b" id="nGo">' + t.create + '</button></div>';
+      $('#nName').focus(); $('#nBack').onclick = function () { step(2); }; $('#nName').onkeydown = function (e) { if (e.key === 'Enter') $('#nGo').click(); };
+      $('#nGo').onclick = function () { var v = $('#nName').value.trim(); if (!v) { $('#nName').focus(); return; } var g = this; g.disabled = true;
+        call({ kind: 'pl_lnew', w: nw.w, m: nw.m, name: v }).then(function (r) { g.disabled = false; if (!r.ok) { $('#nErr').textContent = errText(r.error); return; } ME.links.unshift(r.link); drawCab(); done(r.link); }); }; }
+  }
+  function done(l) {
+    $('#nTitle').textContent = t.ready; var d = mode(l.m); $('#nSteps').innerHTML = esc(l.name) + ' · ' + esc(wt(l.w)) + ' · ' + d[0] + ' ' + esc(d[1]);
+    $('#nBody').innerHTML = '<img class="qrimg" src="' + qrImg(l.url) + '" alt="QR"><div class="code">' + esc(l.url) + '</div><div class="row"><button class="b sec" id="dCopy">' + t.copy + '</button><button class="b" id="dFull">' + t.full + '</button></div>' + (l.m === 3 ? '<p class="muted" style="font-size:14px;margin:10px 0 0">' + esc(t.scanNote) + '</p>' : '');
+    $('#dCopy').onclick = function () { copy(l.url); }; $('#dFull').onclick = function () { closeAll(); qrShow(l); };
+  }
+  $('#newLink').onclick = function () { if (!ME.tg) { toast(t.e_dest); return; } nw = {}; $('#nTitle').textContent = t.newLink.replace('➕ ', ''); step(0); $('#ovNew').classList.add('on'); };
+  /* ── окна ── */
+  function closeAll() { $$('.ov').forEach(function (o) { o.classList.remove('on'); }); }
+  $$('[data-close]').forEach(function (b) { b.onclick = closeAll; });
+  $$('.ov').forEach(function (o) { o.onclick = function (e) { if (e.target === o) closeAll(); }; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeAll(); $('#qrFull').classList.remove('on'); } });
+  function ask(tt, p, fn) { $('#yT').textContent = tt; $('#yP').textContent = p; $('#yGo').onclick = function () { closeAll(); fn(); }; $('#ovYes').classList.add('on'); }
+  $('#authorBtn').onclick = function () { $('#ovAu').classList.add('on'); };
+  /* ── старт ── */
+  apply();
+  if (sess) load(); else { show('login'); if (/ql=/.test(location.hash)) toast(t.qaNeed); }
+})();
+</script>
+</body>
+</html>
