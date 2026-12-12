@@ -79,6 +79,11 @@ input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
 .pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:19px;cursor:pointer;padding:6px}
 .row{display:flex;gap:8px;margin-top:10px}.row>*{flex:1}
 .box{margin-top:10px;padding:16px;border:2px solid #2f6fed;border-radius:14px;background:#fff}
+.codeBtn{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:11px 14px;border:1.5px solid #cfdcf7;background:#f5f8ff;border-radius:12px;cursor:pointer;text-align:left;color:var(--tx);font:inherit;transition:border-color .15s,background .15s}
+.codeBtn:hover{border-color:var(--bl);background:#eef3ff}
+.codeBtn i{width:34px;height:34px;border-radius:10px;background:#fff;color:var(--bl)}
+.codeBtn b{display:block;font-size:15px}
+.codeBtn small{display:block;color:var(--mu);font-size:13px}
 .seg{display:flex;background:#eef2f7;border-radius:12px;padding:4px;margin-bottom:4px}
 .seg button{flex:1;border:0;background:none;font-weight:700;color:#5a6577;padding:9px;border-radius:9px;cursor:pointer;font-size:15px}
 .seg button.on{background:#fff;color:#1c2430;box-shadow:0 1px 4px rgba(0,0,0,.12)}
@@ -442,6 +447,7 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
         <div class="fld"><label data-i="fPw"></label><div class="pw"><input class="t" type="password" id="inPw" autocomplete="current-password"><button type="button" data-eye="inPw">👁</button></div></div>
         <div class="err" id="inErr"></div>
         <div class="row"><button class="b" id="inGo" data-i="enter"></button></div>
+        <button type="button" class="codeBtn" id="toCode"><i data-ic="mail"></i><span><b data-i="codeB"></b><small data-i="codeS"></small></span></button>
         <p class="small" style="margin:12px 0 0"><a href="#" id="toForgot" data-i="forgot"></a></p>
       </div>
       <!-- регистрация -->
@@ -466,15 +472,15 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
       </div>
       <!-- код на почту (запасной путь) -->
       <div id="vMail" class="hide">
-        <p style="margin:0 0 4px;font-weight:700" data-i="mcH"></p>
-        <p class="muted small" style="margin:0" data-i="mcP"></p>
+        <p style="margin:0 0 4px;font-weight:700" id="mcT"></p>
+        <p class="muted small" style="margin:0" id="mcI"></p>
         <div class="fld"><label data-i="fMail"></label><input class="t" type="email" id="mcMail" autocomplete="username"></div>
         <div class="row"><button class="b" id="mcSend" data-i="getCode"></button></div>
         <div id="mcStep2" class="hide">
-          <p class="muted small" style="margin:10px 0 0" data-i="codeSent"></p>
+          <p class="muted small" style="margin:10px 0 0" id="mcS"></p>
           <div class="fld"><label data-i="fCode"></label><input class="t" id="mcCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
-          <div class="fld"><label data-i="fNewPw"></label><div class="pw"><input class="t" type="password" id="mcPw" autocomplete="new-password"><button type="button" data-eye="mcPw">👁</button></div></div>
-          <div class="row"><button class="b" id="mcGo" data-i="fgGo"></button></div>
+          <div class="fld" id="mcPwF"><label data-i="fNewPwOpt"></label><div class="pw"><input class="t" type="password" id="mcPw" autocomplete="new-password"><button type="button" data-eye="mcPw">👁</button></div></div>
+          <div class="row"><button class="b" id="mcGo"></button></div>
         </div>
         <div class="err" id="mcErr"></div>
         <div class="row"><button class="b sec" id="mcBack" data-i="back"></button></div>
@@ -551,6 +557,9 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
   <div class="row" style="margin-top:0"><button class="b sec" id="rcDl" data-i="rcDl"></button><button class="b sec" id="rcCp" data-i="rcCp"></button></div>
   <label class="chk"><input type="checkbox" id="rcOk"><span data-i="rcSaved"></span></label>
   <div class="row"><button class="b" id="rcGo" data-i="cont" disabled></button></div></div></div>
+<div class="ov" id="ovNm"><div class="mod" style="max-width:420px"><h3 data-i="nmAskH"></h3><p class="muted" style="font-size:15px;margin:6px 0 0" data-i="nmAskP"></p>
+  <div class="fld"><input class="t" id="nmAsk" maxlength="40" autocomplete="name"></div><div class="err" id="nmAskErr"></div>
+  <div class="row"><button class="b sec" data-close data-i="later"></button><button class="b" id="nmAskGo" data-i="save"></button></div></div></div>
 <div class="ov" id="ovPw"><div class="mod" style="max-width:440px"><button class="cl" data-close>✕</button><h3 id="pwT"></h3>
   <div class="fld" id="pwOldF"><label data-i="fOldPw"></label><div class="pw"><input class="t" type="password" id="pwOld" autocomplete="current-password"><button type="button" data-eye="pwOld">👁</button></div></div>
   <div class="fld"><label data-i="fNewPw"></label><div class="pw"><input class="t" type="password" id="pwNew" autocomplete="new-password"><button type="button" data-eye="pwNew">👁</button></div><div class="hint" data-i="pwHint"></div></div>
@@ -736,7 +745,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   var AUTH_RU = { aName: 'Александр Захаров', aRole: 'Учитель физики, педагог-мастер', aSchool: 'Школа-лицей № 8 для одарённых детей, Павлодар', aImpact: 'Четырёхкратный обладатель золота <b>IMPACT</b> — международного творческого конкурса учителей и тренеров физики, математики и информатики', aAwards: '«Отличник среднего образования Республики Казахстан», нагрудный знак «Ы. Алтынсарин»', aStud: 'Ученики — победители и призёры республиканской, республиканской юниорской, Международной Жаутыковской и Президентской олимпиад', aWrite: '✉️ Написать автору' };
   var T = {
     ru: { author: ' Об авторе', sideH: 'Интерактивные работы по физике', sideP: '7–10 классы · Қазақша · Русский · English', sideL1: 'Ссылка для класса — за минуту', sideL2: 'Проверка и баллы — автоматически', sideL3: 'Результаты — в Telegram или в сканере',
-      loginH: 'Вход', loginP: 'Для учителей — создавать ссылки и получать результаты.', pwB: 'Почта и пароль', pwS: 'вход или регистрация — подойдёт любая почта',
+      loginH: 'Вход', loginP: 'Для учителей — создавать ссылки и получать результаты.', pwB: 'Почта', pwS: 'пароль или код из письма — вход и регистрация', codeB: 'Войти по коду из письма', codeS: 'без пароля', mlH: 'Вход по коду из письма', mlP: 'Пришлём на почту 6-значный код. Письмо приходит за минуту — если нет, проверьте «Спам». Если аккаунта ещё нет, он создастся сам.', mlSent: 'Код отправлен на почту.', fNewPwOpt: 'Новый пароль (необязательно)', nmAskH: 'Как вас зовут?', nmAskP: 'Имя будет видно в вашем кабинете. Изменить можно в Настройках.', later: 'Позже',
       tIn: 'Вход', tReg: 'Регистрация', fMail: 'Почта', fPw: 'Пароль', fPw2: 'Придумайте пароль', fName: 'Как вас зовут', fRc: 'Код восстановления', fNewPw: 'Новый пароль', fOldPw: 'Текущий пароль', fCode: 'Код из письма',
       pwHint: 'Не короче 8 символов', agree: 'Я согласен с <a href="terms.html" target="_blank">условиями использования</a> и <a href="privacy.html" target="_blank">политикой конфиденциальности</a>', regGo: 'Зарегистрироваться', enter: 'Войти', forgot: 'Забыли пароль?', back: '← Назад',
       fgH: 'Восстановление пароля', fgP: 'Введите код восстановления, который вы сохранили при регистрации.', fgGo: 'Сменить пароль и войти', noRc: 'Нет кода? Получить письмо на почту',
@@ -766,7 +775,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       delH: 'Удаление аккаунта', delS: 'Удалятся ваш аккаунт, все ссылки и настройки.', delB: '🗑 Удалить аккаунт', delQ2: 'Удалить аккаунт навсегда?', delP2: 'Будут удалены ваш аккаунт, все ссылки и настройки — на сайте и в боте. Ученики больше не смогут сдавать работы по вашим ссылкам. Вернуть нельзя.', delW: 'УДАЛИТЬ', delLbl: 'Для подтверждения напишите слово', delB2: 'Удалить навсегда', delDone: 'Аккаунт удалён',
       priv: '🔒 Политика конфиденциальности', terms: '📄 Условия использования', title: 'Кабинет учителя' },
     kz: { author: ' Автор туралы', sideH: 'Физика бойынша интерактивті жұмыстар', sideP: '7–10 сыныптар · Қазақша · Русский · English', sideL1: 'Сыныпқа сілтеме — бір минутта', sideL2: 'Тексеру мен ұпай — автоматты түрде', sideL3: 'Нәтижелер — Telegram-да немесе сканерде',
-      loginH: 'Кіру', loginP: 'Мұғалімдерге — сілтеме жасау және нәтиже алу үшін.', pwB: 'Пошта және құпиясөз', pwS: 'кіру немесе тіркелу — кез келген пошта жарайды',
+      loginH: 'Кіру', loginP: 'Мұғалімдерге — сілтеме жасау және нәтиже алу үшін.', pwB: 'Пошта', pwS: 'құпиясөз немесе хаттағы код — кіру және тіркелу', codeB: 'Хаттағы кодпен кіру', codeS: 'құпиясөзсіз', mlH: 'Хаттағы кодпен кіру', mlP: 'Поштаға 6 таңбалы код жібереміз. Хат бір минутта келеді — келмесе, «Спам» қалтасын тексеріңіз. Аккаунт әлі жоқ болса, өзі жасалады.', mlSent: 'Код поштаға жіберілді.', fNewPwOpt: 'Жаңа құпиясөз (міндетті емес)', nmAskH: 'Атыңыз кім?', nmAskP: 'Аты кабинетіңізде көрінеді. Баптауларда өзгертуге болады.', later: 'Кейінірек',
       tIn: 'Кіру', tReg: 'Тіркелу', fMail: 'Пошта', fPw: 'Құпиясөз', fPw2: 'Құпиясөз ойлап табыңыз', fName: 'Атыңыз', fRc: 'Қалпына келтіру коды', fNewPw: 'Жаңа құпиясөз', fOldPw: 'Қазіргі құпиясөз', fCode: 'Хаттағы код',
       pwHint: 'Кемінде 8 таңба', agree: '<a href="terms.html" target="_blank">Пайдалану шарттарымен</a> және <a href="privacy.html" target="_blank">құпиялылық саясатымен</a> келісемін', regGo: 'Тіркелу', enter: 'Кіру', forgot: 'Құпиясөзді ұмыттыңыз ба?', back: '← Артқа',
       fgH: 'Құпиясөзді қалпына келтіру', fgP: 'Тіркелу кезінде сақтаған қалпына келтіру кодын енгізіңіз.', fgGo: 'Құпиясөзді өзгертіп, кіру', noRc: 'Код жоқ па? Поштаға хат алу',
@@ -797,7 +806,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       priv: '🔒 Құпиялылық саясаты', terms: '📄 Пайдалану шарттары', title: 'Мұғалім кабинеті',
       aName: 'Александр Захаров', aRole: 'Физика мұғалімі, педагог-шебер', aSchool: 'Дарынды балаларға арналған № 8 лицей-мектебі, Павлодар', aImpact: 'Физика, математика және информатика мұғалімдері мен жаттықтырушыларының <b>IMPACT</b> халықаралық шығармашылық байқауының төрт мәрте алтын жүлдегері', aAwards: '«Орта білім беру ісінің үздігі», «Ы. Алтынсарин» төсбелгісі', aStud: 'Оқушылары — республикалық, республикалық юниорлар, Халықаралық Жәутіков және Президенттік олимпиадалардың жеңімпаздары мен жүлдегерлері', aWrite: '✉️ Авторға жазу' },
     en: { author: ' About the author', sideH: 'Interactive physics activities', sideP: 'Grades 7–10 · Қазақша · Русский · English', sideL1: 'A link for your class in a minute', sideL2: 'Automatic checking and scoring', sideL3: 'Results in Telegram or in the scanner',
-      loginH: 'Sign in', loginP: 'For teachers — create links and receive results.', pwB: 'Email and password', pwS: 'sign in or sign up — any email works',
+      loginH: 'Sign in', loginP: 'For teachers — create links and receive results.', pwB: 'Email', pwS: 'password or a code by email — sign in and sign up', codeB: 'Sign in with an email code', codeS: 'no password', mlH: 'Sign in with an email code', mlP: 'We’ll email you a 6-digit code. It arrives within a minute — if not, check Spam. If you don’t have an account yet, it will be created.', mlSent: 'The code has been sent to your email.', fNewPwOpt: 'New password (optional)', nmAskH: 'What is your name?', nmAskP: 'Your name is shown in your account. You can change it in Settings.', later: 'Later',
       tIn: 'Sign in', tReg: 'Sign up', fMail: 'Email', fPw: 'Password', fPw2: 'Create a password', fName: 'Your name', fRc: 'Recovery code', fNewPw: 'New password', fOldPw: 'Current password', fCode: 'Code from the email',
       pwHint: 'At least 8 characters', agree: 'I agree to the <a href="terms.html" target="_blank">Terms of Use</a> and the <a href="privacy.html" target="_blank">Privacy Policy</a>', regGo: 'Sign up', enter: 'Sign in', forgot: 'Forgot your password?', back: '← Back',
       fgH: 'Reset your password', fgP: 'Enter the recovery code you saved when you signed up.', fgGo: 'Change password and sign in', noRc: 'No code? Get an email',
@@ -835,7 +844,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       rcP: 'Если забудете пароль, этот код вернёт доступ к аккаунту. Сохраните его: скачайте, сфотографируйте или запишите. Показываем один раз.',
       mcP: 'Запасной способ — если нет кода восстановления. Доступ вернётся, но результаты, полученные до сброса, откроются только старым кодом восстановления. Письмо может прийти через 1–2 минуты (проверьте «Спам»).',
       e_dest: 'Подключите Google Таблицы или Telegram в настройках', dWhere: 'Куда:', dTg: '✈️ Telegram', dBox: '📥 Ящик', dNeedTg: 'Привяжите Telegram в настройках', dNeedBox: 'Задайте пароль в настройках — включится ящик', dOne: 'Нужно хотя бы одно место',
-      e_nopw: 'Для этой почты ещё нет пароля — получите код на почту и задайте пароль', e_other: 'Это работа по другой ссылке — откройте сканер той ссылки', e_both: 'У этого Telegram уже есть свой пароль — войдите через Telegram', e_box: 'Не удалось сохранить — попробуйте ещё раз', e_auth: 'Вход устарел — войдите заново', e_kind: 'Сервер ещё не обновлён — попробуйте через минуту',
+      e_nopw: 'Для этой почты ещё нет пароля — войдите по коду из письма', e_other: 'Это работа по другой ссылке — откройте сканер той ссылки', e_both: 'У этого Telegram уже есть свой пароль — войдите через Telegram', e_box: 'Не удалось сохранить — попробуйте ещё раз', e_auth: 'Вход устарел — войдите заново', e_kind: 'Сервер ещё не обновлён — попробуйте через минуту',
       gB: 'Войти через Google', gS: 'аккаунтом Google — без пароля', gH: 'Google Таблицы', gConnB: 'Подключить Google Таблицы', gOn: 'Подключено', gFolder: 'Открыть папку на Диске', gOffB: 'Отключить', gReB: 'Подключить снова',
       gSafe: '<b>Безопасно.</b> Physics Lab получает доступ только к своей папке «Результаты ФО» и таблицам в ней. Ваш Диск, почта, фото и документы ему недоступны — Google этого не разрешает. Отключить можно в любой момент.',
       gWhat: 'Результаты будут сразу записываться в Google Таблицу на вашем Диске: папка «Результаты ФО», один файл на работу, лист на каждую ссылку «дата · класс».',
@@ -856,7 +865,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       rcP: 'Құпиясөзді ұмытсаңыз, осы код аккаунтқа қайта кіруге көмектеседі. Оны сақтаңыз: жүктеп алыңыз, суретке түсіріңіз немесе жазып алыңыз. Бір рет қана көрсетіледі.',
       mcP: 'Қосалқы тәсіл — қалпына келтіру коды болмаса. Кіру қалпына келеді, бірақ бұған дейін келген нәтижелер тек ескі қалпына келтіру кодымен ашылады. Хат 1–2 минутта келуі мүмкін («Спам» қалтасын тексеріңіз).',
       e_dest: 'Баптауларда Google кестелерін немесе Telegram-ды қосыңыз', dWhere: 'Қайда:', dTg: '✈️ Telegram', dBox: '📥 Жәшік', dNeedTg: 'Баптауларда Telegram-ды байланыстырыңыз', dNeedBox: 'Баптауларда құпиясөз орнатыңыз — жәшік қосылады', dOne: 'Кемінде бір орын керек',
-      e_nopw: 'Бұл поштаға әлі құпиясөз жоқ — поштаға код алып, құпиясөз орнатыңыз', e_other: 'Бұл басқа сілтеме бойынша жұмыс — сол сілтеменің сканерін ашыңыз', e_both: 'Бұл Telegram-ның өз құпиясөзі бар — Telegram арқылы кіріңіз', e_box: 'Сақталмады — қайталап көріңіз', e_auth: 'Кіру мерзімі өтті — қайта кіріңіз', e_kind: 'Сервер әлі жаңартылмаған — бір минуттан кейін көріңіз',
+      e_nopw: 'Бұл поштаға әлі құпиясөз жоқ — хаттағы кодпен кіріңіз', e_other: 'Бұл басқа сілтеме бойынша жұмыс — сол сілтеменің сканерін ашыңыз', e_both: 'Бұл Telegram-ның өз құпиясөзі бар — Telegram арқылы кіріңіз', e_box: 'Сақталмады — қайталап көріңіз', e_auth: 'Кіру мерзімі өтті — қайта кіріңіз', e_kind: 'Сервер әлі жаңартылмаған — бір минуттан кейін көріңіз',
       gB: 'Google арқылы кіру', gS: 'Google аккаунтымен — құпиясөзсіз', gH: 'Google кестелері', gConnB: 'Google кестелерін қосу', gOn: 'Қосылған', gFolder: 'Дискідегі қалтаны ашу', gOffB: 'Өшіру', gReB: 'Қайта қосу',
       gSafe: '<b>Қауіпсіз.</b> Physics Lab тек өзінің «ФО нәтижелері» қалтасын және ондағы кестелерді көреді. Сіздің Дискіңіз, поштаңыз, фотолар мен құжаттарыңыз оған қолжетімсіз — Google мұны рұқсат етпейді. Кез келген уақытта өшіруге болады.',
       gWhat: 'Нәтижелер Дискіңіздегі Google кестесіне бірден жазылады: «ФО нәтижелері» қалтасы, әр жұмысқа бір файл, әр сілтемеге «күні · сынып» парағы.',
@@ -877,7 +886,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       rcP: 'If you forget your password, this code gets you back into your account. Save it: download it, take a photo or write it down. It is shown only once.',
       mcP: 'A backup option if you have no recovery code. Access will be restored, but results received before the reset will open only with your old recovery code. The email may take 1–2 minutes (check Spam).',
       e_dest: 'Connect Google Sheets or Telegram in Settings', dWhere: 'Send to:', dTg: '✈️ Telegram', dBox: '📥 Inbox', dNeedTg: 'Link Telegram in Settings', dNeedBox: 'Set a password in Settings to turn on the inbox', dOne: 'At least one destination is needed',
-      e_nopw: 'This email has no password yet — get a code by email and set one', e_other: 'This work belongs to another link — open that link’s scanner', e_both: 'This Telegram already has its own password — sign in with Telegram', e_box: 'Could not save — try again', e_auth: 'Your sign-in has expired — please sign in again', e_kind: 'The server hasn’t been updated yet — try again in a minute',
+      e_nopw: 'This email has no password yet — sign in with an email code', e_other: 'This work belongs to another link — open that link’s scanner', e_both: 'This Telegram already has its own password — sign in with Telegram', e_box: 'Could not save — try again', e_auth: 'Your sign-in has expired — please sign in again', e_kind: 'The server hasn’t been updated yet — try again in a minute',
       gB: 'Sign in with Google', gS: 'with your Google account — no password', gH: 'Google Sheets', gConnB: 'Connect Google Sheets', gOn: 'Connected', gFolder: 'Open the folder in Drive', gOffB: 'Disconnect', gReB: 'Reconnect',
       gSafe: '<b>Safe.</b> Physics Lab can only access its own folder “Результаты ФО” and the spreadsheets in it. Your Drive, email, photos and documents stay out of reach — Google does not allow it. You can disconnect at any time.',
       gWhat: 'Results are written straight into a Google spreadsheet on your Drive: one folder, one file per activity, one sheet per link “date · class”.',
@@ -1011,8 +1020,18 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   $('#pwBtn').onclick = function () { var o = $('#pwBox').classList.toggle('hide'); this.classList.toggle('on', !o); if (!o) $('#inMail').focus(); };
   $$('#seg button').forEach(function (b) { b.onclick = function () { view(b.getAttribute('data-v') === 'in' ? 'vIn' : 'vReg'); }; });
   $('#toForgot').onclick = function (e) { e.preventDefault(); $('#fgMail').value = $('#inMail').value; view('vForgot'); };
-  $('#toMailCode').onclick = function (e) { e.preventDefault(); $('#mcMail').value = $('#fgMail').value; $('#mcStep2').classList.add('hide'); view('vMail'); };
-  $('#fgBack').onclick = function () { view('vIn'); }; $('#mcBack').onclick = function () { view('vForgot'); };
+  var MC = 'login';                                  // 'login' — вход по коду (пароль не нужен), 'reset' — «Забыли пароль» через письмо
+  function mcOpen(mode, mail) {
+    MC = mode; $('#mcMail').value = mail || ''; $('#mcCode').value = ''; $('#mcPw').value = ''; $('#mcStep2').classList.add('hide');
+    $('#mcT').textContent = mode === 'login' ? t.mlH : t.mcH; $('#mcI').textContent = mode === 'login' ? t.mlP : t.mcP;
+    $('#mcS').textContent = mode === 'login' ? t.mlSent : t.codeSent; $('#mcPwF').classList.toggle('hide', mode === 'login'); mcBtn();
+    view('vMail'); if (!mail) $('#mcMail').focus();
+  }
+  function mcBtn() { $('#mcGo').textContent = MC === 'reset' && $('#mcPw').value ? t.fgGo : t.enter; }
+  $('#mcPw').oninput = mcBtn;
+  $('#toCode').onclick = function () { mcOpen('login', $('#inMail').value.trim()); };
+  $('#toMailCode').onclick = function (e) { e.preventDefault(); mcOpen('reset', $('#fgMail').value.trim()); };
+  $('#fgBack').onclick = function () { view('vIn'); }; $('#mcBack').onclick = function () { view(MC === 'login' ? 'vIn' : 'vForgot'); };
   $$('[data-eye]').forEach(function (b) { b.onclick = function () { var i = $('#' + b.getAttribute('data-eye')); i.type = i.type === 'password' ? 'text' : 'password'; }; });
   function mailOk(m) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m); }
   function busy(b, f) { b.disabled = true; f().then(function () { b.disabled = false; }, function () { b.disabled = false; }); }
@@ -1023,7 +1042,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     if (!PLC.ok()) { er.textContent = t.e_crypto; return; }
     busy(this, function () { return PLC.fromPw(m, p).then(function (K) { return call({ kind: 'pl_login', email: m, pa: K.pa }).then(function (r) {
       if (r.ok) { keepK(K); enter(r.sess); return; }
-      if (r.error === 'nopw') { $('#mcMail').value = m; $('#mcStep2').classList.add('hide'); view('vMail'); $('#mcErr').textContent = t.e_nopw; return; }
+      if (r.error === 'nopw') { mcOpen('login', m); $('#mcErr').textContent = t.e_nopw; return; }
       er.textContent = errText(r); }); }); });
   };
   $('#rgGo').onclick = function () {
@@ -1055,7 +1074,12 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   };
   $('#mcGo').onclick = function () {
     var m = $('#mcMail').value.trim(), c = $('#mcCode').value.replace(/\D/g, ''), p = $('#mcPw').value, er = $('#mcErr'); er.textContent = '';
-    if (c.length !== 6) { er.textContent = t.e_code; return; } if (p.length < 8) { er.textContent = t.e_pw; return; }
+    if (c.length !== 6) { er.textContent = t.e_code; return; }
+    if (!p) {                                            // просто вход по коду, пароль не меняется
+      busy(this, function () { return call({ kind: 'pl_code', email: m, code: c, l: L }).then(function (r) { if (r.ok) enter(r.sess); else er.textContent = errText(r); }); });
+      return;
+    }
+    if (p.length < 8) { er.textContent = t.e_pw; return; }
     if (!PLC.ok()) { er.textContent = t.e_crypto; return; }
     busy(this, function () { return PLC.fromPw(m, p).then(function (K) { return PLC.newBox(m, K).then(function (nb) {
       return call(Object.assign({ kind: 'pl_code', email: m, code: c, l: L }, nb.args)).then(function (r) {
@@ -1108,6 +1132,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       if (!r.ok) { if (r.error === 'auth') { sess = null; store('pl_sess', null); } show('login'); if (r.error !== 'auth') toast(errText(r)); return; }
       ME = r; window.__meT = Date.now(); if (r.lang && r.lang !== L && T[r.lang]) { L = r.lang; store('pl_lang', L); }
       show('cab'); $('#tabs button[data-p="links"]').click(); apply(); qlFromHash(); if (msg) toast(msg);
+      if (!r.name && r.mail && !r.tg && !(r.g && r.g.em)) { try { if (!sessionStorage.getItem('pl_nmAsk')) { sessionStorage.setItem('pl_nmAsk', '1'); $('#nmAsk').value = ''; $('#nmAskErr').textContent = ''; $('#ovNm').classList.add('on'); setTimeout(function () { $('#nmAsk').focus(); }, 50); } } catch (e) {} }
       var hw = location.hash.match(/new=([a-z0-9]+)/); if (hw && W.some(function (w) { return w[0] === hw[1]; })) { history.replaceState(null, '', location.pathname); newFor(hw[1]); }
     });
   }
@@ -1287,6 +1312,9 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     };
   }
   function copy(u) { try { navigator.clipboard.writeText(u); } catch (e) {} toast(t.copied); }
+  $('#nmAskGo').onclick = function () { var n = $('#nmAsk').value.trim(); if (!n) { $('#nmAskErr').textContent = t.e_name; return; }
+    call({ kind: 'pl_name', n: n }).then(function (r) { if (r.ok) { ME = r; drawCab(); $('#ovNm').classList.remove('on'); toast(t.saved); } else $('#nmAskErr').textContent = errText(r); }); };
+  $('#nmAsk').onkeydown = function (e) { if (e.key === 'Enter') $('#nmAskGo').click(); };
   $('#nmSave').onclick = function () { var n = $('#nmIn').value.trim(); if (!n) return; call({ kind: 'pl_name', n: n }).then(function (r) { if (r.ok) { ME = r; drawCab(); toast(t.saved); } else toast(errText(r)); }); };
   $$('#tabs button').forEach(function (b) { b.onclick = function () { $$('#tabs button').forEach(function (x) { x.classList.toggle('on', x === b); }); $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + b.getAttribute('data-p')); }); if (b.getAttribute('data-p') === 'res') resOpen(true); if (b.getAttribute('data-p') === 'links' && ME && Date.now() - (window.__meT || 0) > 4000) { drawCab(); meRefresh(); } window.scrollTo({ top: 0, behavior: 'smooth' }); }; });
   /* ── QR ссылки ── */
