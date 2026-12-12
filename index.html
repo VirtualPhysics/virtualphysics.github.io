@@ -203,10 +203,26 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.03em;font-we
 .seg button{border:0;background:none;cursor:pointer;font-size:14.5px;font-weight:600;color:#566078;padding:8px 14px;border-radius:10px;white-space:nowrap}
 .seg button.on{background:#fff;color:var(--tx);box-shadow:0 1px 4px rgba(15,25,60,.1)}
 .seg button span{opacity:.5;margin-left:5px;font-weight:500}
-.srch{flex:1;min-width:200px;max-width:340px;margin-left:auto;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
-.srch input{flex:1;border:0;outline:0;font:inherit;font-size:16px;padding:10px 0;background:none}
+.srch{flex:1;min-width:200px;max-width:380px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff}
+.srch input{flex:1;border:0;outline:0;font:inherit;font-size:16px;padding:10px 0;background:none;color:var(--tx)}
 .srch:focus-within{border-color:var(--bl);box-shadow:0 0 0 4px rgba(61,123,255,.1)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.rows{display:flex;flex-direction:column;gap:30px}
+.rh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.rh h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:0}
+.rh .cnt{font-size:15px;color:var(--mu);font-weight:500}
+.rh .ar{margin-left:auto;display:flex;gap:8px;align-self:center}
+.rh .ar button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--tx);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,opacity .2s,border-color .2s}
+.rh .ar button:hover{border-color:#c9d1e2;background:var(--soft)}
+.rh .ar button:disabled{opacity:.35;cursor:default;background:#fff}
+.rh .ar .ico{width:18px;height:18px}
+.lane{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,288px);gap:20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:8px 2px 18px;margin:-8px -2px 0;scrollbar-width:thin;scrollbar-color:#cfd6e4 transparent;-webkit-overflow-scrolling:touch}
+.lane::-webkit-scrollbar{height:6px}.lane::-webkit-scrollbar-thumb{background:#cfd6e4;border-radius:3px}
+.lane>.wk{scroll-snap-align:start}
+.lane.drag{scroll-snap-type:none;scroll-behavior:auto;cursor:grabbing;user-select:none}
+.lane.drag a{pointer-events:none}
+@media (max-width:700px){.rh .ar{display:none}.lane{grid-auto-columns:78%;gap:14px;margin:-8px -24px 0;padding:8px 24px 16px;scroll-padding:0 24px;scrollbar-width:none}.lane::-webkit-scrollbar{display:none}}
+@media (max-width:560px){.lane{margin:-8px -16px 0;padding:8px 16px 16px;scroll-padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.lane{scroll-behavior:auto}}
 .wk{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;transition:box-shadow .3s,transform .3s,border-color .3s}
 .wk:hover{box-shadow:0 26px 60px rgba(15,25,60,.10);transform:translateY(-4px);border-color:#d9deea}
 .tile{height:148px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -231,8 +247,8 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.03em;font-we
 <section class="sec" id="catalog">
   <div class="wrap">
     <div class="rv"><span class="kick" data-i="cK"></span><h2 data-i="cT"></h2><p class="sub" data-i="cP"></p></div>
-    <div class="ch"><div class="seg" id="seg"></div><label class="srch"><svg class="ico" viewBox="0 0 24 24" style="color:#8a93a8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" autocomplete="off"></label></div>
-    <div class="grid" id="grid"></div>
+    <div class="ch"><label class="srch"><svg class="ico" viewBox="0 0 24 24" style="color:#8a93a8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input id="q" type="search" autocomplete="off"></label></div>
+    <div class="rows" id="grid"></div>
   </div>
 </section>
 
@@ -371,7 +387,7 @@ const T = {
   m0: 'Обычная', m0t: 'Домашняя работа, подготовка', m0p: 'Ученик открывает ссылку с любого устройства — телефона, планшета или компьютера — и сдаёт работу. Результат сразу приходит вам.',
   m1: 'Только с телефона', m1t: 'ФО на уроке', m1p: 'Работу можно выполнить только на телефоне или планшете — с компьютера она не откроется.',
   m3: 'С телефона + сканер', m3t: 'ФО на уроке · самая надёжная', m3p: 'В конце ученик показывает вам QR-код, вы сканируете его телефоном или камерой ноутбука, ученик нажимает число с вашего экрана — только тогда результат засчитывается. Если работу делал посторонний человек, результат не придёт.',
-  cK: 'Каталог', cT: 'Работы для 7–10 классов', cP: '«Попробовать» открывает работу в режиме тренировки — результат никуда не отправляется. Для класса создайте ссылку.', all: 'Все', grade: ' класс', srch: 'Найти работу', nores: 'Ничего не найдено', tryB: 'Попробовать', addB: 'Ссылка',
+  cK: 'Каталог', cT: 'Работы для 7–10 классов', cP: '«Попробовать» открывает работу в режиме тренировки — результат никуда не отправляется. Для класса создайте ссылку.', all: 'Все', grade: ' класс', rw: ['работа', 'работы', 'работ'], srch: 'Найти работу', nores: 'Ничего не найдено', tryB: 'Попробовать', addB: 'Ссылка',
   fK: 'Почему это работает', fT: 'Честная проверка без лишней работы', fP: 'Мы продумали то, что обычно мешает формативному оцениванию.',
   f1t: 'Три языка', f1: 'Ученик сам выбирает язык: қазақша, русский или English.', f2t: 'У каждого свои числа', f2: 'Списать ответ у соседа не получится — условия у всех разные.',
   f3t: 'Проверяет сервер', f3: 'Баллы считаются автоматически, учителю ничего проверять не нужно.', f4t: 'Защита от подмены', f4: 'Сканер и режим «только с телефона» отсекают помощь со стороны.',
@@ -391,7 +407,7 @@ const T = {
   m0: 'Қарапайым', m0t: 'Үй жұмысы, дайындық', m0p: 'Оқушы сілтемені кез келген құрылғыдан — телефон, планшет не компьютерден ашып, жұмысты тапсырады. Нәтиже сізге бірден келеді.',
   m1: 'Тек телефоннан', m1t: 'Сабақтағы ҚБ', m1p: 'Жұмысты тек телефонда немесе планшетте орындауға болады — компьютерде ашылмайды.',
   m3: 'Телефоннан + сканер', m3t: 'Сабақтағы ҚБ · ең сенімді', m3p: 'Соңында оқушы сізге QR кодты көрсетеді, сіз оны телефонмен не ноутбук камерасымен сканерлейсіз, оқушы сіздің экраныңыздағы санды басады — тек сонда нәтиже есептеледі. Жұмысты бөгде адам орындаса, нәтиже келмейді.',
-  cK: 'Каталог', cT: '7–10 сыныптарға арналған жұмыстар', cP: '«Байқап көру» жұмысты жаттығу режимінде ашады — нәтиже ешқайда жіберілмейді. Сынып үшін сілтеме жасаңыз.', all: 'Барлығы', grade: ' сынып', srch: 'Жұмысты табу', nores: 'Ештеңе табылмады', tryB: 'Байқап көру', addB: 'Сілтеме',
+  cK: 'Каталог', cT: '7–10 сыныптарға арналған жұмыстар', cP: '«Байқап көру» жұмысты жаттығу режимінде ашады — нәтиже ешқайда жіберілмейді. Сынып үшін сілтеме жасаңыз.', all: 'Барлығы', grade: ' сынып', rw: ['жұмыс', 'жұмыс', 'жұмыс'], srch: 'Жұмысты табу', nores: 'Ештеңе табылмады', tryB: 'Байқап көру', addB: 'Сілтеме',
   fK: 'Неліктен тиімді', fT: 'Артық жұмыссыз адал тексеру', fP: 'Қалыптастырушы бағалауға әдетте кедергі болатын нәрселерді ойластырдық.',
   f1t: 'Үш тіл', f1: 'Оқушы тілді өзі таңдайды: қазақша, русский немесе English.', f2t: 'Әркімде өз сандары', f2: 'Көршісінен көшіру мүмкін емес — шарттар әркімде әртүрлі.',
   f3t: 'Сервер тексереді', f3: 'Ұпайлар автоматты есептеледі, мұғалімге тексерудің қажеті жоқ.', f4t: 'Ауыстырудан қорғау', f4: 'Сканер мен «тек телефоннан» режимі бөгде көмекті болдырмайды.',
@@ -411,7 +427,7 @@ const T = {
   m0: 'Standard', m0t: 'Homework, practice', m0p: 'Students open the link on any device — phone, tablet or computer — and submit. The result comes to you right away.',
   m1: 'Phone only', m1t: 'In-class assessment', m1p: 'The activity can be done only on a phone or tablet — it won’t open on a computer.',
   m3: 'Phone + scanner', m3t: 'In-class assessment · most secure', m3p: 'At the end the student shows you a QR code, you scan it with your phone or laptop camera, the student taps the number on your screen — only then does the result count. If someone else did the work, no result arrives.',
-  cK: 'Catalog', cT: 'Activities for grades 7–10', cP: '“Try it” opens an activity in practice mode — nothing is sent. To use it with a class, create a link.', all: 'All', grade: '', srch: 'Find an activity', nores: 'Nothing found', tryB: 'Try it', addB: 'Link',
+  cK: 'Catalog', cT: 'Activities for grades 7–10', cP: '“Try it” opens an activity in practice mode — nothing is sent. To use it with a class, create a link.', all: 'All', grade: '', rw: ['activity', 'activities', 'activities'], srch: 'Find an activity', nores: 'Nothing found', tryB: 'Try it', addB: 'Link',
   fK: 'Why it works', fT: 'Honest checking without extra work', fP: 'We designed around what usually gets in the way of formative assessment.',
   f1t: 'Three languages', f1: 'Students choose: Kazakh, Russian or English.', f2t: 'Unique numbers', f2: 'Copying a neighbour won’t work — every student gets different values.',
   f3t: 'Server marking', f3: 'Scores are calculated automatically — nothing for the teacher to check.', f4t: 'Anti-substitution', f4: 'The scanner and phone-only mode keep outside help out.',
@@ -439,20 +455,38 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 let L = 'ru', tab = 0, ME = null;
 try { const v = localStorage.getItem('pl_lang'); if (T[v]) L = v; else if (/^(kk|kz)/i.test(navigator.language || '')) L = 'kz'; } catch (e) {}
 try { if (localStorage.getItem('pl_sess')) ME = JSON.parse(localStorage.getItem('pl_me') || 'null'); } catch (e) {}
+function card(w, t, li) {
+  const g = L === 'en' ? 'Grade ' + w[1] : w[1] + t.grade;
+  return '<div class="wk g' + w[1] + '"><div class="tile"><span class="gb">' + esc(g) + '</span><svg viewBox="0 0 64 64">' + (ART[w[0]] || '') + '</svg></div><div class="bd"><h3>' + esc(w[li]) + '</h3><div class="wa">' +
+    (ME ? '<a class="add" href="kabinet.html#new=' + w[0] + '"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>' + esc(t.addB) + '</a>' : '') +
+    '<a href="fo-' + w[0] + '.html" target="_blank" rel="noopener">' + esc(t.tryB) + '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div></div>';
+}
+function plural(n, f) { if (L !== 'ru') return f[n === 1 ? 0 : 1]; const a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 1 : 2]; }
+const ARL = '<svg class="ico" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>', ARR = '<svg class="ico" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
+let DR = null;                                   /* перетаскивание ленты мышкой (на телефоне — обычная прокрутка пальцем) */
+window.addEventListener('pointermove', e => { if (!DR) return; const dx = e.clientX - DR.x0; if (!DR.moved && Math.abs(dx) > 6) { DR.moved = true; DR.ln.classList.add('drag'); } if (DR.moved) DR.ln.scrollLeft = DR.s0 - dx; });
+window.addEventListener('pointerup', () => { if (!DR) return; const d = DR; DR = null; if (d.moved) { d.ln.dataset.mv = '1'; const sl = d.ln.scrollLeft; d.ln.classList.remove('drag'); d.ln.scrollLeft = sl; setTimeout(() => delete d.ln.dataset.mv, 50); } });
 function grid() {
   const t = T[L], li = L === 'kz' ? 3 : L === 'en' ? 4 : 2, q = $('#q').value.trim().toLowerCase();
-  const ws = W.filter(w => (!tab || w[1] === tab) && (!q || (w[2] + ' ' + w[3] + ' ' + w[4]).toLowerCase().includes(q)));
-  $('#grid').innerHTML = ws.length ? ws.map(w => {
-    const g = L === 'en' ? 'Grade ' + w[1] : w[1] + t.grade;
-    return '<div class="wk g' + w[1] + '"><div class="tile"><span class="gb">' + esc(g) + '</span><svg viewBox="0 0 64 64">' + (ART[w[0]] || '') + '</svg></div><div class="bd"><h3>' + esc(w[li]) + '</h3><div class="wa">' +
-      (ME ? '<a class="add" href="kabinet.html#new=' + w[0] + '"><svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>' + esc(t.addB) + '</a>' : '') +
-      '<a href="fo-' + w[0] + '.html" target="_blank" rel="noopener">' + esc(t.tryB) + '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div></div></div>';
-  }).join('') : '<div class="nores">' + esc(t.nores) + '</div>';
+  const rows = [7, 8, 9, 10].map(g => {
+    const ws = W.filter(w => w[1] === g && (!q || (w[2] + ' ' + w[3] + ' ' + w[4]).toLowerCase().includes(q)));
+    if (!ws.length) return '';
+    const name = L === 'en' ? 'Grade ' + g : g + t.grade;
+    return '<div class="row"><div class="rh"><h3>' + esc(name) + '</h3><span class="cnt">' + ws.length + ' ' + esc(plural(ws.length, t.rw)) + '</span>' +
+      '<div class="ar"><button type="button" data-d="-1" aria-label="‹">' + ARL + '</button><button type="button" data-d="1" aria-label="›">' + ARR + '</button></div></div>' +
+      '<div class="lane">' + ws.map(w => card(w, t, li)).join('') + '</div></div>';
+  }).join('');
+  $('#grid').innerHTML = rows || '<div class="nores">' + esc(t.nores) + '</div>';
+  $$('#grid .row').forEach(r => lane(r));
 }
-function seg() {
-  const t = T[L];
-  $('#seg').innerHTML = [0, 7, 8, 9, 10].map(g => '<button data-g="' + g + '" class="' + (g === tab ? 'on' : '') + '">' + esc(g ? (L === 'en' ? 'Grade ' + g : g + t.grade) : t.all) + '<span>' + (g ? W.filter(w => w[1] === g).length : W.length) + '</span></button>').join('');
-  $$('#seg button').forEach(b => b.onclick = () => { tab = +b.dataset.g; seg(); grid(); });
+function lane(r) {
+  const ln = r.querySelector('.lane'), bs = r.querySelectorAll('.ar button');
+  const upd = () => { bs[0].disabled = ln.scrollLeft < 4; bs[1].disabled = ln.scrollLeft + ln.clientWidth > ln.scrollWidth - 4; };
+  bs.forEach(b => b.onclick = () => ln.scrollBy({ left: +b.dataset.d * ln.clientWidth * 0.9 }));
+  ln.addEventListener('scroll', upd, { passive: true }); upd();
+  ln.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; DR = { ln: ln, x0: e.clientX, s0: ln.scrollLeft, moved: false }; });
+  ln.addEventListener('click', e => { if (ln.dataset.mv) { e.preventDefault(); e.stopPropagation(); delete ln.dataset.mv; } }, true);
+  ln.addEventListener('dragstart', e => e.preventDefault());
 }
 function apply() {
   const t = T[L]; document.documentElement.lang = L === 'kz' ? 'kk' : L;
@@ -461,7 +495,7 @@ function apply() {
   $('#q').placeholder = t.srch;
   $('#inBtn').classList.toggle('hide', !!ME); $('#meA').classList.toggle('hide', !ME);
   if (ME) { $('#meAv').textContent = ME.i || '•'; $('#meNm').textContent = ME.n || ''; $('#hello').textContent = t.hello.replace('{n}', ME.n || ''); $('#hello').classList.remove('hide'); }
-  seg(); grid();
+  grid();
 }
 $$('.langs button').forEach(b => b.onclick = () => { L = b.dataset.l; try { localStorage.setItem('pl_lang', L); } catch (e) {} apply(); });
 $('#q').oninput = grid;
