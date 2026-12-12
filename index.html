@@ -257,15 +257,26 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.03em;font-we
 .auC .av{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#3d7bff,#66d9ff);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;margin-bottom:20px;box-shadow:0 10px 30px rgba(61,123,255,.4)}
 .auC h3{font-size:26px;letter-spacing:-.02em;margin:0 0 4px;line-height:1.2}
 .auC p{margin:0;color:rgba(220,230,255,.75)}
+.auPL{position:absolute;left:36px;top:36px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(180,205,255,.7)}
+.auC .av{width:84px;height:84px}
 .ach{list-style:none;margin:0;padding:0}
 .ach li{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
 .ach li:first-child{border-top:0}
 .ach .ib{width:42px;height:42px;border-radius:12px;background:#eef3ff;color:var(--bl);display:flex;align-items:center;justify-content:center;flex:none}
 @media (max-width:900px){.au{grid-template-columns:minmax(0,1fr);gap:28px}}
+.co{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;background:linear-gradient(135deg,#f3f7ff,#eef9ff);border:1px solid #dfe8fb;border-radius:28px;padding:44px}
+.coP{color:var(--mu,#5a6577);font-size:17px;line-height:1.6;margin:14px 0 0}
+.coR{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.coR li{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid #e3eaf7;border-radius:18px;padding:18px 20px;box-shadow:0 6px 20px rgba(30,60,140,.05)}
+.coR .ib{width:44px;height:44px;border-radius:12px;background:#eef3ff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.coR b{display:block;margin-bottom:3px}.coR span{color:var(--mu,#5a6577);line-height:1.5}
+.btn.wa{background:#25d366;color:#fff;box-shadow:0 8px 22px rgba(37,211,102,.28)}.btn.wa:hover{background:#1ebe5b}
+@media (max-width:900px){.co{grid-template-columns:minmax(0,1fr);gap:28px;padding:28px 22px}.co .btn{white-space:normal}}
+
 </style>
 <section class="sec" id="author">
   <div class="wrap au">
-    <div class="auC rv"><div class="av" data-i="ini"></div><h3 data-i="aName"></h3><p data-i="aRole"></p></div>
+    <div class="auC rv"><div class="av"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="1.9" fill="#fff" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></div><span class="auPL">Physics Lab</span><h3 data-i="aName"></h3><p data-i="aRole"></p></div>
     <div class="rv"><span class="kick" data-i="aK"></span><h2 data-i="aT" style="font-size:clamp(28px,3.4vw,40px)"></h2>
       <ul class="ach">
         <li><span class="ib"><svg class="ico" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span><div data-i="aSchool"></div></li>
@@ -274,6 +285,17 @@ h2{font-size:clamp(30px,4vw,48px);line-height:1.08;letter-spacing:-.03em;font-we
       </ul>
     </div>
   </div>
+</section>
+<section class="sec" id="collab">
+  <div class="wrap"><div class="co rv">
+    <div class="coL"><span class="kick" data-i="coK"></span><h2 data-i="coT" style="font-size:clamp(28px,3.4vw,40px)"></h2><p class="coP" data-i="coP"></p>
+      <div class="cta" style="margin-top:22px"><a class="btn b" href="mailto:physicslab.science@gmail.com"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>physicslab.science@gmail.com</span></a><a class="btn wa" href="https://wa.me/77714256995" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span data-i="coWa"></span></a></div></div>
+    <ul class="coR">
+      <li><span class="ib">📦</span><div><b data-i="co1h"></b><span data-i="co1"></span></div></li>
+      <li><span class="ib">🛠</span><div><b data-i="co2h"></b><span data-i="co2"></span></div></li>
+      <li><span class="ib">🤝</span><div><b data-i="co3h"></b><span data-i="co3"></span></div></li>
+    </ul>
+  </div></div>
 </section>
 
 <style>
@@ -341,8 +363,8 @@ const T = {
   fK: 'Почему это работает', fT: 'Честная проверка без лишней работы', fP: 'Мы продумали то, что обычно мешает формативному оцениванию.',
   f1t: 'Три языка', f1: 'Ученик сам выбирает язык: қазақша, русский или English.', f2t: 'У каждого свои числа', f2: 'Списать ответ у соседа не получится — условия у всех разные.',
   f3t: 'Проверяет сервер', f3: 'Баллы считаются автоматически, учителю ничего проверять не нужно.', f4t: 'Защита от подмены', f4: 'Сканер и режим «только с телефона» отсекают помощь со стороны.',
-  aK: 'Об авторе', aT: 'Сделано учителем — для учителей', ini: 'АЗ', aName: 'Александр Захаров', aRole: 'Учитель физики, педагог-мастер',
-  aSchool: 'Школа-лицей № 8 для одарённых детей, Павлодар', aImpact: 'Четырёхкратный обладатель золота <b>IMPACT</b> — международного конкурса учителей физики, математики и информатики',
+  coK: 'Сотрудничество', coT: 'Приглашаем к сотрудничеству', coP: 'Physics Lab развивается вместе с учителями. Если вы создаёте интерактивные модели, демонстрации или задания для оценивания по физике, в том числе с помощью искусственного интеллекта, присылайте их нам. Лучшие работы мы доработаем до стандарта платформы и опубликуем.', co1h: 'Что можно прислать', co1: 'Интерактивную модель (HTML), демонстрацию для урока, задание для оценивания или идею работы', co2h: 'Что мы сделаем', co2: 'Три языка, единый дизайн, проверка ответов, результаты в кабинете учителя', co3h: 'Команда проекта', co3: 'Учителей, которые регулярно присылают работы, мы приглашаем в команду Physics Lab', coWa: 'Написать в WhatsApp', aK: 'Автор проекта', aT: 'Разработано учителем физики', ini: 'АЗ', aName: 'Александр Захаров', aRole: 'Учитель физики, педагог-мастер',
+  aSchool: 'Школа-лицей № 8 для одарённых детей, Павлодар', aImpact: 'Четырёхкратный обладатель золота <b>IMPACT</b> — международного творческого конкурса учителей и тренеров физики, математики и информатики',
   aAwards: '«Отличник среднего образования Республики Казахстан», нагрудный знак «Ы. Алтынсарин»', aStud: 'Ученики — победители и призёры республиканской, республиканской юниорской, Международной Жаутыковской и Президентской олимпиад',
   ctaT: 'Создайте первую ссылку за минуту', ctaP: 'Вход через Google, Telegram или по почте — как вам удобнее.', toCab2: 'Открыть кабинет', priv: 'Конфиденциальность', terms: 'Условия использования' },
  kz: { nWorks: 'Жұмыстар', nHow: 'Қалай жұмыс істейді', nModes: 'Тапсыру тәсілдері', nAuthor: 'Автор туралы', login: 'Кіру', drag: '↔ Зарядтарды жылжытыңыз',
@@ -361,8 +383,8 @@ const T = {
   fK: 'Неліктен тиімді', fT: 'Артық жұмыссыз адал тексеру', fP: 'Қалыптастырушы бағалауға әдетте кедергі болатын нәрселерді ойластырдық.',
   f1t: 'Үш тіл', f1: 'Оқушы тілді өзі таңдайды: қазақша, русский немесе English.', f2t: 'Әркімде өз сандары', f2: 'Көршісінен көшіру мүмкін емес — шарттар әркімде әртүрлі.',
   f3t: 'Сервер тексереді', f3: 'Ұпайлар автоматты есептеледі, мұғалімге тексерудің қажеті жоқ.', f4t: 'Ауыстырудан қорғау', f4: 'Сканер мен «тек телефоннан» режимі бөгде көмекті болдырмайды.',
-  aK: 'Автор туралы', aT: 'Мұғалім жасаған — мұғалімдерге арналған', ini: 'АЗ', aName: 'Александр Захаров', aRole: 'Физика мұғалімі, педагог-шебер',
-  aSchool: 'Дарынды балаларға арналған № 8 лицей-мектебі, Павлодар', aImpact: '<b>IMPACT</b> халықаралық байқауының төрт мәрте алтын жүлдегері — физика, математика және информатика мұғалімдерінің байқауы',
+  coK: 'Ынтымақтастық', coT: 'Ынтымақтастыққа шақырамыз', coP: 'Physics Lab мұғалімдермен бірге дамиды. Егер сіз физика бойынша интерактивті модельдер, демонстрациялар немесе бағалауға арналған тапсырмалар жасасаңыз, оның ішінде жасанды интеллект көмегімен, бізге жіберіңіз. Ең үздік жұмыстарды платформа стандартына дейін жетілдіріп, жариялаймыз.', co1h: 'Не жіберуге болады', co1: 'Интерактивті модель (HTML), сабаққа арналған демонстрация, бағалауға арналған тапсырма немесе жұмыс идеясы', co2h: 'Біз не істейміз', co2: 'Үш тіл, бірыңғай дизайн, жауаптарды тексеру, нәтижелер мұғалім кабинетінде', co3h: 'Жоба командасы', co3: 'Тұрақты түрде жұмыс жіберетін мұғалімдерді Physics Lab командасына шақырамыз', coWa: 'WhatsApp-қа жазу', aK: 'Жоба авторы', aT: 'Физика мұғалімі әзірлеген', ini: 'АЗ', aName: 'Александр Захаров', aRole: 'Физика мұғалімі, педагог-шебер',
+  aSchool: 'Дарынды балаларға арналған № 8 лицей-мектебі, Павлодар', aImpact: 'Физика, математика және информатика мұғалімдері мен жаттықтырушыларының <b>IMPACT</b> халықаралық шығармашылық байқауының төрт мәрте алтын жүлдегері',
   aAwards: '«Орта білім беру ісінің үздігі», «Ы. Алтынсарин» төсбелгісі', aStud: 'Оқушылары — республикалық, республикалық юниорлар, Халықаралық Жәутіков және Президенттік олимпиадалардың жеңімпаздары мен жүлдегерлері',
   ctaT: 'Алғашқы сілтемені бір минутта жасаңыз', ctaP: 'Google, Telegram арқылы немесе поштамен кіру — өзіңізге ыңғайлысын таңдаңыз.', toCab2: 'Кабинетті ашу', priv: 'Құпиялылық', terms: 'Пайдалану шарттары' },
  en: { nWorks: 'Activities', nHow: 'How it works', nModes: 'Submission modes', nAuthor: 'About', login: 'Sign in', drag: '↔ Drag the charges',
@@ -381,8 +403,8 @@ const T = {
   fK: 'Why it works', fT: 'Honest checking without extra work', fP: 'We designed around what usually gets in the way of formative assessment.',
   f1t: 'Three languages', f1: 'Students choose: Kazakh, Russian or English.', f2t: 'Unique numbers', f2: 'Copying a neighbour won’t work — every student gets different values.',
   f3t: 'Server marking', f3: 'Scores are calculated automatically — nothing for the teacher to check.', f4t: 'Anti-substitution', f4: 'The scanner and phone-only mode keep outside help out.',
-  aK: 'About the author', aT: 'Made by a teacher, for teachers', ini: 'AZ', aName: 'Alexandr Zakharov', aRole: 'Physics teacher, master teacher',
-  aSchool: 'School-Lyceum No. 8 for Gifted Children, Pavlodar', aImpact: 'Four-time gold medalist of <b>IMPACT</b>, an international competition for physics, mathematics and computer science teachers',
+  coK: 'Collaboration', coT: 'Join us', coP: 'Physics Lab grows together with teachers. If you create interactive models, demonstrations or physics assessment tasks, including with the help of artificial intelligence, send them to us. We will bring the best ones up to the platform standard and publish them.', co1h: 'What you can send', co1: 'An interactive model (HTML), a classroom demonstration, an assessment task or an idea for an activity', co2h: 'What we do', co2: 'Three languages, a unified design, answer checking, results in the teacher’s account', co3h: 'Project team', co3: 'Teachers who send work regularly are invited to join the Physics Lab team', coWa: 'Message on WhatsApp', aK: 'Project author', aT: 'Developed by a physics teacher', ini: 'AZ', aName: 'Alexandr Zakharov', aRole: 'Physics teacher, master teacher',
+  aSchool: 'School-Lyceum No. 8 for Gifted Children, Pavlodar', aImpact: 'Four-time gold medalist of <b>IMPACT</b>, an international creative competition for physics, mathematics and computer science teachers and coaches',
   aAwards: '“Excellence in Secondary Education of the Republic of Kazakhstan”, “Y. Altynsarin” badge', aStud: 'His students are winners and medalists of the Republican, Republican Junior, International Zhautykov and Presidential olympiads',
   ctaT: 'Create your first link in a minute', ctaP: 'Sign in with Google, Telegram or by email — whichever suits you.', toCab2: 'Open account', priv: 'Privacy', terms: 'Terms of Use' }
 };
