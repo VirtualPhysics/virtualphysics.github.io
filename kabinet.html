@@ -923,13 +923,13 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   var T4 = {
     ru: { resBtn: 'Результаты', resAll: 'Все результаты', resOnly: 'Только ссылка «{n}»', avg: 'средний', cFam: 'Фамилия', cNam: 'Имя', resSelAll: 'Выбрать все',
       resEmpty: 'Пока никто не сдал. Результаты появятся здесь сразу после сдачи — по любой ссылке.', resNote: 'Нажмите на строку — откроется список. Нажмите на ученика — увидите его ответы. Результаты хранятся год.',
-      dWhere: 'Ещё присылать:', dHint: 'На сайте результаты сохраняются всегда.', resNone1: 'По этой ссылке пока никто не сдал.', resOf: 'из', tasks: 'Ответы по пунктам', when: 'Сдал' },
+      dWhere: 'Ещё присылать:', dHint: 'На сервере в Казахстане результаты сохраняются всегда. Telegram и Google — зарубежные сервисы: копия уходит туда, только если галочка включена.', resNone1: 'По этой ссылке пока никто не сдал.', resOf: 'из', tasks: 'Ответы по пунктам', when: 'Сдал' },
     kz: { resBtn: 'Нәтижелер', resAll: 'Барлық нәтижелер', resOnly: 'Тек «{n}» сілтемесі', avg: 'орташа', cFam: 'Тегі', cNam: 'Аты', resSelAll: 'Барлығын таңдау',
       resEmpty: 'Әзірге ешкім тапсырмады. Нәтижелер тапсырған бойда осында шығады — кез келген сілтеме бойынша.', resNote: 'Жолды басыңыз — тізім ашылады. Оқушыны басыңыз — жауаптарын көресіз. Нәтижелер бір жыл сақталады.',
-      dWhere: 'Қосымша жіберу:', dHint: 'Сайтта нәтижелер әрқашан сақталады.', resNone1: 'Бұл сілтеме бойынша әзірге ешкім тапсырмады.', resOf: '/', tasks: 'Тармақтар бойынша жауаптар', when: 'Тапсырды' },
+      dWhere: 'Қосымша жіберу:', dHint: 'Нәтижелер Қазақстандағы серверде әрқашан сақталады. Telegram және Google — шетелдік сервистер: көшірме оларға тек белгі қойылса ғана жіберіледі.', resNone1: 'Бұл сілтеме бойынша әзірге ешкім тапсырмады.', resOf: '/', tasks: 'Тармақтар бойынша жауаптар', when: 'Тапсырды' },
     en: { resBtn: 'Results', resAll: 'All results', resOnly: 'Only link “{n}”', avg: 'average', cFam: 'Surname', cNam: 'Name', resSelAll: 'Select all',
       resEmpty: 'Nobody has submitted yet. Results appear here as soon as students submit — through any link.', resNote: 'Click a row to open the list. Click a student to see their answers. Results are kept for a year.',
-      dWhere: 'Also send to:', dHint: 'Results are always saved on the site.', resNone1: 'Nobody has submitted through this link yet.', resOf: 'of', tasks: 'Answers by item', when: 'Submitted' }
+      dWhere: 'Also send to:', dHint: 'Results are always saved on the server in Kazakhstan. Telegram and Google are foreign services: a copy is sent there only if the box is ticked.', resNone1: 'Nobody has submitted through this link yet.', resOf: 'of', tasks: 'Answers by item', when: 'Submitted' }
   };
   ['ru', 'kz', 'en'].forEach(function (l) { for (var k in T4[l]) T[l][k] = T4[l][k]; });
   var L = store('pl_lang'); if (!T[L]) L = /^(kk|kz)/i.test(navigator.language || '') ? 'kz' : /^en/i.test(navigator.language || '') ? 'en' : 'ru';
