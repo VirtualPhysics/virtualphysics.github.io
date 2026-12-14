@@ -74,7 +74,7 @@ function scan(){stop();
   if(!W.showScanQrPopup||(W.isVersionAtLeast&&!W.isVersionAtLeast('6.4'))){show('','',T('upd'),'bad');return;}
   W.showScanQrPopup({text:T('hint')},txt=>{if(!/^ZS[a-z0-9]{10}\./.test(String(txt||'')))return false;if(!busy)handle(String(txt));return true;});}
 $('go').onclick=scan;
-if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(SU)){texts();show('','',T('auth'),'bad');$('go').style.display='none';return;}
+if(!/^https:\/\/(api\.physicslab\.science|script\.google\.com\/macros\/s\/[\w-]+)\/exec$/.test(SU)){texts();show('','',T('auth'),'bad');$('go').style.display='none';return;}
 if(W){try{W.ready();W.expand();}catch(e){}}
 texts();
 if(!INIT){show('','',T('auth'),'bad');return;}
