@@ -411,6 +411,17 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
 .lk .md{cursor:pointer;border:0;font:inherit;font-size:12.5px;font-weight:700}
 .lk .md:hover{background:#e6ecf6}
 @media (max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.man{height:96px}}
+.kz1{display:flex;gap:8px;align-items:center;font-size:13px;color:#5f6b7d;margin-top:10px;line-height:1.35}
+.kz1 .ico{width:16px;height:16px;flex:none;color:#16794a}
+.stor{background:#ecfbf3;border-color:#bfe9d2}.stor h2{margin:0 0 8px;font-size:20px;color:#0f3d22;display:flex;gap:10px;align-items:center}
+.stor h2 .ico{width:24px;height:24px;color:#16794a;flex:none}
+.stor p{margin:0 0 8px;color:#14532d;font-size:15.5px;line-height:1.5}.stor .b{margin-top:6px}
+.fkb{background:#fff7e6;border:1px solid #f5d9a6;border-radius:16px;padding:13px 16px;margin:0 0 14px;color:#5b4210}
+.fkb summary{cursor:pointer;font-weight:700;font-size:15px}.fkb ul{margin:10px 0 0;padding:0;list-style:none}.fkb li{padding:8px 0;border-top:1px solid #f3e2bd;font-size:14.5px;line-height:1.4}
+.fkb li small{display:block;color:#836a35;font-size:13px}.fkb p{margin:8px 0 10px;font-size:14px}
+input.t,select.t,textarea{color:#1c2430}
+.inTg header{display:none}
+.brB{display:none}.inTg .brB{display:inline-flex}
 </style>
 </head>
 <body>
@@ -511,7 +522,6 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
       <div class="pane on" id="p-links">
         <div class="ph"><div><h1 data-i="hLinks"></h1><p class="muted" id="linksSub"></p></div><button class="b" id="newLink"><i data-ic="plus"></i><span data-i="newLinkS"></span></button></div>
         <div class="note hide" id="noDest"></div>
-        <div class="note red hide" id="gWarn"><span style="flex:1 1 260px" data-i="gBroken"></span><button class="b" id="gWarnB" data-i="gReB"></button></div>
         <div class="links" id="links"></div>
       </div>
       <div class="pane" id="p-res"><div class="ph"><div><h1 data-i="hRes"></h1></div></div><div id="resBox"></div></div>
@@ -519,11 +529,11 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
       <div class="pane" id="p-set">
         <div class="ph"><div><h1 data-i="hSet"></h1></div></div>
         <div class="set">
+          <div class="card stor"><h2><i data-ic="lock"></i><span data-i="stH"></span></h2><p data-i="stP"></p><p data-i="stQ"></p><button class="b" id="stGo"><i data-ic="chart"></i><span data-i="stB"></span></button></div>
           <div class="card">
             <h2 data-i="accH"></h2>
             <div class="acc"><span class="ic"><i data-ic="user"></i></span><div><b data-i="nameL"></b><div class="row" style="margin-top:6px"><input class="t" id="nmIn" maxlength="40"><button class="b sec" id="nmSave" style="flex:0 0 auto" data-i="save"></button></div></div></div>
             <div class="acc"><span class="ic"><i data-ic="send"></i></span><div><b>Telegram</b><br><small class="muted" id="tgInfo"></small><div class="acts"><button class="b sec hide" id="tgLinkB"><span class="tgi"></span><span data-i="tgLinkB"></span></button></div></div></div>
-            <div class="acc hide" id="gAcc"><span class="ic"><svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span><div><b data-i="gH"></b><br><small class="muted" id="gInfo"></small><div id="gSafe2"></div><div class="acts" id="gActs"></div></div></div>
             <div class="acc"><span class="ic"><i data-ic="mail"></i></span><div><b data-i="mailPwL"></b><br><small class="muted" id="mlInfo"></small><div class="acts" id="mlActs"></div></div></div>
             <div class="acc"><span class="ic"><i data-ic="cam"></i></span><div><b data-i="pcL"></b><br><small class="muted" data-i="pcS"></small></div></div>
           </div>
@@ -544,7 +554,7 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
     <button class="b sec demoBtn hide" id="demoScan">▶ Демо: отсканировать ученика</button>
     <div class="st" id="scSt"></div>
     <div class="scT">
-      <div class="acts"><button class="b" id="scXl" data-i="xl"></button><button class="b sec hide" id="scMail" data-i="toMail"></button><button class="b red" id="scClear" data-i="clear"></button></div>
+      <div class="acts"><button class="b" id="scXl" data-i="xl"></button><button class="b red" id="scClear" data-i="clear"></button></div>
       <div class="muted small hide" id="scRest" style="margin-bottom:8px"></div>
       <table><thead><tr><th>№</th><th data-i="cFio"></th><th data-i="cCls"></th><th data-i="cScore"></th><th data-i="cTime"></th></tr></thead><tbody id="scRows"></tbody></table>
       <div class="muted small" id="scEmpty" style="padding:14px 4px" data-i="scEmpty"></div>
@@ -561,6 +571,7 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
   <div class="row" style="margin-top:0"><button class="b sec" id="rcDl" data-i="rcDl"></button><button class="b sec" id="rcCp" data-i="rcCp"></button></div>
   <label class="chk"><input type="checkbox" id="rcOk"><span data-i="rcSaved"></span></label>
   <div class="row"><button class="b" id="rcGo" data-i="cont" disabled></button></div></div></div>
+<div class="ov" id="ovG"><div class="mod" style="max-width:440px"><h3 style="margin-right:0" data-i="goH"></h3><p style="font-size:16px;line-height:1.5;margin:8px 0" data-i="goP1"></p><p class="muted" style="font-size:15px;line-height:1.5;margin:0" data-i="goP2"></p><div class="row"><button class="b" id="goOk" data-i="goOk"></button></div></div></div>
 <div class="ov" id="ovNm"><div class="mod" style="max-width:420px"><h3 data-i="nmAskH"></h3><p class="muted" style="font-size:15px;margin:6px 0 0" data-i="nmAskP"></p>
   <div class="fld"><input class="t" id="nmAsk" maxlength="40" autocomplete="name"></div><div class="err" id="nmAskErr"></div>
   <div class="row"><button class="b sec" data-close data-i="later"></button><button class="b" id="nmAskGo" data-i="save"></button></div></div></div>
@@ -666,6 +677,7 @@ var PLC = (function () {
 if (typeof module !== 'undefined') module.exports = PLC;
   /* значки-линии (24×24, обводка) */
 var ICO = {
+  lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   chart: '<path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-9"/>',
   scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
@@ -932,7 +944,31 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       dWhere: 'Also send to:', dHint: 'Results are always saved on the server in Kazakhstan. Telegram and Google are foreign services: a copy is sent there only if the box is ticked.', resNone1: 'Nobody has submitted through this link yet.', resOf: 'of', tasks: 'Answers by item', when: 'Submitted' }
   };
   ['ru', 'kz', 'en'].forEach(function (l) { for (var k in T4[l]) T[l][k] = T4[l][k]; });
+  var T5 = {
+    ru: { sideL3: 'Результаты — только в вашем кабинете', kz1: 'Результаты хранятся в Казахстане, видны только вам',
+      stH: 'Результаты хранятся в Казахстане', stP: 'Фамилии, баллы и ответы учеников находятся на сервере в Алматы и видны только вам. В Telegram, Google и на почту они не отправляются.', stQ: 'Нужна таблица? Откройте результаты и нажмите «Скачать Excel».', stB: 'Открыть результаты',
+      goH: 'Google Таблицы отключены', goP1: 'Новые результаты теперь только в кабинете: они хранятся на сервере в Казахстане.', goP2: 'Прежние таблицы остались на вашем Google Диске, мы их не трогаем. Вход через Google работает как раньше.', goOk: 'Понятно',
+      nmHint: 'Напишите только класс, без фамилий учеников.', tgNoL: 'не привязан. Привяжите, чтобы создавать ссылки и сканировать в @PhysicsLabot', scRest: 'С прошлого раза в списке: {n}. Все они уже в «Результатах».', brB: 'Открыть в браузере',
+      fkH: 'Попытки подделать результат', fkP: 'Баллы не поставлены: результат проверяет сервер, а не телефон ученика.', fkD: 'Очистить список', brT: 'Откроется обычный браузер, вход уже выполнен', xlDemo: 'В демо файл не скачивается. На сайте скачается Excel.' },
+    kz: { sideL3: 'Нәтижелер — тек сіздің кабинетіңізде', kz1: 'Нәтижелер Қазақстанда сақталады, тек сізге көрінеді',
+      stH: 'Нәтижелер Қазақстанда сақталады', stP: 'Оқушылардың аты-жөні, ұпайлары мен жауаптары Алматыдағы серверде сақталады және тек сізге көрінеді. Олар Telegram-ға, Google-ға және поштаға жіберілмейді.', stQ: 'Кесте керек пе? Нәтижелерді ашып, «Excel жүктеп алу» батырмасын басыңыз.', stB: 'Нәтижелерді ашу',
+      goH: 'Google кестелері өшірілді', goP1: 'Жаңа нәтижелер енді тек кабинетте: олар Қазақстандағы серверде сақталады.', goP2: 'Бұрынғы кестелер Google Дискіңізде қалды, біз оларға тиіспейміз. Google арқылы кіру бұрынғыдай жұмыс істейді.', goOk: 'Түсінікті',
+      nmHint: 'Тек сыныпты жазыңыз, оқушылардың аты-жөнін жазбаңыз.', tgNoL: 'байланыстырылмаған. @PhysicsLabot-та сілтеме жасау және сканерлеу үшін байланыстырыңыз', scRest: 'Өткен жолдан тізімде: {n}. Олардың бәрі «Нәтижелер» бөлімінде бар.', brB: 'Браузерде ашу',
+      fkH: 'Нәтижені жалған жіберу әрекеттері', fkP: 'Ұпай қойылмады: нәтижені оқушының телефоны емес, сервер тексереді.', fkD: 'Тізімді тазалау', brT: 'Кәдімгі браузер ашылады, кіру орындалған', xlDemo: 'Демода файл жүктелмейді. Сайтта Excel жүктеледі.' },
+    en: { sideL3: 'Results only in your account', kz1: 'Results are stored in Kazakhstan, visible only to you',
+      stH: 'Results are stored in Kazakhstan', stP: 'Students’ names, scores and answers are kept on a server in Almaty and visible only to you. They are not sent to Telegram, Google or email.', stQ: 'Need a spreadsheet? Open the results and press “Download Excel”.', stB: 'Open results',
+      goH: 'Google Sheets are turned off', goP1: 'New results are now only in your account: they are stored on a server in Kazakhstan.', goP2: 'Your earlier sheets stay on your Google Drive, we do not touch them. Signing in with Google works as before.', goOk: 'Got it',
+      nmHint: 'Write only the class, no student names.', tgNoL: 'not linked. Link it to create links and scan in @PhysicsLabot', scRest: 'In the list from last time: {n}. All of them are already in Results.', brB: 'Open in browser',
+      fkH: 'Attempts to fake a result', fkP: 'No score was given: the server checks results, not the student’s phone.', fkD: 'Clear the list', brT: 'Your browser will open, already signed in', xlDemo: 'The demo does not download files. On the site you will get an Excel file.' }
+  };
+  ['ru', 'kz', 'en'].forEach(function (l) { for (var k in T5[l]) T[l][k] = T5[l][k]; });
   var L = store('pl_lang'); if (!T[L]) L = /^(kk|kz)/i.test(navigator.language || '') ? 'kz' : /^en/i.test(navigator.language || '') ? 'en' : 'ru';
+  /* открыто кнопкой бота: Telegram передаёт в адресе, кто это (подпись проверяет сервер) */
+  var TGI = (location.hash.match(/tgWebAppData=([^&]*)/) || [])[1] || '', QS = new URLSearchParams(location.search), GOC = (QS.get('c') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8);
+  if (TGI) {
+    TGI = decodeURIComponent(TGI.replace(/\+/g, '%20')); document.documentElement.classList.add('inTg'); if (T[QS.get('l')]) L = QS.get('l');
+    (function () { var s = document.createElement('script'); s.src = 'https://telegram.org/js/telegram-web-app.js'; s.onload = function () { try { Telegram.WebApp.ready(); Telegram.WebApp.expand(); } catch (e) {} }; document.head.appendChild(s); })();
+  }
   var t = T[L], sess = store('pl_sess'), ME = null;
   function tf(k, o) { var s = t[k] || ''; for (var x in o || {}) s = s.replace('{' + x + '}', o[x]); return s; }
   function apply() {
@@ -1058,18 +1094,6 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     if (window.google && google.accounts && google.accounts.oauth2) go(); else gis().then(go, function () { toast(t.e_net); });
   }
   $('#gBtn').onclick = function () { gCode('openid email', function (c) { call({ kind: 'pl_glogin', code: c, l: L }).then(function (r) { if (r.ok) enter(r.sess); else toast(errText(r)); }); }); };
-  function gAsk(after) { ask(t.gConnH, '', t.gConnGo, function () { gConnect(after); });
-    $('#yP').innerHTML = esc(t.gWhat) + '<div class="gsafe"><span>🔒</span><span>' + t.gSafe + '</span></div>'; $('#yGo').classList.remove('red'); }
-  function gConnect(after) {
-    gCode('openid email https://www.googleapis.com/auth/drive.file', function (c) {
-      call({ kind: 'pl_gdrive', code: c }).then(function (r) {
-        if (r.ok) { ME = r; drawCab(); toast(t.gOk); if (after) after(); return; }
-        if (r.error === 'gagain') { ask(t.gAgainH, t.gAgainP, t.gConnGo, function () { gConnect(after); }); $('#yGo').classList.remove('red'); return; }
-        toast(errText(r));
-      });
-    });
-  }
-  $('#gWarnB').onclick = function () { gConnect(); };
   /* ── почта и пароль ── */
   var V = ['vIn', 'vReg', 'vForgot', 'vMail'];
   function view(v) { V.forEach(function (x) { $('#' + x).classList.toggle('hide', x !== v); }); $('#seg').classList.toggle('hide', v === 'vForgot' || v === 'vMail');
@@ -1181,6 +1205,23 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   document.addEventListener('click', function (e) { if (!$('#meBox').contains(e.target)) $('#meMenu').classList.remove('on'); });
   $$('#meMenu [data-go]').forEach(function (b) { b.onclick = function () { $('#meMenu').classList.remove('on'); $('#tabs button[data-p="' + b.getAttribute('data-go') + '"]').click(); }; });
   $('#mmOut').onclick = function () { $('#meMenu').classList.remove('on'); $('#logout').click(); };
+  $('#stGo').onclick = function () { $('#tabs button[data-p="res"]').click(); };
+  $('#goOk').onclick = function () { $('#ovG').classList.remove('on'); ME.goff = 0; call({ kind: 'pl_gseen' }); };
+  /* внутри Telegram: вход по подписи Telegram, сканер самого Telegram, «Открыть в браузере» — одноразовый пропуск на 2 минуты */
+  function openBr(c) {
+    if (DEMO) { toast(t.brT); return; }
+    call({ kind: 'pl_brt' }).then(function (r) {
+      if (!r.ok) { toast(errText(r)); return; }
+      var u = location.href.split(/[?#]/)[0] + (c ? '?c=' + encodeURIComponent(c) : '') + '#br=' + r.br, w = window.Telegram && Telegram.WebApp;
+      if (w && w.openLink) w.openLink(u); else window.open(u, '_blank');
+    });
+  }
+  function start() {
+    var br = location.hash.match(/br=([0-9a-f]{32})/);
+    if (TGI) { show('boot'); call({ kind: 'pl_tma', init: TGI }).then(function (r) { if (r.ok) enter(r.sess); else if (sess) load(); else { show('login'); if (r.error !== 'auth') toast(errText(r)); } }); return; }
+    if (br) { history.replaceState(null, '', location.pathname + location.search); show('boot'); call({ kind: 'pl_brl', br: br[1] }).then(function (r) { if (r.ok) { if (sess) call({ kind: 'pl_out', sess: sess }); enter(r.sess); } else if (sess) load(); else show('login'); }); return; }
+    if (sess) load(); else { show('login'); if (/ql=/.test(location.hash)) toast(t.qaNeed); }
+  }
   /* ── сессия ── */
   function enter(s, msg) { sess = s; store('pl_sess', s); BX = null; RS = null; load(msg); }
   function load(msg) {
@@ -1189,6 +1230,8 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       if (!r.ok) { if (r.error === 'auth') { sess = null; store('pl_sess', null); } show('login'); if (r.error !== 'auth') toast(errText(r)); return; }
       ME = r; window.__meT = Date.now(); if (r.lang && r.lang !== L && T[r.lang]) { L = r.lang; store('pl_lang', L); }
       show('cab'); $('#tabs button[data-p="links"]').click(); apply(); qlFromHash(); if (msg) toast(msg);
+      if (r.goff && !document.documentElement.classList.contains('inTg')) $('#ovG').classList.add('on');
+      if (GOC) { var gc = GOC; GOC = ''; if (!TGI) history.replaceState(null, '', location.pathname + location.hash); resFor(gc === 'all' ? '' : gc); }
       if (!r.name && r.mail && !r.tg && !(r.g && r.g.em)) { try { if (!sessionStorage.getItem('pl_nmAsk')) { sessionStorage.setItem('pl_nmAsk', '1'); $('#nmAsk').value = ''; $('#nmAskErr').textContent = ''; $('#ovNm').classList.add('on'); setTimeout(function () { $('#nmAsk').focus(); }, 50); } } catch (e) {} }
       var hw = location.hash.match(/new=([a-z0-9]+)/); if (hw && W.some(function (w) { return w[0] === hw[1]; })) { history.replaceState(null, '', location.pathname); newFor(hw[1]); }
     });
@@ -1204,7 +1247,6 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     $('#meNm').textContent = nm;
     $('#noDest').classList.add('hide');
     $('#tabRes').classList.remove('hide');
-    var al = allowed();
     store('pl_me', JSON.stringify({ n: nm, i: $('#meAv').textContent }));
     $('#mmN').textContent = nm; $('#mmM').textContent = (ME.mail && ME.mail !== nm) ? ME.mail : (ME.tgu && '@' + ME.tgu !== nm ? '@' + ME.tgu : '');
     $('#linksSub').textContent = tf('linksSub', { n: ME.links.length, o: ME.links.filter(function (l) { return l.open; }).length });
@@ -1215,8 +1257,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         '<div class="urlRow"><span>' + esc(l.url.replace(/^https?:\/\//, '')) + '</span><button class="ib" data-a="copy" data-i="' + i + '" title="' + esc(stripE(t.copy)) + '">' + I('copy') + '</button><button class="ib" data-a="qr" data-i="' + i + '" title="QR">' + I('qr') + '</button></div>' +
         '<div class="stats"><div>' + esc(t.today) + '<b>' + l.today + '</b></div><div>' + esc(t.total) + '<b>' + l.total + '</b></div></div>' +
         '<button class="resB" data-a="res" data-i="' + i + '">' + I('chart') + esc(t.resBtn) + (resN(l) ? '<span class="n">' + resN(l) + '</span>' : '') + '</button>' +
-        '<div class="dst" style="margin-top:10px"><span class="muted">' + esc(t.dWhere) + '</span>' + [1].concat(GCID || (ME.g && ME.g.on) || DEMO ? [4] : []).map(function (b) { var can = al & b, on = l.d & b;
-          return '<button data-a="dt" data-b="' + b + '" data-i="' + i + '" class="' + (on ? 'on' : '') + (can ? '' : ' off') + '" title="' + esc(can ? '' : b === 1 ? t.dNeedTg : b === 2 ? t.dNeedBox : t.dNeedG) + '">' + (b === 4 ? GG : I(b === 1 ? 'send' : 'inbox')) + esc(stripE(b === 1 ? t.dTg : b === 2 ? t.dBox : t.dG)) + '</button>'; }).join('') + '<span class="dsth">' + esc(t.dHint) + '</span></div>' +
+        '<div class="kz1">' + I('lock') + '<span>' + esc(t.kz1) + '</span></div>' +
         (l.m >= 2 ? '<button class="b green scanB" data-a="scan" data-i="' + i + '">' + I('scan') + esc(stripE(t.scanBtn)) + '</button>' : '') +
         '<div class="foot"><button class="sw' + (l.open ? ' on' : '') + '" data-a="tog" data-i="' + i + '"><span class="k"></span><span>' + esc(l.open ? t.opened : t.closedS) + '</span></button><span class="sp"></span><button class="ib red" data-a="del" data-i="' + i + '" title="' + esc(t.del) + '">' + I('trash') + '</button></div></div>';
     }).join('') : '<div class="card empty">' + esc(t.empty) + '</div>';
@@ -1230,27 +1271,12 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         if (a === 'mode') modeShow(l.m);
         if (a === 'res') resFor(l.c);
         if (a === 'tog') { b.disabled = true; call({ kind: 'pl_ltog', c: l.c }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l)] = r.link; drawCab(); toast(r.link.open ? t.isOpen : t.isClosed); } else { b.disabled = false; toast(errText(r)); } }); }
-        if (a === 'dt') { var bt = +b.getAttribute('data-b');
-          if (bt === 4 && !(allowed() & 4)) { gAsk(function () { var l2 = ME.links.filter(function (x) { return x.c === l.c; })[0]; if (l2) call({ kind: 'pl_dest', c: l2.c, d: l2.d | 4 }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l2)] = r.link; drawCab(); } }); }); return; }
-          if (!(allowed() & bt)) { toast(bt === 1 ? t.dNeedTg : t.dNeedBox); return; }
-          var nd = (l.d ^ bt) & allowed();
-          b.disabled = true; call({ kind: 'pl_dest', c: l.c, d: nd }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l)] = r.link; ME.dl = nd; drawCab(); toast(t.saved); } else { b.disabled = false; toast(errText(r)); } }); }
         if (a === 'del') ask(t.delQ + ' «' + l.name + '»?', t.delP, t.del, function () { call({ kind: 'pl_ldel', c: l.c }).then(function (r) { if (r.ok) { ME.links.splice(ME.links.indexOf(l), 1); drawCab(); toast(t.deleted); } else toast(errText(r)); }); });
       };
     });
     $('#nmIn').value = ME.name || '';
     $('#tgInfo').innerHTML = ME.tg ? '<span class="ok">' + t.tgYes + '</span>' + (ME.tgu ? ' — @' + esc(ME.tgu) : '') : esc(t.tgNoL);
     $('#tgLinkB').classList.toggle('hide', !!ME.tg);
-    var g = ME.g || {}, gon = !!g.on;
-    $('#gAcc').classList.toggle('hide', !GCID && !gon);
-    $('#gWarn').classList.toggle('hide', !(gon && g.x));
-    $('#gInfo').innerHTML = gon ? (g.x ? '<span style="color:#b42318;font-weight:700">' + esc(t.gBroken) + '</span>' : '<span class="gok">✓ ' + esc(t.gOn) + '</span>' + (g.em ? ' — ' + esc(g.em) : '')) : esc(t.gWhat);
-    $('#gSafe2').innerHTML = '<div class="gsafe"><span>🔒</span><span>' + t.gSafe + '</span></div>';
-    $('#gActs').innerHTML = gon ? (g.x ? '<button class="b" id="gRe">' + esc(t.gReB) + '</button>' : (g.fd ? '<a class="b sec" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/' + encodeURIComponent(g.fd) + '">' + esc(t.gFolder) + '</a>' : '')) + '<button class="b sec" id="gOffB">' + esc(t.gOffB) + '</button>'
-      : '<button class="b" id="gOnB">' + GG + '<span>' + esc(t.gConnB) + '</span></button>';
-    if ($('#gOnB')) $('#gOnB').onclick = function () { gAsk(); };
-    if ($('#gRe')) $('#gRe').onclick = function () { gConnect(); };
-    if ($('#gOffB')) $('#gOffB').onclick = function () { ask(t.gOffQ, t.gOffP, t.gOffB, function () { call({ kind: 'pl_goff' }).then(function (r) { if (r.ok) { ME = r; drawCab(); toast(t.saved); } else toast(errText(r)); }); }); };
     $('#mlInfo').innerHTML = (ME.mail ? '<span class="ok">✓</span> ' + esc(ME.mail) + ' · ' + (ME.pw ? t.pwSet : t.pwNone) : esc(t.mlNo)) + (ME.pw ? '' : '<br>' + esc(t.pwBoxHint));
     $('#mlActs').innerHTML = '<button class="b sec" id="aPw">' + (ME.pw ? t.chPw : t.setPw) + '</button>' + (ME.pw ? '<button class="b sec" id="aRc">' + t.newRc + '</button>' : '');
     $('#aPw').onclick = ME.pw ? pwOpen : setOpen;
@@ -1264,17 +1290,17 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     $$('#scanList [data-sc]').forEach(function (b) { b.onclick = function () { var c = b.getAttribute('data-sc'); scanOpen(ME.links.filter(function (l) { return l.c === c; })[0]); }; });
   }
   var MD = {
-    ru: { 0: ['Домашняя работа, подготовка', 'Ученик открывает ссылку с любого устройства — телефона, планшета или компьютера — и сдаёт работу. Результат сразу приходит вам.', ['Открывает ссылку на любом устройстве, выбирает язык и пишет имя.', 'Выполняет задания — у каждого свои числа.', 'В конце видит свои баллы и верные ответы. Результат уже у вас.']],
-      1: ['ФО на уроке', 'Работу можно выполнить только на телефоне или планшете — с компьютера она не откроется.', ['Открывает ссылку на телефоне или планшете.', 'Выполняет задания — у каждого свои числа.', 'В конце видит свои баллы. Результат уже у вас.']],
-      3: ['ФО на уроке · самая надёжная', 'В конце ученик показывает вам QR-код, вы сканируете его телефоном или камерой ноутбука, ученик нажимает число с вашего экрана — только тогда результат засчитывается. Если работу делал посторонний человек, результат не придёт.', ['Открывает ссылку на телефоне или планшете.', 'Выполняет задания — у каждого свои числа.', 'На экране появляется QR-код: ученик подходит к вам, вы сканируете, он нажимает число с вашего экрана. Только после этого он видит баллы, а результат засчитан.']],
+    ru: { 0: ['Домашняя работа, подготовка', 'Ученик открывает ссылку с любого устройства — телефона, планшета или компьютера — и сдаёт работу. Результат сразу появится в вашем кабинете.', ['Открывает ссылку на любом устройстве, выбирает язык и пишет имя.', 'Выполняет задания — у каждого свои числа.', 'В конце видит свои баллы и верные ответы. Результат уже в вашем кабинете.']],
+      1: ['ФО на уроке', 'Работу можно выполнить только на телефоне или планшете — с компьютера она не откроется.', ['Открывает ссылку на телефоне или планшете.', 'Выполняет задания — у каждого свои числа.', 'В конце видит свои баллы. Результат уже в вашем кабинете.']],
+      3: ['ФО на уроке · самая надёжная', 'В конце ученик показывает вам QR-код, вы сканируете его телефоном или камерой ноутбука, ученик нажимает число с вашего экрана — только тогда результат засчитывается. Если работу делал посторонний человек, результат не засчитается.', ['Открывает ссылку на телефоне или планшете.', 'Выполняет задания — у каждого свои числа.', 'На экране появляется QR-код: ученик подходит к вам, вы сканируете, он нажимает число с вашего экрана. Только после этого он видит баллы, а результат засчитан.']],
       what: 'Что увидит ученик?', how: 'Как это работает' },
-    kz: { 0: ['Үй жұмысы, дайындық', 'Оқушы сілтемені кез келген құрылғыдан — телефон, планшет не компьютерден ашып, жұмысты тапсырады. Нәтиже сізге бірден келеді.', ['Сілтемені кез келген құрылғыда ашып, тілді таңдап, атын жазады.', 'Тапсырмаларды орындайды — әркімде өз сандары.', 'Соңында ұпайлары мен дұрыс жауаптарды көреді. Нәтиже сізде.']],
-      1: ['Сабақтағы ҚБ', 'Жұмысты тек телефонда немесе планшетте орындауға болады — компьютерде ашылмайды.', ['Сілтемені телефонда немесе планшетте ашады.', 'Тапсырмаларды орындайды — әркімде өз сандары.', 'Соңында ұпайларын көреді. Нәтиже сізде.']],
-      3: ['Сабақтағы ҚБ · ең сенімді', 'Соңында оқушы сізге QR кодты көрсетеді, сіз оны телефонмен не ноутбук камерасымен сканерлейсіз, оқушы сіздің экраныңыздағы санды басады — тек сонда нәтиже есептеледі. Жұмысты бөгде адам орындаса, нәтиже келмейді.', ['Сілтемені телефонда немесе планшетте ашады.', 'Тапсырмаларды орындайды — әркімде өз сандары.', 'Экранда QR код шығады: оқушы сізге келеді, сіз сканерлейсіз, ол сіздің экраныңыздағы санды басады. Содан кейін ғана ұпайын көреді, нәтиже есептеледі.']],
+    kz: { 0: ['Үй жұмысы, дайындық', 'Оқушы сілтемені кез келген құрылғыдан — телефон, планшет не компьютерден ашып, жұмысты тапсырады. Нәтиже бірден кабинетіңізде пайда болады.', ['Сілтемені кез келген құрылғыда ашып, тілді таңдап, атын жазады.', 'Тапсырмаларды орындайды — әркімде өз сандары.', 'Соңында ұпайлары мен дұрыс жауаптарды көреді. Нәтиже кабинетіңізде.']],
+      1: ['Сабақтағы ҚБ', 'Жұмысты тек телефонда немесе планшетте орындауға болады — компьютерде ашылмайды.', ['Сілтемені телефонда немесе планшетте ашады.', 'Тапсырмаларды орындайды — әркімде өз сандары.', 'Соңында ұпайларын көреді. Нәтиже кабинетіңізде.']],
+      3: ['Сабақтағы ҚБ · ең сенімді', 'Соңында оқушы сізге QR кодты көрсетеді, сіз оны телефонмен не ноутбук камерасымен сканерлейсіз, оқушы сіздің экраныңыздағы санды басады — тек сонда нәтиже есептеледі. Жұмысты бөгде адам орындаса, нәтиже есептелмейді.', ['Сілтемені телефонда немесе планшетте ашады.', 'Тапсырмаларды орындайды — әркімде өз сандары.', 'Экранда QR код шығады: оқушы сізге келеді, сіз сканерлейсіз, ол сіздің экраныңыздағы санды басады. Содан кейін ғана ұпайын көреді, нәтиже есептеледі.']],
       what: 'Оқушы не көреді?', how: 'Бұл қалай жұмыс істейді' },
-    en: { 0: ['Homework, practice', 'Students open the link on any device — phone, tablet or computer — and submit. The result comes to you right away.', ['Opens the link on any device, picks a language and types their name.', 'Does the tasks — everyone gets their own numbers.', 'Sees their score and the correct answers. You already have the result.']],
-      1: ['In-class assessment', 'The activity can be done only on a phone or tablet — it won’t open on a computer.', ['Opens the link on a phone or tablet.', 'Does the tasks — everyone gets their own numbers.', 'Sees their score. You already have the result.']],
-      3: ['In-class assessment · most secure', 'At the end the student shows you a QR code, you scan it with your phone or laptop camera, the student taps the number on your screen — only then does the result count. If someone else did the work, no result arrives.', ['Opens the link on a phone or tablet.', 'Does the tasks — everyone gets their own numbers.', 'A QR code appears: the student comes to you, you scan it, they tap the number on your screen. Only then do they see the score and the result counts.']],
+    en: { 0: ['Homework, practice', 'Students open the link on any device — phone, tablet or computer — and submit. The result appears in your account right away.', ['Opens the link on any device, picks a language and types their name.', 'Does the tasks — everyone gets their own numbers.', 'Sees their score and the correct answers. The result is already in your account.']],
+      1: ['In-class assessment', 'The activity can be done only on a phone or tablet — it won’t open on a computer.', ['Opens the link on a phone or tablet.', 'Does the tasks — everyone gets their own numbers.', 'Sees their score. The result is already in your account.']],
+      3: ['In-class assessment · most secure', 'At the end the student shows you a QR code, you scan it with your phone or laptop camera, the student taps the number on your screen — only then does the result count. If someone else did the work, the result does not count.', ['Opens the link on a phone or tablet.', 'Does the tasks — everyone gets their own numbers.', 'A QR code appears: the student comes to you, you scan it, they tap the number on your screen. Only then do they see the score and the result counts.']],
       what: 'What will students see?', how: 'How it works' }
   };
   var MANI = {
@@ -1290,8 +1316,6 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   }
   function modeShow(m) { var d = mode(m); $('#nTitle').textContent = d[1]; $('#nSteps').textContent = MD[L].how; $('#nBody').innerHTML = '<div class="mgrid one">' + modeCard(m, false) + '</div>'; $('#nBody details').open = true; $('#ovNew').classList.add('on'); }
   function newFor(w) { nw = { g: wk(w)[2], w: w }; $('#nTitle').textContent = stripE(t.newLink); step(2); $('#ovNew').classList.add('on'); }
-  function allowed() { return (ME && ME.tg ? 1 : 0) | (ME && ME.g && ME.g.on ? 4 : 0); }
-  function nbits(d) { return (d & 1) + (d >> 1 & 1) + (d >> 2 & 1); }
   /* задать почту и пароль (учитель из Telegram или вошедший кодом) → ящик */
   function setOpen() {
     $('#spMail').value = ME.mail || ''; $('#spMail').readOnly = !!ME.mail; $('#spPw').value = ''; $('#spErr').textContent = ''; $('#ovSet').classList.add('on');
@@ -1388,15 +1412,14 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       $$('#nBody [data-w]').forEach(function (x) { x.onclick = function () { nw.w = x.getAttribute('data-w'); step(2); }; }); $('#nBack').onclick = function () { step(0); }; }
     if (k === 2) { b.innerHTML = '<div class="mgrid">' + [0, 1, 3].map(function (m) { return modeCard(m, true); }).join('') + '</div><div class="row"><button class="b sec" id="nBack">' + t.back + '</button></div>';
       $$('#nBody [data-m]').forEach(function (x) { x.onclick = function () { nw.m = +x.getAttribute('data-m'); step(3); }; }); $('#nBack').onclick = function () { step(1); }; }
-    if (k === 3) { var al = allowed(), d0 = (ME.dl & al) || al;
+    if (k === 3) {
       b.innerHTML = '<label class="muted" style="font-size:14.5px">' + esc(t.nameQ) + '</label><input class="t" id="nName" maxlength="30" style="margin-top:6px">' +
-        (al ? '<div class="muted" style="font-size:14px;margin-top:12px;font-weight:600">' + esc(t.dWhere) + '</div>' + [1, 4].filter(function (x) { return al & x; }).map(function (x) { return '<label class="chk" style="margin-top:6px"><input type="checkbox" data-nd="' + x + '"' + (d0 & x ? ' checked' : '') + '><span>' + esc(x === 1 ? t.dTg : x === 2 ? t.dBox : '📊 ' + t.dG) + '</span></label>'; }).join('') : '') +
+        '<div class="muted" style="font-size:14px;margin-top:8px">' + esc(t.nmHint) + '</div>' +
         '<div class="err" id="nErr"></div><div class="row"><button class="b sec" id="nBack">' + t.back + '</button><button class="b" id="nGo">' + t.create + '</button></div>';
       $('#nName').focus(); $('#nBack').onclick = function () { step(2); }; $('#nName').onkeydown = function (e) { if (e.key === 'Enter') $('#nGo').click(); };
       $('#nGo').onclick = function () { var v = $('#nName').value.trim(); if (!v) { $('#nName').focus(); return; }
-        var dd = al ? $$('#nBody [data-nd]').reduce(function (s2, x) { return s2 | (x.checked ? +x.getAttribute('data-nd') : 0); }, 0) : al;
         var g = this; g.disabled = true;
-        call({ kind: 'pl_lnew', w: nw.w, m: nw.m, name: v, d: dd }).then(function (r) { g.disabled = false; if (!r.ok) { $('#nErr').textContent = errText(r); return; } ME.links.unshift(r.link); ME.dl = r.link.d; drawCab(); done(r.link); }); }; }
+        call({ kind: 'pl_lnew', w: nw.w, m: nw.m, name: v, d: 0 }).then(function (r) { g.disabled = false; if (!r.ok) { $('#nErr').textContent = errText(r); return; } ME.links.unshift(r.link); drawCab(); done(r.link); }); }; }
   }
   function done(l) {
     $('#nTitle').textContent = t.ready; var d = mode(l.m); $('#nSteps').innerHTML = esc(l.name) + ' · ' + esc(wt(l.w)) + ' · ' + d[0] + ' ' + esc(d[1]);
@@ -1410,6 +1433,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   function scKey() { return 'pl_scan_' + SC.l.c; }
   function scSave() { if (SC.rows.length) store(scKey(), JSON.stringify(SC.rows)); else store(scKey(), null); }
   function scanOpen(l) {
+    if (TGI) { location.href = 'fo-scan.html?b=1&l=' + (L === 'kz' ? 'kz' : 'ru') + location.hash; return; }
     SC.on = true; SC.l = l; SC.busy = false; SC.pid = null; SC.rows = [];
     try { SC.rows = JSON.parse(store(scKey()) || '[]') || []; } catch (e) { SC.rows = []; }
     $('#scRest').classList.toggle('hide', !SC.rows.length); $('#scRest').textContent = tf('scRest', { n: SC.rows.length });
@@ -1417,16 +1441,14 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     status('aim'); drawScan(); camStart();
   }
   function scanClose() {
-    if (SC.rows.length && !SC.saved && !confirm(t.scSaveQ)) return;
-    SC.on = false; camStop(); $('#scan').classList.remove('on'); document.body.style.overflow = ''; clearTimeout(SC.wt);
+    SC.on = false; camStop(); RS = null; $('#scan').classList.remove('on'); document.body.style.overflow = ''; clearTimeout(SC.wt);
   }
   $('#scClose').onclick = scanClose;
   function drawScan() {
     $('#scTitle').textContent = SC.l.name + ' · ' + wt(SC.l.w); $('#scN').textContent = SC.rows.length;
     $('#scRows').innerHTML = SC.rows.map(function (r, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(r.fio) + '</td><td>' + esc(r.cls) + '</td><td class="s">' + r.score + '/' + r.max + '</td><td>' + esc(r.time) + '</td></tr>'; }).reverse().join('');
     $('#scEmpty').classList.toggle('hide', SC.rows.length > 0);
-    $('#scXl').disabled = $('#scMail').disabled = $('#scClear').disabled = !SC.rows.length;
-    $('#scMail').classList.toggle('hide', !(ME && ME.mail));
+    $('#scXl').disabled = $('#scClear').disabled = !SC.rows.length;
     $('#demoScan').classList.toggle('hide', !DEMO);
   }
   function status(k, o) {
@@ -1467,14 +1489,6 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   }
   $('#scClear').onclick = function () { ask(t.clear.replace(/^\S+ /, '') + '?', t.scClearQ, t.clear.replace(/^\S+ /, ''), function () { SC.rows = []; scSave(); $('#scRest').classList.add('hide'); drawScan(); }); };
   $('#scXl').onclick = function () { save(xlsxBlob([{ name: SC.l.name, rows: scSheet() }]), scFile()); SC.saved = true; };
-  $('#scMail').onclick = function () {
-    var b = this; b.disabled = true;
-    blobB64(xlsxBlob([{ name: SC.l.name, rows: scSheet() }])).then(function (b64) {
-      var tab = { w: wt(SC.l.w), g: [{ n: (SC.rows[0] ? SC.rows[0].date : '') + ' · ' + SC.l.name, r: SC.rows.map(function (x) { var f = String(x.fio || '').trim().split(/\s+/); return [f[0] || '', f.slice(1).join(' '), x.cls, x.score, '']; }) }] };
-      return call({ kind: 'pl_mailres', c: SC.l.c, file: scFile(), b64: b64, n: SC.rows.length, l: L, tab: tab }).then(function (r) {
-        b.disabled = false; if (r.ok) { SC.saved = true; toast(tf('scMailed', { m: ME.mail })); } else toast(errText(r)); });
-    });
-  };
   function scFile() { var d = new Date(), p = function (v) { return (v < 10 ? '0' : '') + v; }; return ('PhysicsLab ' + SC.l.name + ' ' + wt(SC.l.w).slice(0, 40) + ' ' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())).replace(/[\\\/:*?"<>|]+/g, ' ').replace(/\s+/g, ' ').trim() + '.xlsx'; }
   function scSheet() {
     var nT = 0; SC.rows.forEach(function (r) { nT = Math.max(nT, (r.tasks || []).length); });
@@ -1531,7 +1545,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     call({ kind: 'pl_res2' }).then(function (r) {
       if (!r.ok) throw r;
       var f = RS && RS.f, op = RS ? RS.open : null;
-      RS = { items: r.items || [], sel: {}, open: op || {}, det: {}, f: f || '', locked: r.locked || 0 };
+      RS = { items: r.items || [], sel: {}, open: op || {}, det: {}, f: f || '', locked: r.locked || 0, fk: r.fk || [] };
       drawRes();
     }).catch(function (e) {
       resMsg(esc(errText(e && e.error ? e : 'net')) + '<div class="row" style="justify-content:center"><button class="b sec" id="resRe" style="flex:0 0 auto">' + esc(t.resRefresh) + '</button></div>'); $('#resRe').onclick = function () { resOpen(true); };
@@ -1569,10 +1583,13 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     if (RS.f && gs.length) gs.forEach(function (g) { if (RS.open[g.key] === undefined) RS.open[g.key] = 1; });
     else if (!RS.f && gs.length && !Object.keys(RS.open).length) RS.open[gs[0].key] = 1;
     var lnk = RS.f ? (ME.links.filter(function (l) { return l.c === RS.f; })[0] || { name: (gs[0] || {}).ln || RS.f }) : null;
-    var h = '<div class="resTop"><button class="b sec" id="resRe">' + I('refresh') + esc(stripE(t.resRefresh)) + '</button><button class="b red" id="resDel"' + (nSel ? '' : ' disabled') + '>' + I('trash') + esc(stripE(t.resDelSel)) + (nSel ? ' (' + nSel + ')' : '') + '</button></div>' +
+    var h = '<div class="resTop"><button class="b sec brB" id="brB">🌐 ' + esc(t.brB) + '</button><button class="b sec" id="resRe">' + I('refresh') + esc(stripE(t.resRefresh)) + '</button><button class="b red" id="resDel"' + (nSel ? '' : ' disabled') + '>' + I('trash') + esc(stripE(t.resDelSel)) + (nSel ? ' (' + nSel + ')' : '') + '</button></div>' +
       (lnk ? '<div class="rfl">' + I('link') + '<span>' + esc(tf('resOnly', { n: lnk.name })) + '</span><button id="resAllB">' + esc(t.resAll) + '</button></div>' : '') +
       '<p class="muted small" style="margin:0 0 12px">' + esc(t.resNote) + '</p>' +
       (RS.locked && ME.box ? '<div class="note" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 260px">' + esc(tf('resLocked', { n: RS.locked })) + '</span><button class="b" id="migB" style="flex:0 0 auto">' + esc(t.resOpenOld) + '</button></div>' : '');
+    var fk = RS.f ? RS.fk.filter(function (x) { return x.c === RS.f; }) : RS.fk;
+    if (fk.length) h += '<details class="fkb"' + (RS.fo ? ' open' : '') + '><summary>⚠️ ' + esc(t.fkH) + ': ' + fk.length + '</summary><p>' + esc(t.fkP) + '</p><ul>' + fk.map(function (x) {
+      return '<li><b>' + esc((x.fam + ' ' + x.nam).trim()) + (x.cls ? ', ' + esc(x.cls) : '') + '</b><small>' + esc(x.ln) + ' · ' + esc(wt(x.w)) + ' · ' + dstr(x.ts) + ' ' + hm(x.ts) + ' · ' + esc(x.dv) + '</small></li>'; }).join('') + '</ul>' + (RS.f ? '' : '<button class="b sec" id="fkDel" style="margin-top:10px">' + I('trash') + esc(t.fkD) + '</button>') + '</details>';
     if (!gs.length) h += '<div class="card empty">' + esc(RS.f ? t.resNone1 : t.resEmpty) + '</div>';
     gs.forEach(function (g, gi) {
       var wd = wk(g.w), avg = g.items.reduce(function (s2, d) { return s2 + (+d.sc || 0); }, 0) / g.items.length;
@@ -1582,7 +1599,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         '<span class="t2">' + wd[1] + ' ' + esc(wt(g.w)) + ' · ' + esc(g.day) + '</span></summary>';
       if (RS.open[g.key]) {
         h += '<div class="bd"><div class="tb"><label><input type="checkbox" data-ga="' + gi + '"' + (allSel ? ' checked' : '') + '>' + esc(t.resSelAll) + '</label>' +
-          '<button class="b sec" data-x="xl" data-g="' + gi + '">' + I('dl') + esc(stripE(t.xl)) + '</button>' + (ME.mail ? '<button class="b sec" data-x="ml" data-g="' + gi + '">' + I('mail') + esc(stripE(t.toMail)) + '</button>' : '') + '</div>' +
+          '<button class="b sec" data-x="xl" data-g="' + gi + '">' + I('dl') + esc(stripE(t.xl)) + '</button>' + '</div>' +
           '<table class="rt2"><thead><tr><th></th><th class="hn">№</th><th>' + esc(t.cFam) + '</th><th>' + esc(t.cNam) + '</th><th>' + esc(t.cCls) + '</th><th>' + esc(t.cScore) + '</th><th>' + esc(t.cLeave) + '</th><th class="hm">' + esc(t.cTime) + '</th></tr></thead><tbody>' +
           g.items.map(function (d, i) {
             var op = RS.det[d.id];
@@ -1596,6 +1613,9 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       h += '</details>';
     });
     $('#resBox').innerHTML = h;
+    if ($('#resBox .fkb')) $('#resBox .fkb').ontoggle = function () { RS.fo = this.open; };
+    if ($('#brB')) $('#brB').onclick = function () { openBr(RS.f || 'all'); };
+    if ($('#fkDel')) $('#fkDel').onclick = function () { call({ kind: 'pl_fkdel' }).then(function (r) { if (!r.ok) { toast(errText(r)); return; } RS.fk = []; drawRes(); }); };
     $('#resRe').onclick = function () { resOpen(true); };
     if ($('#migB')) $('#migB').onclick = function () { resMigrate(this); };
     if ($('#resAllB')) $('#resAllB').onclick = function () { RS.f = ''; RS.open = {}; drawRes(); };
@@ -1611,10 +1631,9 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     $$('#resBox [data-ga]').forEach(function (c) { c.onchange = function () { gs[+c.getAttribute('data-ga')].items.forEach(function (d) { if (c.checked) RS.sel[d.id] = 1; else delete RS.sel[d.id]; }); drawRes(); }; });
     $$('#resBox tr.rr').forEach(function (tr) { tr.onclick = function () { var id = tr.getAttribute('data-d'); if (RS.det[id]) delete RS.det[id]; else RS.det[id] = 1; drawRes(); }; });
     $$('#resBox [data-x]').forEach(function (b) { b.onclick = function () {
+      if (TGI) { openBr(gs[+b.getAttribute('data-g')].c || 'all'); return; }      /* внутри Telegram файлы не скачиваются — откроется браузер */
       var g = gs[+b.getAttribute('data-g')], w = { w: g.w, gs: [g] }, blob = xlsxBlob(resSheets(w)), name = resFile(w).replace(/\.xlsx$/, ' ' + g.ln.replace(/[\\\/:*?"<>|]+/g, ' ') + '.xlsx');
-      if (b.getAttribute('data-x') === 'xl') { save(blob, name); return; }
-      var tab = { w: wt(g.w), g: [{ n: g.name, r: g.items.map(function (d) { return [d.fam, d.nam, d.cls, d.sc, d.bl || 0]; }) }] };
-      b.disabled = true; blobB64(blob).then(function (b64) { return call({ kind: 'pl_mailres', file: name, b64: b64, n: 1, l: L, tab: tab }); }).then(function (r) { b.disabled = false; toast(r.ok ? tf('scMailed', { m: r.mail || ME.mail }) : errText(r)); }); }; });
+      save(blob, name); }; });
   }
   function resShow(d) {
     if (!d) return;
@@ -1713,7 +1732,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   };
   /* ── старт ── */
   apply();
-  if (sess) load(); else { show('login'); if (/ql=/.test(location.hash)) toast(t.qaNeed); }
+  start();
 })();
 </script>
 </body>

@@ -28,7 +28,7 @@ h1{font-size:21px;margin:0 0 6px}
 (function(){
 const W=window.Telegram&&Telegram.WebApp;
 const P=new URLSearchParams(location.search);
-const SU=P.get('s')||'';
+const SU='https://api.physicslab.science/exec';   // всегда свой сервер в Казахстане, даже если кнопка из старого сообщения
 let L=P.get('l')==='kz'?'kz':'ru';
 const TX={
  sub:{ru:'Наведите камеру на QR-код на экране ученика. На вашем экране появится число — ученик нажимает его у себя.',kz:'Камераны оқушы экранындағы QR кодқа бағыттаңыз. Сіздің экраныңызда сан шығады — оқушы оны өз телефонында басады.'},
@@ -37,14 +37,14 @@ const TX={
  hint:{ru:'Наведите на QR-код ученика',kz:'Оқушының QR кодына бағыттаңыз'},
  chk:{ru:'Проверка…',kz:'Тексерілуде…'},
  wait:{ru:'Ученик должен нажать это число',kz:'Оқушы осы санды басуы керек'},
- done:{ru:'✓ Подтверждено. Результат отправлен вам.',kz:'✓ Расталды. Нәтиже сізге жіберілді.'},
+ done:{ru:'✓ Подтверждено. Результат в вашем кабинете.',kz:'✓ Расталды. Нәтиже кабинетіңізде.'},
  already:{ru:'✓ Эта работа уже подтверждена.',kz:'✓ Бұл жұмыс расталып қойған.'},
  bad:{ru:'✗ Ученик нажал неверное число. Отсканируйте ещё раз.',kz:'✗ Оқушы қате санды басты. Қайта сканерлеңіз.'},
  old:{ru:'QR-код устарел. Отсканируйте ещё раз.',kz:'QR код ескірді. Қайта сканерлеңіз.'},
  foreign:{ru:'Это работа по чужой ссылке — подтвердить может только её учитель.',kz:'Бұл басқа мұғалімнің сілтемесі — оны тек сол мұғалім растай алады.'},
  gone:{ru:'Работа не найдена: прошло больше 6 часов или ученик начал заново.',kz:'Жұмыс табылмады: 6 сағаттан көп уақыт өтті немесе оқушы қайта бастады.'},
  sig:{ru:'Неверный QR-код.',kz:'QR код жарамсыз.'},
- auth:{ru:'Откройте сканер из бота @ZahAleNik_bot в Telegram на телефоне.',kz:'Сканерді телефондағы Telegram-да @ZahAleNik_bot ботынан ашыңыз.'},
+ auth:{ru:'Откройте сканер кнопкой «📷 Сканер» в боте @PhysicsLabot в Telegram на телефоне.',kz:'Сканерді телефондағы Telegram-да @PhysicsLabot ботындағы «📷 Сканер» батырмасымен ашыңыз.'},
  net:{ru:'Нет связи. Проверьте интернет и отсканируйте ещё раз.',kz:'Байланыс жоқ. Интернетті тексеріп, қайта сканерлеңіз.'},
  upd:{ru:'Обновите Telegram: в этой версии нет сканера.',kz:'Telegram-ды жаңартыңыз: бұл нұсқада сканер жоқ.'},
  err:{ru:'Ошибка. Отсканируйте ещё раз.',kz:'Қате. Қайта сканерлеңіз.'}
@@ -74,8 +74,7 @@ function scan(){stop();
   if(!W.showScanQrPopup||(W.isVersionAtLeast&&!W.isVersionAtLeast('6.4'))){show('','',T('upd'),'bad');return;}
   W.showScanQrPopup({text:T('hint')},txt=>{if(!/^ZS[a-z0-9]{10}\./.test(String(txt||'')))return false;if(!busy)handle(String(txt));return true;});}
 $('go').onclick=scan;
-if(!/^https:\/\/(api\.physicslab\.science|script\.google\.com\/macros\/s\/[\w-]+)\/exec$/.test(SU)){texts();show('','',T('auth'),'bad');$('go').style.display='none';return;}
-if(W){try{W.ready();W.expand();}catch(e){}}
+if(W){try{W.ready();W.expand();if(P.get('b')){W.BackButton.show();W.BackButton.onClick(()=>history.back());}}catch(e){}}
 texts();
 if(!INIT){show('','',T('auth'),'bad');return;}
 if(!P.get('l'))post({kind:'qhi'}).then(j=>{if(j.lang==='kz'||j.lang==='ru'){L=j.lang;texts();}}).catch(()=>{});
