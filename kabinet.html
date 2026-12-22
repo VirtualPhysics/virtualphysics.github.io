@@ -1629,7 +1629,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
           if (!r.ok) { toast(errText(r)); return; }
           RS.items = RS.items.filter(function (d) { return !RS.sel[d.id]; }); RS.sel = {}; drawRes(); toast(tf('resDeleted', { n: r.n })); }); });
     };
-    $$('#resBox details.rs').forEach(function (el) { el.querySelector('summary').onclick = function (e) { e.preventDefault(); var k = el.getAttribute('data-k'); if (RS.open[k]) delete RS.open[k]; else RS.open[k] = 1; drawRes(); }; });
+    $$('#resBox details.rs').forEach(function (el) { el.querySelector('summary').onclick = function (e) { e.preventDefault(); var k = el.getAttribute('data-k'); RS.open[k] = RS.open[k] ? 0 : 1; drawRes(); }; });
     $$('#resBox [data-s]').forEach(function (c) { c.onclick = function (e) { e.stopPropagation(); }; c.onchange = function () { var id = c.getAttribute('data-s'); if (c.checked) RS.sel[id] = 1; else delete RS.sel[id]; drawRes(); }; });
     $$('#resBox [data-ga]').forEach(function (c) { c.onchange = function () { gs[+c.getAttribute('data-ga')].items.forEach(function (d) { if (c.checked) RS.sel[d.id] = 1; else delete RS.sel[d.id]; }); drawRes(); }; });
     $$('#resBox tr.rr').forEach(function (tr) { tr.onclick = function () { var id = tr.getAttribute('data-d'); if (RS.det[id]) delete RS.det[id]; else RS.det[id] = 1; drawRes(); }; });
