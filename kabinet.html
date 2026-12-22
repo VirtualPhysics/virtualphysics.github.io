@@ -421,6 +421,7 @@ h1,.ph h1{letter-spacing:-.03em;font-weight:700}
 .fkb li small{display:block;color:#836a35;font-size:13px}.fkb p{margin:8px 0 10px;font-size:14px}
 input.t,select.t,textarea{color:#1c2430}
 .inTg header{display:none}
+.xlT{display:none}.inTg .xlT{display:block;text-align:right;font-size:13px;color:#5f6b7d;margin:4px 6px 0}
 .brB{display:none}.inTg .brB{display:inline-flex}
 </style>
 </head>
@@ -949,22 +950,22 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       stH: 'Результаты хранятся в Казахстане', stP: 'Фамилии, баллы и ответы учеников находятся на сервере в Алматы и видны только вам. В Telegram, Google и на почту они не отправляются.', stQ: 'Нужна таблица? Откройте результаты и нажмите «Скачать Excel».', stB: 'Открыть результаты',
       goH: 'Google Таблицы отключены', goP1: 'Новые результаты теперь только в кабинете: они хранятся на сервере в Казахстане.', goP2: 'Прежние таблицы остались на вашем Google Диске, мы их не трогаем. Вход через Google работает как раньше.', goOk: 'Понятно',
       nmHint: 'Напишите только класс, без фамилий учеников.', tgNoL: 'не привязан. Привяжите, чтобы создавать ссылки и сканировать в @PhysicsLabot', scRest: 'С прошлого раза в списке: {n}. Все они уже в «Результатах».', brB: 'Открыть в браузере',
-      fkH: 'Попытки подделать результат', fkP: 'Баллы не поставлены: результат проверяет сервер, а не телефон ученика.', fkD: 'Очистить список', brT: 'Откроется обычный браузер, вход уже выполнен', xlDemo: 'В демо файл не скачивается. На сайте скачается Excel.' },
+      fkH: 'Попытки подделать результат', fkP: 'Баллы не поставлены: результат проверяет сервер, а не телефон ученика.', fkD: 'Очистить список', xlT: 'Файл скачается в браузере', xlA: 'Excel скачивается. Если файла нет, нажмите «Скачать Excel».', brT: 'Откроется обычный браузер, вход уже выполнен', xlDemo: 'В демо файл не скачивается. На сайте скачается Excel.' },
     kz: { sideL3: 'Нәтижелер — тек сіздің кабинетіңізде', kz1: 'Нәтижелер Қазақстанда сақталады, тек сізге көрінеді',
       stH: 'Нәтижелер Қазақстанда сақталады', stP: 'Оқушылардың аты-жөні, ұпайлары мен жауаптары Алматыдағы серверде сақталады және тек сізге көрінеді. Олар Telegram-ға, Google-ға және поштаға жіберілмейді.', stQ: 'Кесте керек пе? Нәтижелерді ашып, «Excel жүктеп алу» батырмасын басыңыз.', stB: 'Нәтижелерді ашу',
       goH: 'Google кестелері өшірілді', goP1: 'Жаңа нәтижелер енді тек кабинетте: олар Қазақстандағы серверде сақталады.', goP2: 'Бұрынғы кестелер Google Дискіңізде қалды, біз оларға тиіспейміз. Google арқылы кіру бұрынғыдай жұмыс істейді.', goOk: 'Түсінікті',
       nmHint: 'Тек сыныпты жазыңыз, оқушылардың аты-жөнін жазбаңыз.', tgNoL: 'байланыстырылмаған. @PhysicsLabot-та сілтеме жасау және сканерлеу үшін байланыстырыңыз', scRest: 'Өткен жолдан тізімде: {n}. Олардың бәрі «Нәтижелер» бөлімінде бар.', brB: 'Браузерде ашу',
-      fkH: 'Нәтижені жалған жіберу әрекеттері', fkP: 'Ұпай қойылмады: нәтижені оқушының телефоны емес, сервер тексереді.', fkD: 'Тізімді тазалау', brT: 'Кәдімгі браузер ашылады, кіру орындалған', xlDemo: 'Демода файл жүктелмейді. Сайтта Excel жүктеледі.' },
+      fkH: 'Нәтижені жалған жіберу әрекеттері', fkP: 'Ұпай қойылмады: нәтижені оқушының телефоны емес, сервер тексереді.', fkD: 'Тізімді тазалау', xlT: 'Файл браузерде жүктеледі', xlA: 'Excel жүктелуде. Файл болмаса, «Excel жүктеп алу» батырмасын басыңыз.', brT: 'Кәдімгі браузер ашылады, кіру орындалған', xlDemo: 'Демода файл жүктелмейді. Сайтта Excel жүктеледі.' },
     en: { sideL3: 'Results only in your account', kz1: 'Results are stored in Kazakhstan, visible only to you',
       stH: 'Results are stored in Kazakhstan', stP: 'Students’ names, scores and answers are kept on a server in Almaty and visible only to you. They are not sent to Telegram, Google or email.', stQ: 'Need a spreadsheet? Open the results and press “Download Excel”.', stB: 'Open results',
       goH: 'Google Sheets are turned off', goP1: 'New results are now only in your account: they are stored on a server in Kazakhstan.', goP2: 'Your earlier sheets stay on your Google Drive, we do not touch them. Signing in with Google works as before.', goOk: 'Got it',
       nmHint: 'Write only the class, no student names.', tgNoL: 'not linked. Link it to create links and scan in @PhysicsLabot', scRest: 'In the list from last time: {n}. All of them are already in Results.', brB: 'Open in browser',
-      fkH: 'Attempts to fake a result', fkP: 'No score was given: the server checks results, not the student’s phone.', fkD: 'Clear the list', brT: 'Your browser will open, already signed in', xlDemo: 'The demo does not download files. On the site you will get an Excel file.' }
+      fkH: 'Attempts to fake a result', fkP: 'No score was given: the server checks results, not the student’s phone.', fkD: 'Clear the list', xlT: 'The file downloads in your browser', xlA: 'Excel is downloading. If there is no file, press “Download Excel”.', brT: 'Your browser will open, already signed in', xlDemo: 'The demo does not download files. On the site you will get an Excel file.' }
   };
   ['ru', 'kz', 'en'].forEach(function (l) { for (var k in T5[l]) T[l][k] = T5[l][k]; });
   var L = store('pl_lang'); if (!T[L]) L = /^(kk|kz)/i.test(navigator.language || '') ? 'kz' : /^en/i.test(navigator.language || '') ? 'en' : 'ru';
   /* открыто кнопкой бота: Telegram передаёт в адресе, кто это (подпись проверяет сервер) */
-  var TGI = (location.hash.match(/tgWebAppData=([^&]*)/) || [])[1] || '', QS = new URLSearchParams(location.search), GOC = (QS.get('c') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8);
+  var TGI = (location.hash.match(/tgWebAppData=([^&]*)/) || [])[1] || '', QS = new URLSearchParams(location.search), GOC = (QS.get('c') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 8), AXL = QS.get('x') || '';
   if (TGI) {
     TGI = decodeURIComponent(TGI.replace(/\+/g, '%20')); document.documentElement.classList.add('inTg'); if (T[QS.get('l')]) L = QS.get('l');
     (function () { var s = document.createElement('script'); s.src = 'https://telegram.org/js/telegram-web-app.js'; s.onload = function () { try { Telegram.WebApp.ready(); Telegram.WebApp.expand(); } catch (e) {} }; document.head.appendChild(s); })();
@@ -1208,11 +1209,11 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   $('#stGo').onclick = function () { $('#tabs button[data-p="res"]').click(); };
   $('#goOk').onclick = function () { $('#ovG').classList.remove('on'); ME.goff = 0; call({ kind: 'pl_gseen' }); };
   /* внутри Telegram: вход по подписи Telegram, сканер самого Telegram, «Открыть в браузере» — одноразовый пропуск на 2 минуты */
-  function openBr(c) {
+  function openBr(c, day) {
     if (DEMO) { toast(t.brT); return; }
     call({ kind: 'pl_brt' }).then(function (r) {
       if (!r.ok) { toast(errText(r)); return; }
-      var u = location.href.split(/[?#]/)[0] + (c ? '?c=' + encodeURIComponent(c) : '') + '#br=' + r.br, w = window.Telegram && Telegram.WebApp;
+      var u = location.href.split(/[?#]/)[0] + (c ? '?c=' + encodeURIComponent(c) + (day ? '&x=' + encodeURIComponent(day) : '') : '') + '#br=' + r.br, w = window.Telegram && Telegram.WebApp;
       if (w && w.openLink) w.openLink(u); else window.open(u, '_blank');
     });
   }
@@ -1599,7 +1600,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         '<span class="t2">' + wd[1] + ' ' + esc(wt(g.w)) + ' · ' + esc(g.day) + '</span></summary>';
       if (RS.open[g.key]) {
         h += '<div class="bd"><div class="tb"><label><input type="checkbox" data-ga="' + gi + '"' + (allSel ? ' checked' : '') + '>' + esc(t.resSelAll) + '</label>' +
-          '<button class="b sec" data-x="xl" data-g="' + gi + '">' + I('dl') + esc(stripE(t.xl)) + '</button>' + '</div>' +
+          '<button class="b sec" data-x="xl" data-g="' + gi + '">' + I('dl') + esc(stripE(t.xl)) + '</button>' + '</div><div class="xlT">' + esc(t.xlT) + '</div>' +
           '<table class="rt2"><thead><tr><th></th><th class="hn">№</th><th>' + esc(t.cFam) + '</th><th>' + esc(t.cNam) + '</th><th>' + esc(t.cCls) + '</th><th>' + esc(t.cScore) + '</th><th>' + esc(t.cLeave) + '</th><th class="hm">' + esc(t.cTime) + '</th></tr></thead><tbody>' +
           g.items.map(function (d, i) {
             var op = RS.det[d.id];
@@ -1613,6 +1614,8 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       h += '</details>';
     });
     $('#resBox').innerHTML = h;
+    if (AXL && !TGI) { var ax = AXL; AXL = ''; setTimeout(function () {      /* пришли из Telegram по «Скачать Excel»: файл этого дня скачивается сам, один раз */
+      gs.some(function (g, i) { var b = g.day === ax && $('#resBox [data-x="xl"][data-g="' + i + '"]'); if (b) { b.click(); toast(t.xlA); } return !!b; }); }, 0); }
     if ($('#resBox .fkb')) $('#resBox .fkb').ontoggle = function () { RS.fo = this.open; };
     if ($('#brB')) $('#brB').onclick = function () { openBr(RS.f || 'all'); };
     if ($('#fkDel')) $('#fkDel').onclick = function () { call({ kind: 'pl_fkdel' }).then(function (r) { if (!r.ok) { toast(errText(r)); return; } RS.fk = []; drawRes(); }); };
@@ -1631,7 +1634,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     $$('#resBox [data-ga]').forEach(function (c) { c.onchange = function () { gs[+c.getAttribute('data-ga')].items.forEach(function (d) { if (c.checked) RS.sel[d.id] = 1; else delete RS.sel[d.id]; }); drawRes(); }; });
     $$('#resBox tr.rr').forEach(function (tr) { tr.onclick = function () { var id = tr.getAttribute('data-d'); if (RS.det[id]) delete RS.det[id]; else RS.det[id] = 1; drawRes(); }; });
     $$('#resBox [data-x]').forEach(function (b) { b.onclick = function () {
-      if (TGI) { openBr(gs[+b.getAttribute('data-g')].c || 'all'); return; }      /* внутри Telegram файлы не скачиваются — откроется браузер */
+      if (TGI) { var g0 = gs[+b.getAttribute('data-g')]; openBr(g0.c || 'all', g0.day); return; }      /* внутри Telegram файлы не скачиваются — откроется браузер */
       var g = gs[+b.getAttribute('data-g')], w = { w: g.w, gs: [g] }, blob = xlsxBlob(resSheets(w)), name = resFile(w).replace(/\.xlsx$/, ' ' + g.ln.replace(/[\\\/:*?"<>|]+/g, ' ') + '.xlsx');
       save(blob, name); }; });
   }
