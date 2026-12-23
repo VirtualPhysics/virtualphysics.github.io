@@ -126,7 +126,7 @@ header.solid .meA{background:#fff;border-color:var(--line);color:var(--tx)}
     <p class="lead" data-i="lead"></p>
     <div class="cta"><a class="btn w" href="#catalog"><span data-i="toCat"></span><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn g" id="heroCab" href="kabinet.html" data-i="toCab"></a></div>
   </div>
-  <div class="stats"><div class="wrap"><div><b id="nW">27</b><span data-i="st1"></span></div><div><b>3</b><span data-i="st2"></span></div><div><b>0</b><span data-i="st3"></span></div><div><b>1</b><span data-i="st4"></span></div></div></div>
+  <div class="stats"><div class="wrap"><div><b id="nW">28</b><span data-i="st1"></span></div><div><b>3</b><span data-i="st2"></span></div><div><b>0</b><span data-i="st3"></span></div><div><b>1</b><span data-i="st4"></span></div></div></div>
 </section>
 
 <style>
@@ -355,6 +355,7 @@ var ART = {
   guk: '<path d="M14 8h36"/><path d="M32 8v6l-9 3 18 5-18 5 18 5-18 5 9 3v4"/><rect x="22" y="44" width="20" height="12" rx="2"/>',
   trenie: '<rect x="18" y="26" width="24" height="16" rx="2"/><path d="M6 42h52"/><path d="M8 46l4-4M16 46l4-4M24 46l4-4M32 46l4-4M40 46l4-4M48 46l4-4"/><path d="M42 34h16"/><path d="m53 29 5 5-5 5"/><path d="M18 34H6"/><path d="m11 29-5 5 5 5"/>',
   ravnod: '<circle cx="32" cy="24" r="5"/><path d="M37 24h20"/><path d="m52 19 5 5-5 5"/><path d="M27 24H12"/><path d="m17 19-5 5 5 5"/><path d="M32 40h18" opacity=".75"/><path d="m45 35 5 5-5 5" opacity=".75"/><path d="M14 52h36" stroke-dasharray="3 4" opacity=".6"/>',
+  obob7: '<rect x="20" y="22" width="24" height="20" rx="3"/><path d="M32 22V8"/><path d="m27 13 5-5 5 5"/><path d="M32 42v14"/><path d="m27 51 5 5 5-5"/><path d="M44 32h14"/><path d="m53 27 5 5-5 5"/><path d="M20 32H6"/><path d="m11 27-5 5 5 5"/>',
   teplo: '<rect x="20" y="8" width="24" height="30" rx="3"/><path d="M20 22h24"/><path d="M32 22v-8"/><path d="M26 48c0-6 6-6 6-12 0 6 6 6 6 12a6 6 0 0 1-12 0z"/>',
   zaryad: '<rect x="8" y="27" width="40" height="10" rx="5" transform="rotate(-20 28 32)"/><path d="M16 33h4M18 31v4M28 29h4M30 27v4M40 25h4M42 23v4"/><path d="M50 14l3-4M54 20l5-1M48 10l-1-5"/>',
   kulon: '<circle cx="18" cy="32" r="8"/><circle cx="46" cy="32" r="8"/><path d="M14 32h8M18 28v8M42 32h8M46 28v8"/><path d="M10 32H2" /><path d="m6 28-4 4 4 4"/><path d="M54 32h8"/><path d="m58 28 4 4-4 4"/>',
@@ -444,7 +445,7 @@ const T = {
 const W = [
  ['plotnost',7,'Плотность вещества','Заттың тығыздығы','Density of matter'],['inertia',7,'Явление инерции','Инерция құбылысы','Inertia'],['sila7',7,'Сила','Күш','Force'],
  ['tyazh',7,'Явление тяготения. Сила тяжести. Вес тела','Тартылыс құбылысы. Ауырлық күші. Дененің салмағы','Gravitation. Gravity force. Weight'],['guk',7,'Деформация. Сила упругости. Закон Гука','Деформация. Серпімділік күші. Гук заңы','Deformation. Elastic force. Hooke’s law'],
- ['trenie',7,'Сила трения. Учёт трения в технике','Үйкеліс күші. Техникада үйкелісті ескеру','Friction. Friction in engineering'],['ravnod',7,'Сложение сил вдоль одной прямой. Равнодействующая','Бір түзу бойымен күштерді қосу. Тең әсерлі күш','Adding forces along a line. Resultant'],
+ ['trenie',7,'Сила трения. Учёт трения в технике','Үйкеліс күші. Техникада үйкелісті ескеру','Friction. Friction in engineering'],['ravnod',7,'Сложение сил вдоль одной прямой. Равнодействующая','Бір түзу бойымен күштерді қосу. Тең әсерлі күш','Adding forces along a line. Resultant'],['obob7',7,'Инерция и силы. Обобщающая самостоятельная работа','Инерция және күштер. Қорытындылау өзіндік жұмысы','Inertia and forces. Review test'],
  ['teplo',8,'Тепловые двигатели. КПД','Жылу қозғалтқыштары. ПӘК','Heat engines. Efficiency'],['zaryad',8,'Электрический заряд. Электризация тел','Электр заряды. Денелердің электрленуі','Electric charge. Charging by friction'],
  ['kulon',8,'Закон сохранения заряда. Закон Кулона','Зарядтың сақталу заңы. Кулон заңы','Conservation of charge. Coulomb’s law'],['pole',8,'Электрическое поле. Напряжённость','Электр өрісі. Кернеулік','Electric field. Field strength'],
  ['potencial',8,'Потенциал и разность потенциалов','Потенциал және потенциалдар айырымы','Potential and potential difference'],['emkost',8,'Электрическая ёмкость. Конденсаторы','Электр сыйымдылығы. Конденсаторлар','Capacitance. Capacitors'],
