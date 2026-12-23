@@ -35,13 +35,15 @@ input.txt{width:100%;font-size:19px;padding:12px;border:2px solid #b8c4d6;border
 .btn{display:block;width:100%;border:0;border-radius:14px;background:#2f6fed;color:#fff;font-size:19px;font-weight:700;padding:15px 10px;margin-top:14px;cursor:pointer}
 .btn.sec{background:#e3eaf6;color:#1c3d7a}
 .btn:disabled{opacity:.45}
+button,select,input{touch-action:manipulation}
+@supports not (inset:0){.in>*+*,.nav>*+*,.mb>*+*{margin-left:10px}.pg>*+*{margin-left:6px}}
 .nav{display:flex;gap:10px}.nav .btn{flex:1}
 .pg{display:flex;gap:6px}
 .pg button{flex:1;min-width:0;height:44px;border:2px solid #b8c4d6;border-radius:11px;background:#fff;font-size:18px;font-weight:700;padding:0;cursor:pointer}
 .pg button.ok{background:#dcebdf;border-color:#7fb38d}.pg button.on{background:#2f6fed;border-color:#2f6fed;color:#fff}
 .warn{background:#fff4e0;border-radius:10px;padding:10px 14px;font-size:15.5px;line-height:1.45}
 .warn li{margin:4px 0}
-.mod{position:fixed;inset:0;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+.mod{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(10,20,40,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
 .mbox{background:#fff;border-radius:18px;padding:20px;max-width:420px;width:100%}
 .mt{font-size:18px;line-height:1.45}
 .mb{display:flex;gap:10px}.mb .btn{flex:1}
@@ -88,7 +90,7 @@ const TX={yes:['Да','Иә'],no:['Нет','Жоқ'],ok:['Хорошо','Жақ�
  go:['Начать работу','Жұмысты бастау'],fill:['Заполните фамилию, имя и класс.','Тегіңізді, атыңызды және сыныбыңызды толтырыңыз.'],bad1:['Не получилось. Попробуйте ещё раз.','Болмады. Қайта көріңіз.'],net:['Нет связи. Проверьте интернет и нажмите ещё раз.','Байланыс жоқ. Интернетті тексеріп, қайта басыңыз.'],
  task:['Задание {i} из {n}','Тапсырма {i} / {n}'],next:['Далее →','Келесі →'],back:['← Назад','← Артқа'],end:['Завершить работу','Жұмысты аяқтау'],choose:['Выберите','Таңдаңыз'],
  num:['Введите только число, без единиц. Например: 2,45','Тек санды енгізіңіз, өлшем бірліксіз. Мысалы: 2,45'],
- badn:['В ответе должно быть только число. Проверьте задание {n}.','Жауапта тек сан болуы керек. Мына тапсырманы тексеріңіз: {n}.'],emp:['Есть пустые ответы в заданиях: {n}.<br>','Мына тапсырмаларда бос жауаптар бар: {n}.<br>'],
+ badn:['В этих заданиях в ответе не число: {n}.<br>Такой ответ не засчитается. Исправить?','Мына тапсырмаларда жауап сан емес: {n}.<br>Мұндай жауап есептелмейді. Түзетесіз бе?'],fix:['Исправить','Түзету'],asis:['Оставить так','Осылай қалдыру'],emp:['Есть пустые ответы в заданиях: {n}.<br>','Мына тапсырмаларда бос жауаптар бар: {n}.<br>'],
  qend:['Завершить работу? Исправить ответы после этого будет <b>нельзя</b>.','Жұмысты аяқтайсыз ба? Одан кейін жауаптарды түзету <b>мүмкін болмайды</b>.'],endB:['Завершить','Аяқтау'],stay:['Остаться','Қалу'],
  saved:['Ответы сохранены','Жауаптар сақталды'],sloc:['Нет связи. Ответы сохранены на устройстве','Байланыс жоқ. Жауаптар құрылғыда сақталды'],nof:['Работа не найдена на сервере. Начните заново.','Жұмыс серверде табылмады. Қайтадан бастаңыз.'],nof2:['Работа не найдена. Напишите учителю.','Жұмыс табылмады. Мұғалімге жазыңыз.'],
  auto:['Учитель закрыл ссылку, работа сдаётся…','Мұғалім сілтемені жапты, жұмыс тапсырылуда…'],sending:['Отправка результата…','Нәтиже жіберілуде…'],again:['Нет связи. Не закрывайте страницу, отправляем снова…','Байланыс жоқ. Бетті жаппаңыз, қайта жіберілуде…'],
@@ -100,7 +102,7 @@ const eT=e=>TX['e_'+e]?T('e_'+e):T('bad1');
 const S={started:false,done:false,blur:0,blurLog:[],page:0};
 let Z=null,A={},tmS=0,tmP=0,busy=false,dirty=false,sending=false,lastB=0,N=0,unl=0,hidT=0;
 function modal(html,ok,cancel){if(ok===undefined)ok=T('yes');if(cancel===undefined)cancel=T('no');return new Promise(res=>{const m=document.createElement('div');m.className='mod';m.dataset.t=Date.now();m.innerHTML=`<div class="mbox"><div class="mt">${html}</div><div class="mb">${cancel?`<button class="btn sec" data-r="0">${cancel}</button>`:''}<button class="btn" data-r="1">${ok}</button></div></div>`;try{const a=document.activeElement;if(a&&a.blur&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))a.blur();}catch(x){}document.body.appendChild(m);const t0=Date.now();let dn=false;const fin=r=>{if(dn)return;dn=true;m.remove();res(r);};const hb=e=>{if(Date.now()-t0<350)return;const b=e.target.closest('button');if(b){if(e.cancelable)e.preventDefault();fin(b.dataset.r==='1');return;}if(!cancel&&!e.target.closest('.mbox'))fin(true);};m.addEventListener('click',hb);m.addEventListener('pointerup',hb);m.addEventListener('touchend',hb,{passive:false});});}
-const post=o=>DEMO?DEMO(o):fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json());
+const post=o=>DEMO?DEMO(o):new Promise((ok,no)=>{const h=setTimeout(()=>no(Error('time')),25000);fetch(API,{method:'POST',body:JSON.stringify(o)}).then(r=>r.json()).then(r=>{clearTimeout(h);ok(r);},e=>{clearTimeout(h);no(e);});});
 function mem(v){try{if(v===undefined)return JSON.parse(localStorage.getItem(KEY)||'null');if(v===null)localStorage.removeItem(KEY);else localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}return null;}
 function keep(){if(Z&&Z.t)mem({id:Z.id,a:A,b:S.blur,p:S.page,u:unl,l:LANG});}
 const ballW=n=>kz()?'балл':n===1?'балл':n<5?'балла':'баллов';
@@ -139,19 +141,23 @@ function render(){scrollTo(0,0);const t=Z.t[S.page],last=S.page===Z.t.length-1;
 }
 function go(i){if(sending||S.done)return;S.page=i;keep();render();}
 const isNum=s=>/^[+\-−–]?(\d+[.,]?\d*|[.,]\d+)([*·×xх]10\^?[\-−⁻]?[\d⁰¹²³⁴⁵⁶⁷⁸⁹]{1,2})?$/i.test(String(s).replace(/\s/g,''));
-function chk(e){const f=e.closest('.a');if(!f)return;let x=f.querySelector('.er');if(x)x.remove();const b=!!e.value.trim()&&!isNum(e.value);e.classList.toggle('bad',b);if(b){x=document.createElement('div');x.className='er';x.textContent=T('num');f.appendChild(x);}}
-async function ask(){const n=Z.t.filter(t=>!filled(t)).map(t=>t.n),bad=Z.t.filter(t=>t.f.some(f=>!f.o&&!f.b&&String(A[f.id]||'').trim()&&!isNum(A[f.id]))).map(t=>t.n);
-  if(bad.length){await modal(T('badn',{n:bad.join(', ')}),T('got'),null);if(!S.done&&Z)go(bad[0]-1);return;}
+/* «5 Дж», «A = 5» → 5: единица, которая и так стоит у поля, не мешает */
+const cln=(v,u)=>{v=String(v==null?'':v).trim();if(!v||isNum(v))return v;let x=v.replace(/\s/g,'').replace(/^[^=]*=/,'');const q=String(u||'').replace(/\s/g,'').toLowerCase();if(q&&x.toLowerCase().endsWith(q))x=x.slice(0,-q.length);x=x.replace(/[.,;]$/,'');return isNum(x)?x:v;};
+const uOf=id=>{for(const t of Z.t)for(const f of t.f)if(f.id===id)return f;return {};};
+const nA=()=>{const o={};for(const k in A){const f=uOf(k);o[k]=f.o||f.b?A[k]:cln(A[k],f.u);}return o;};
+function chk(e){const f=e.closest('.a');if(!f)return;let x=f.querySelector('.er');if(x)x.remove();const b=!!e.value.trim()&&!isNum(cln(e.value,uOf(e.dataset.f).u));e.classList.toggle('bad',b);if(b){x=document.createElement('div');x.className='er';x.textContent=T('num');f.appendChild(x);}}
+async function ask(){const n=Z.t.filter(t=>!filled(t)).map(t=>t.n),bad=Z.t.filter(t=>t.f.some(f=>!f.o&&!f.b&&String(A[f.id]||'').trim()&&!isNum(cln(A[f.id],f.u)))).map(t=>t.n);
+  if(bad.length&&await modal(T('badn',{n:bad.join(', ')}),T('fix'),T('asis'))){if(!S.done&&Z)go(bad[0]-1);return;}if(S.done||!Z)return;
   if(await modal((n.length?T('emp',{n:n.join(', ')}):'')+T('qend'),T('endB'),T('stay')))send(false);}
 
 /* ---------- сохранение и сдача ---------- */
 function sv(t){const e=$('#sv');if(e)e.textContent=t;}
 function save(){if(!Z||!Z.t||busy||sending||S.done)return;busy=true;const d=dirty;dirty=false;
-  post({kind:'zk_save',id:Z.id,a:d?A:undefined,b:S.blur}).then(r=>{busy=false;if(!Z||S.done||sending)return;if(r.res){done(r.res);return;}if(r.error==='gone'){stop();mem(null);first().then(()=>modal(T('nof'),T('got'),null));return;}if(r.closed){send(true);return;}sv(T('saved'));if(dirty)save();})
+  post({kind:'zk_save',id:Z.id,a:d?nA():undefined,b:S.blur}).then(r=>{busy=false;if(!Z||S.done||sending)return;if(r.res){done(r.res);return;}if(r.error==='gone'){stop();mem(null);first().then(()=>modal(T('nof'),T('got'),null));return;}if(r.closed){send(true);return;}sv(T('saved'));if(dirty)save();})
   .catch(()=>{busy=false;dirty=dirty||d;sv(T('sloc'));});}
 function send(auto){if(sending||S.done)return;sending=true;S.done=true;clearTimeout(tmS);document.querySelectorAll('.mod').forEach(m=>m.remove());document.querySelectorAll('#app button,#app input,#app select').forEach(e=>e.disabled=true);
   sv(T(auto?'auto':'sending'));
-  (function go2(){post({kind:'zk_fin',id:Z.id,a:A,b:S.blur}).then(r=>{if(r.res){r.res.auto=auto;done(r.res);return;}if(r.error==='gone'){sv(T('nof2'));return;}setTimeout(go2,4000);}).catch(()=>{sv(T('again'));setTimeout(go2,4000);});})();}
+  (function go2(){post({kind:'zk_fin',id:Z.id,a:nA(),b:S.blur}).then(r=>{if(r.res){r.res.auto=auto;done(r.res);return;}if(r.error==='gone'){sv(T('nof2'));return;}setTimeout(go2,4000);}).catch(()=>{sv(T('again'));setTimeout(go2,4000);});})();}
 function stop(){clearInterval(tmP);clearTimeout(tmS);}
 function done(r){stop();mem({id:Z.id,l:LANG});S.done=true;sending=false;document.querySelectorAll('.mod').forEach(m=>m.remove());scrollTo(0,0);try{if(wl)wl.release();}catch(e){}
   $('#app').innerHTML=`<div class="card"><h1>${T('done')}</h1><div>${esc(r.who)}</div><div class="big">${T('of',{a:r.sum,b:r.of})}</div>${r.blur?`<div class="blur" style="text-align:center">${T('lefts',{n:r.blur})} (−${r.blur})</div>`:''}<div style="text-align:center;font-weight:700;margin-top:6px;color:#1f7a3a">${T('sent')}</div>${r.auto?'<div class="note2" style="text-align:center">'+T('autod')+'</div>':''}</div>
@@ -206,7 +212,7 @@ function leftNow(){if(!unl&&S.started&&!S.done&&S.blur!==lastB){lastB=S.blur;dir
 document.addEventListener('visibilitychange',()=>{hidT=document.hidden?Date.now():0;keep();setTimeout(leftNow,400);});
 addEventListener('pagehide',()=>{if(S.started&&!S.done&&S.blur>lastB&&(!hidT||Date.now()-hidT<300))unl=Date.now();keep();});
 addEventListener('pageshow',e=>{if(e.persisted)unl=0;});setInterval(leftNow,1000);
-const reloaded=()=>{try{return performance.getEntriesByType('navigation')[0].type==='reload';}catch(e){return false;}};
+const reloaded=()=>{try{const n=performance.getEntriesByType('navigation')[0];if(n)return n.type==='reload';}catch(e){}try{return performance.navigation.type===1;}catch(e){return false;}};
 
 function boot(){const m=mem();
   if(m&&m.id){LANG=m.l||'ru';document.documentElement.lang=kz()?'kk':'ru';$('#app').innerHTML=`<p class="note2">${T('load')}</p>`;post({kind:'zk_open',id:m.id}).then(r=>{if(r.res){Z={id:m.id};done(r.res);return;}if(!r.ok){mem(null);boot();return;}Z=r;A=Object.assign({},r.a||{},m.a||{});S.blur=Math.max((m.b||0)-(m.u&&reloaded()&&Date.now()-m.u<15000?1:0),r.b||0,0);S.page=Math.min(m.p||0,r.t.length-1);begin();})
