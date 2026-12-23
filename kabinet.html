@@ -990,6 +990,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     if (sess && !o.sess) o.sess = sess;
     if (DEMO) return window.__demoApi(o);
     return fetch(API, { method: 'POST', body: JSON.stringify(o) }).then(function (r) { return r.json(); })
+      .then(function (r) { if (r && r.wx) for (var k in r.wx) WX[k] = r.wx[k]; return r; })
       .catch(function () { return { ok: false, error: 'net' }; });
   }
   function errText(r) { var e = r && r.error || r; return tf('e_' + e, { n: r && r.min || 15 }) || t.e_net; }
@@ -1239,7 +1240,8 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   }
   $('#logout').onclick = function () { call({ kind: 'pl_out' }); sess = null; ME = null; dropK(); store('pl_sess', null); store('pl_me', null); show('login'); apply(); };
   /* ── кабинет ── */
-  function wk(k) { for (var i = 0; i < W.length; i++) if (W[i][0] === k) return W[i]; return [k, '📄', 0, k, k, k]; }
+  var WX = {};                                    /* работы по секретному коду: название присылает сервер */
+  function wk(k) { if (WX[k]) return WX[k]; for (var i = 0; i < W.length; i++) if (W[i][0] === k) return W[i]; return [k, '📄', 0, k, k, k]; }
   function wt(k) { var w = wk(k); return L === 'kz' ? w[4] : L === 'en' ? w[5] : w[3]; }
   function mode(m) { return m === 3 ? t.m3 : m === 1 ? t.m1 : t.m0; }
   function drawCab() {
@@ -1258,6 +1260,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         '<div class="urlRow"><span>' + esc(l.url.replace(/^https?:\/\//, '')) + '</span><button class="ib" data-a="copy" data-i="' + i + '" title="' + esc(stripE(t.copy)) + '">' + I('copy') + '</button><button class="ib" data-a="qr" data-i="' + i + '" title="QR">' + I('qr') + '</button></div>' +
         '<div class="stats"><div>' + esc(t.today) + '<b>' + l.today + '</b></div><div>' + esc(t.total) + '<b>' + l.total + '</b></div></div>' +
         '<button class="resB" data-a="res" data-i="' + i + '">' + I('chart') + esc(t.resBtn) + (resN(l) ? '<span class="n">' + resN(l) + '</span>' : '') + '</button>' +
+        (l.wr ? '<div class="kz1"><span>✍️ ' + (L === 'kz' ? 'Қазір жазып жатыр: ' : L === 'en' ? 'Writing now: ' : 'Пишут сейчас: ') + '<b>' + l.wr + '</b></span></div>' : '') +
         '<div class="kz1">' + I('lock') + '<span>' + esc(t.kz1) + '</span></div>' +
         (l.m >= 2 ? '<button class="b green scanB" data-a="scan" data-i="' + i + '">' + I('scan') + esc(stripE(t.scanBtn)) + '</button>' : '') +
         '<div class="foot"><button class="sw' + (l.open ? ' on' : '') + '" data-a="tog" data-i="' + i + '"><span class="k"></span><span>' + esc(l.open ? t.opened : t.closedS) + '</span></button><span class="sp"></span><button class="ib red" data-a="del" data-i="' + i + '" title="' + esc(t.del) + '">' + I('trash') + '</button></div></div>';
@@ -1271,7 +1274,8 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
         if (a === 'scan') scanOpen(l);
         if (a === 'mode') modeShow(l.m);
         if (a === 'res') resFor(l.c);
-        if (a === 'tog') { b.disabled = true; call({ kind: 'pl_ltog', c: l.c }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l)] = r.link; drawCab(); toast(r.link.open ? t.isOpen : t.isClosed); } else { b.disabled = false; toast(errText(r)); } }); }
+        if (a === 'tog') { var tg = function () { b.disabled = true; call({ kind: 'pl_ltog', c: l.c }).then(function (r) { if (r.ok) { ME.links[ME.links.indexOf(l)] = r.link; drawCab(); toast(r.link.open ? t.isOpen : t.isClosed); } else { b.disabled = false; toast(errText(r)); } }); };
+          if (WX[l.w] && l.open) ask((L === 'kz' ? 'Сілтемені жабу' : L === 'en' ? 'Close the link' : 'Закрыть ссылку') + ' «' + l.name + '»?', L === 'kz' ? 'Аяқталмаған жұмыстар қазір өзі тапсырылады.' : L === 'en' ? 'Unfinished works will be submitted now.' : 'Недописанные работы сразу сдадутся сами.', L === 'kz' ? 'Жабу' : L === 'en' ? 'Close' : 'Закрыть', tg); else tg(); }
         if (a === 'del') ask(t.delQ + ' «' + l.name + '»?', t.delP, t.del, function () { call({ kind: 'pl_ldel', c: l.c }).then(function (r) { if (r.ok) { ME.links.splice(ME.links.indexOf(l), 1); drawCab(); toast(t.deleted); } else toast(errText(r)); }); });
       };
     });
@@ -1577,7 +1581,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     });
     return Object.keys(G).map(function (k) { G[k].items.sort(function (a, b) { return a.ts - b.ts; }); return G[k]; }).sort(function (a, b) { return b.last - a.last; });
   }
-  function scCls(sc) { return sc >= 8 ? 'sc9' : sc >= 5 ? 'sc6' : 'sc0'; }
+  function scCls(sc, mx) { sc = sc * 10 / (mx || 10); return sc >= 8 ? 'sc9' : sc >= 5 ? 'sc6' : 'sc0'; }
   function drawRes() {
     if (window.__resF) { RS.f = window.__resF; window.__resF = ''; RS.open = {}; }
     var nSel = Object.keys(RS.sel).length, all = resGroups(), gs = RS.f ? all.filter(function (g) { return g.c === RS.f; }) : all;
@@ -1605,7 +1609,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
           g.items.map(function (d, i) {
             var op = RS.det[d.id];
             return '<tr class="rr' + (op ? ' op' : '') + '" data-d="' + esc(d.id) + '"><td><input type="checkbox" data-s="' + esc(d.id) + '"' + (RS.sel[d.id] ? ' checked' : '') + '></td><td class="hn">' + (i + 1) + '</td><td><b>' + esc(d.fam || '—') + '</b></td><td>' + esc(d.nam || '') + '</td><td>' + esc(d.cls || '') + '</td>' +
-              '<td class="sc ' + scCls(d.sc) + '"><b>' + d.sc + '/10</b></td><td class="' + (d.bl ? 'bl' : '') + '">' + (d.bl || '—') + '</td><td class="hm">' + hm(d.ts) + (d.sn ? ' 🛡📷' : '') + '</td></tr>' +
+              '<td class="sc ' + scCls(d.sc, d.mx) + '"><b>' + d.sc + '/' + (d.mx || 10) + '</b></td><td class="' + (d.bl ? 'bl' : '') + '">' + (d.bl || '—') + '</td><td class="hm">' + hm(d.ts) + (d.sn ? ' 🛡📷' : '') + '</td></tr>' +
               (op ? '<tr class="dt"><td colspan="8"><div class="dtm"><span>🕒 ' + esc(t.when) + ': ' + dstr(d.ts) + ' ' + hm(d.ts) + '</span>' + (d.du != null ? '<span>⏱ ' + mmss(d.du) + '</span>' : '') +
                 '<span>' + esc(t.cTry) + ': ' + (d.tr || 1) + '</span>' + (d.dv ? '<span>' + esc(d.dv) + '</span>' : '') + (d.sn ? '<span>🛡📷 ' + esc(t.cScan) + ' ✓</span>' : '') + '</div>' +
                 '<ul class="dta">' + (d.r || []).map(function (q) { var x = rq(q); return '<li>' + (x.ok ? '✅' : '❌') + ' <b>' + esc(x.n) + '</b> = ' + esc(x.a || '—') + (x.ok ? '' : '<small>' + esc(t.right) + ': ' + esc(x.r) + '</small>') + '</li>'; }).join('') + '</ul></td></tr>' : '');
@@ -1641,7 +1645,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   function resShow(d) {
     if (!d) return;
     $('#rdT').textContent = (d.fam + ' ' + d.nam).trim() + (d.cls ? ', ' + d.cls : '');
-    $('#rdM').innerHTML = '🏆 <b>' + d.sc + ' / 10</b> · ' + esc(t.cLeave) + ': ' + (d.bl || 0) + '<br>📘 ' + esc(wt(d.w)) + ' · 🏷 ' + esc(d.ln || '—') + '<br>🕒 ' + dstr(d.ts) + ' ' + hm(d.ts) +
+    $('#rdM').innerHTML = '🏆 <b>' + d.sc + ' / ' + (d.mx || 10) + '</b> · ' + esc(t.cLeave) + ': ' + (d.bl || 0) + '<br>📘 ' + esc(wt(d.w)) + ' · 🏷 ' + esc(d.ln || '—') + '<br>🕒 ' + dstr(d.ts) + ' ' + hm(d.ts) +
       (d.du != null ? ' · ⏱ ' + mmss(d.du) : '') + ' · ' + esc(t.cTry) + ' ' + (d.tr || 1) + '<br>' + esc(d.dv || '') + (d.sn ? '<br>🛡📷 ' + esc(t.cScan) + ' ✓' : '');
     $('#rdA').innerHTML = (d.r || []).map(function (q) { var x = rq(q); return '<li><b>' + esc(x.n) + '</b> = ' + esc(x.a || '—') + ' ' + (x.ok ? '✅' : '❌') + (x.ok ? '' : '<small>' + esc(t.right) + ': ' + esc(x.r) + '</small>'); }).join('');
     $('#ovR').classList.add('on');
@@ -1653,7 +1657,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
       var head = ['№', t.cFio, t.cCls, t.cScore, '/', t.cTime, t.cDate, t.cDur, t.cLeave, t.cTry, t.cScan, t.cDev].concat(names);
       return { name: g.name, rows: [[wt(w.w) + ' · ' + g.name], head].concat(g.items.map(function (d, i) {
         var by = {}; (d.r || []).forEach(function (q) { var x = rq(q); by[x.n] = (x.a || '—') + (x.ok ? ' ✅' : ' ❌ (' + t.right + ': ' + x.r + ')'); });
-        return [i + 1, (d.fam + ' ' + d.nam).trim(), d.cls, d.sc, 10, hm(d.ts), dstr(d.ts), mmss(d.du), d.bl || 0, d.tr || 1, d.sn ? '✓' : '', d.dv || ''].concat(names.map(function (n) { return by[n] || ''; }));
+        return [i + 1, (d.fam + ' ' + d.nam).trim(), d.cls, d.sc, d.mx || 10, hm(d.ts), dstr(d.ts), mmss(d.du), d.bl || 0, d.tr || 1, d.sn ? '✓' : '', d.dv || ''].concat(names.map(function (n) { return by[n] || ''; }));
       })) };
     });
   }
