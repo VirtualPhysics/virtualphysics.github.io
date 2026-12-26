@@ -133,6 +133,7 @@ input.t:focus,select.t:focus{outline:none;border-color:#2f6fed}
 .mod h3{margin:0 40px 4px 0;font-size:20px}
 .steps{font-size:13.5px;color:#5a6577;margin-bottom:14px}
 .ch{display:grid;gap:8px}
+.qsw{display:flex;margin:0 0 12px;padding:4px;border-radius:14px;background:#eaf0fb}.qsw button{flex:1 1 0;min-height:44px;padding:6px 8px;border:0;border-radius:11px;background:none;font:inherit;font-size:16px;font-weight:700;color:#4a5670;cursor:pointer}.qsw .on{background:#fff;color:#2f6fed;box-shadow:0 1px 5px rgba(20,40,90,.16)}.qsw small{font-size:13px;font-weight:600;opacity:.7}
 .ch button{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid #dfe6f0;background:#fff;border-radius:13px;padding:12px 14px;font-weight:700;cursor:pointer;font-size:15.5px}
 .ch button:hover{border-color:#2f6fed}
 .ch button:disabled{opacity:.45;cursor:default;border-color:#dfe6f0}
@@ -745,7 +746,7 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
     ['pole','🔆',8,'Электрическое поле. Напряжённость','Электр өрісі. Кернеулік','Electric field. Field strength'],
     ['potencial','🔋',8,'Потенциал и разность потенциалов электрического поля','Электр өрісінің потенциалы және потенциалдар айырымы','Electric potential and potential difference'],
     ['emkost','🔋',8,'Электрическая ёмкость. Конденсаторы','Электр сыйымдылығы. Конденсаторлар','Capacitance. Capacitors'],
-    ['cep','🔌',8,'Лабораторная работа. Сборка электрической цепи, измерение силы тока и напряжения','Зертханалық жұмыс. Электр тізбегін құрастыру, ток күші мен кернеуді өлшеу','Lab work. Building a circuit, measuring current and voltage'],
+    ['cep','🔌',8,'Лабораторная работа. Сборка электрической цепи, измерение силы тока и напряжения','Зертханалық жұмыс. Электр тізбегін құрастыру, ток күші мен кернеуді өлшеу','Lab work. Building a circuit, measuring current and voltage',2],
     ['sily','💪',9,'Силы в механике. Измерение сил','Механикадағы күштер. Күштерді өлшеу','Forces in mechanics. Measuring forces'],
     ['newton2','🛒',9,'Второй закон Ньютона','Ньютонның екінші заңы','Newton’s second law'],
     ['newton3','🤝',9,'Третий закон Ньютона','Ньютонның үшінші заңы','Newton’s third law'],
@@ -1409,13 +1410,22 @@ var TGSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:22px;heigh
   function qrShow(l) { $('#qrT').textContent = l.name + ' · ' + wt(l.w); $('#qrBig').src = qrImg(l.url, 600); $('#qrU').textContent = l.url.replace(/^https?:\/\//, ''); $('#qrFull').classList.add('on'); }
   $('#qrClose').onclick = function () { $('#qrFull').classList.remove('on'); };
   /* ── новая ссылка ── */
-  var nw = {};
+  var nw = {}, QNOW = 2;                           /* четверть — последнее поле в W, без него первая; QNOW — нынешняя */
+  function qOf(w) { return w[6] || 1; }
+  function qBest(a) { for (var q = QNOW; q > 0; q--) if (a.some(function (w) { return qOf(w) === q; })) return q; return QNOW; }
   function step(k) {
     var b = $('#nBody'), names = [t.sClass, t.sWork, t.sMode, t.sName];
     $('#nSteps').innerHTML = names.map(function (x, i) { return (i === k ? '<b style="color:#2f6fed">' : '') + (i + 1) + '. ' + esc(x) + (i === k ? '</b>' : ''); }).join(' → ');
     if (k === 0) { b.innerHTML = '<div class="ch g4">' + [7, 8, 9, 10].map(function (g) { return '<button data-g="' + g + '">' + g + esc(t.grade) + '</button>'; }).join('') + '</div>';
-      $$('#nBody [data-g]').forEach(function (x) { x.onclick = function () { nw.g = +x.getAttribute('data-g'); step(1); }; }); }
-    if (k === 1) { b.innerHTML = '<div class="ch">' + W.filter(function (w) { return w[2] === nw.g; }).map(function (w) { return '<button data-w="' + w[0] + '">' + w[1] + ' ' + esc(wt(w[0])) + '</button>'; }).join('') + '</div><div class="row"><button class="b sec" id="nBack">' + t.back + '</button></div>';
+      $$('#nBody [data-g]').forEach(function (x) { x.onclick = function () { nw.g = +x.getAttribute('data-g'); nw.q = 0; step(1); }; }); }
+    if (k === 1) {
+      var all = W.filter(function (w) { return w[2] === nw.g; }), qs = [], qm = W.reduce(function (m, w) { return Math.max(m, qOf(w)); }, QNOW); for (var q = 1; q <= qm; q++) qs.push(q);
+      if (!nw.q) nw.q = qBest(all);
+      var inQ = function (q) { return all.filter(function (w) { return qOf(w) === q; }); }, ls = inQ(nw.q);
+      b.innerHTML = '<div class="qsw">' + qs.map(function (q) { return '<button type="button" data-q="' + q + '"' + (q === nw.q ? ' class="on"' : '') + '>' + (L === 'kz' ? q + '-тоқсан' : L === 'en' ? 'Term ' + q : q + ' четверть') + ' <small>' + inQ(q).length + '</small></button>'; }).join('') + '</div>' +
+        (ls.length ? '<div class="ch">' + ls.map(function (w) { return '<button data-w="' + w[0] + '">' + w[1] + ' ' + esc(wt(w[0])) + '</button>'; }).join('') + '</div>' : '<p class="muted" style="text-align:center;padding:18px 0">' + (L === 'kz' ? 'Бұл тоқсанда әзірге жұмыс жоқ' : L === 'en' ? 'No activities in this term yet' : 'В этой четверти работ пока нет') + '</p>') +
+        '<div class="row"><button class="b sec" id="nBack">' + t.back + '</button></div>';
+      $$('#nBody [data-q]').forEach(function (x) { x.onclick = function () { nw.q = +x.getAttribute('data-q'); step(1); }; });
       $$('#nBody [data-w]').forEach(function (x) { x.onclick = function () { nw.w = x.getAttribute('data-w'); step(2); }; }); $('#nBack').onclick = function () { step(0); }; }
     if (k === 2) { b.innerHTML = '<div class="mgrid">' + [0, 1, 3].map(function (m) { return modeCard(m, true); }).join('') + '</div><div class="row"><button class="b sec" id="nBack">' + t.back + '</button></div>';
       $$('#nBody [data-m]').forEach(function (x) { x.onclick = function () { nw.m = +x.getAttribute('data-m'); step(3); }; }); $('#nBack').onclick = function () { step(1); }; }
