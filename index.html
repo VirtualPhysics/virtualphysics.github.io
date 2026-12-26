@@ -488,12 +488,13 @@ const W = [
  ['vlazh',10,'Насыщенный пар. Влажность воздуха. Точка росы','Қаныққан бу. Ауаның ылғалдылығы. Шық нүктесі','Saturated vapour. Humidity. Dew point'],['poverh',10,'Поверхностное натяжение. Смачивание, капиллярность','Беттік керілу. Жұғу, капиллярлық','Surface tension. Wetting, capillarity']];
 /* четверть: у прежних работ первая; новая работа второй четверти — строка в W и её ключ здесь */
 const Q2W = [], NOW = 2;
-const D = [];
+const D = [                                          /* демонстрации: ключ, класс, названия, четверть, картинка */
+ ['tok',8,'Электрический ток: условия, источник, сила тока, действия','Электр тогы: шарттары, көзі, ток күші, әсерлері','Electric current: conditions, source, effects',2,'demo-tok.jpg']];
 const quart = w => Q2W.includes(w[0]) ? 2 : 1;
 let KD = 'fo', QT;
 const cntQ = (k, q) => k === 'fo' ? W.filter(w => quart(w) === q).length : D.filter(d => d[5] === q).length;
 const kind = k => { KD = k; QT = !cntQ(k, NOW) && cntQ(k, 3 - NOW) ? 3 - NOW : NOW; };      /* пока в нынешней четверти пусто, раздел открывается там, где работы есть */
-kind('fo');
+kind(location.hash === '#demo' ? 'dm' : 'fo');                /* из демонстрации возвращаемся в раздел демонстраций */
 function hsw() {                                     /* первый экран: выбор раздела */
   const t = T[L], f = KD === 'fo';
   $('#sw').innerHTML = ['fo', 'dm'].map(k => '<button type="button" data-k="' + k + '" aria-pressed="' + (k === KD) + '" class="' + (k === KD ? 'on' : '') + '"><i></i><span><b>' + esc(k === 'fo' ? t.kFo : t.kDm) + '</b></span></button>').join('');
@@ -652,6 +653,7 @@ function frame(now) {
 size(); window.addEventListener('resize', size); if (document.fonts) document.fonts.ready.then(size);
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(frame); else { trace(); frame(performance.now()); }
 apply();
+if (location.hash === '#demo') setTimeout(() => $('#catalog').scrollIntoView(), 60);
 }
 </script>
 </body>
