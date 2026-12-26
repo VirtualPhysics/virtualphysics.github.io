@@ -489,7 +489,7 @@ const W = [
 /* четверть: у прежних работ первая; новая работа второй четверти — строка в W и её ключ здесь */
 const Q2W = [], NOW = 2;
 const D = [                                          /* демонстрации: ключ, класс, названия, четверть, картинка */
- ['tok',8,'Электрический ток: условия, источник, сила тока, действия','Электр тогы: шарттары, көзі, ток күші, әсерлері','Electric current: conditions, source, effects',2,'demo-tok.jpg']];
+ ['tok',8,'Электрический ток: источник, сила тока, напряжение, действия','Электр тогы: ток көзі, ток күші, кернеу, әсерлері','Electric current: source, current, voltage, effects',2,'demo-tok.jpg']];
 const quart = w => Q2W.includes(w[0]) ? 2 : 1;
 let KD = 'fo', QT;
 const cntQ = (k, q) => k === 'fo' ? W.filter(w => quart(w) === q).length : D.filter(d => d[5] === q).length;
